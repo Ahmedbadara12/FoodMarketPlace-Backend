@@ -81,6 +81,7 @@ describe('OrdersService', () => {
       storeId: 'store-1',
       title: 'Lunch rescue box',
       description: null,
+      imageUrl: null,
       category: SurpriseBagCategory.MEALS,
       originalPrice: '200.00',
       discountedPrice: '75.00',

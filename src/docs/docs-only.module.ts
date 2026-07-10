@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import {
   AuthDocsController,
+  AiDocsController,
   AdminDocsController,
   CartsDocsController,
   DiscoveryDocsController,
@@ -10,12 +11,15 @@ import {
   ReviewsDocsController,
   UsersDocsController,
   HealthDocsController,
+  UploadsDocsController,
   SurpriseBagsDocsController,
 } from './docs-only.controller';
 
 @Module({
   controllers: [
     HealthDocsController,
+    UploadsDocsController,
+    AiDocsController,
     AuthDocsController,
     CartsDocsController,
     MerchantStoresDocsController,

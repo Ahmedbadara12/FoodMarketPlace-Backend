@@ -6,6 +6,7 @@ import { type TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { I18nModule } from './common/i18n/i18n.module';
 import { databaseConfig } from './config/database.config';
 import { AdminModule } from './modules/admin/admin.module';
+import { AiModule } from './modules/ai/ai.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CartsModule } from './modules/carts/carts.module';
 import { DiscoveryModule } from './modules/discovery/discovery.module';
@@ -16,6 +17,7 @@ import { OrdersModule } from './modules/orders/orders.module';
 import { PaymentsModule } from './modules/payments/payments.module';
 import { ReviewsModule } from './modules/reviews/reviews.module';
 import { SurpriseBagsModule } from './modules/surprise-bags/surprise-bags.module';
+import { UploadsModule } from './modules/uploads/uploads.module';
 import { UsersModule } from './modules/users/users.module';
 
 @Module({
@@ -49,6 +51,8 @@ import { UsersModule } from './modules/users/users.module';
     ReviewsModule,
     AdminModule,
     DiscoveryModule,
+    AiModule,
+    UploadsModule,
   ],
 })
 export class AppModule {}

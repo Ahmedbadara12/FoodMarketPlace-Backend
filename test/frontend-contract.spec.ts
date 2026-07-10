@@ -8,6 +8,7 @@ import { buildCorsOptions } from '../src/config/cors.config';
 import { createSwaggerDocument } from '../src/config/swagger.config';
 import { DocsOnlyModule } from '../src/docs/docs-only.module';
 import { AdminController } from '../src/modules/admin/admin.controller';
+import { AiController } from '../src/modules/ai/ai.controller';
 import { AuthController } from '../src/modules/auth/auth.controller';
 import { CartsController } from '../src/modules/carts/carts.controller';
 import { MerchantStoresController } from '../src/modules/merchant-stores/merchant-stores.controller';
@@ -15,6 +16,7 @@ import { OrdersController } from '../src/modules/orders/orders.controller';
 import { PaymentsController } from '../src/modules/payments/payments.controller';
 import { SurpriseBagsController } from '../src/modules/surprise-bags/surprise-bags.controller';
 import { HealthController } from '../src/modules/health/health.controller';
+import { UploadsController } from '../src/modules/uploads/uploads.controller';
 
 describe('frontend API contract', () => {
   function httpContext(path = '/auth/me', language = 'en', query: Record<string, string> = {}): ExecutionContext {
@@ -127,7 +129,9 @@ describe('frontend API contract', () => {
   it('groups real API controllers by module in Swagger', () => {
     const expectedTags = new Map<Function, string[]>([
       [AuthController, ['auth']],
+      [AiController, ['ai assistant']],
       [HealthController, ['health']],
+      [UploadsController, ['uploads']],
       [CartsController, ['cart']],
       [MerchantStoresController, ['merchant stores']],
       [SurpriseBagsController, ['surprise bags']],
@@ -163,6 +167,74 @@ describe('frontend API contract', () => {
 
     expect(document.paths['/health']?.get?.tags).toEqual(['health']);
     expect(document.paths['/health/ready']?.get?.tags).toEqual(['health']);
+
+    await app.close();
+  });
+
+  it('documents free AI assistant and store analytics endpoints for frontend clients', async () => {
+    const app = await NestFactory.create(DocsOnlyModule, { logger: false });
+    const document = createSwaggerDocument(app);
+
+    expect(document.paths['/assistant/chat']?.post?.tags).toEqual(['ai assistant']);
+    expect(document.paths['/merchant-stores/{storeId}/analytics']?.get?.tags).toEqual(['ai assistant']);
+
+    await app.close();
+  });
+
+  it('documents multipart image uploads for frontend clients', async () => {
+    const app = await NestFactory.create(DocsOnlyModule, { logger: false });
+    const document = createSwaggerDocument(app);
+
+    expect(document.paths['/uploads/images']?.post?.requestBody).toMatchObject({
+      content: {
+        'multipart/form-data': {
+          schema: {
+            required: ['file'],
+          },
+        },
+      },
+    });
+
+    await app.close();
+  });
+
+  it('documents every JSON envelope response with a concrete example', async () => {
+    const app = await NestFactory.create(DocsOnlyModule, { logger: false });
+    const document = createSwaggerDocument(app);
+    const missingExamples: string[] = [];
+
+    for (const [path, pathItem] of Object.entries(document.paths)) {
+      for (const method of ['get', 'post', 'patch', 'delete'] as const) {
+        const operation = pathItem?.[method];
+        const responses = operation?.responses;
+
+        if (!responses) {
+          continue;
+        }
+
+        for (const [statusCode, response] of Object.entries(responses)) {
+          if (!response) {
+            continue;
+          }
+
+          if (!('content' in response)) {
+            continue;
+          }
+
+          const jsonContent = response.content?.['application/json'];
+          const required = jsonContent?.schema && 'required' in jsonContent.schema
+            ? jsonContent.schema.required
+            : undefined;
+          const isEnvelope = Array.isArray(required) && required.includes('success') && required.includes('data');
+
+          if (isEnvelope && !jsonContent?.example) {
+            missingExamples.push(`${method.toUpperCase()} ${path} ${statusCode}`);
+          }
+        }
+      }
+    }
+
+    expect(missingExamples).toEqual([]);
 
     await app.close();
   });

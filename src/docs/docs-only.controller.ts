@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../common/swagger/api-envelope.decorator';
+import { AssistantChatDto } from '../modules/ai/dto/assistant-chat.dto';
 import { LoginDto } from '../modules/auth/dto/login.dto';
 import { RegisterDto } from '../modules/auth/dto/register.dto';
 import { ForgotPasswordDto } from '../modules/auth/dto/forgot-password.dto';
@@ -32,6 +33,45 @@ export class HealthDocsController {
   @ApiOperation({ summary: 'Check whether the API and PostgreSQL are ready for traffic' })
   @ApiEnvelopeOk()
   getReadiness(): void {}
+}
+
+@ApiTags('uploads')
+@Controller('uploads')
+export class UploadsDocsController {
+  @Post('images')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Upload a store logo or surprise bag image' })
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      required: ['file'],
+      properties: {
+        file: { type: 'string', format: 'binary' },
+      },
+    },
+  })
+  @ApiEnvelopeCreated()
+  uploadImage(): void {}
+
+  @Get(':filename')
+  @ApiOperation({ summary: 'Read a previously uploaded image' })
+  readImage(@Param('filename') _filename: string): void {}
+}
+
+@ApiTags('ai assistant')
+@ApiBearerAuth()
+@Controller()
+export class AiDocsController {
+  @Get('merchant-stores/:storeId/analytics')
+  @ApiOperation({ summary: 'Free rules-based analytics for a merchant store dashboard' })
+  @ApiEnvelopeOk()
+  getStoreAnalytics(@Param('storeId') _storeId: string): void {}
+
+  @Post('assistant/chat')
+  @ApiOperation({ summary: 'Free rules-based assistant using store analytics, with Arabic and English support' })
+  @ApiEnvelopeOk()
+  chat(@Body() _dto: AssistantChatDto): void {}
 }
 
 @ApiTags('auth')

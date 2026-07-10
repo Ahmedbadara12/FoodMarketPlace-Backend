@@ -48,6 +48,9 @@ export class SurpriseBag {
   @Column({ type: 'text', nullable: true })
   description!: string | null;
 
+  @Column({ type: 'varchar', length: 500, nullable: true })
+  imageUrl!: string | null;
+
   @Column({
     type: 'enum',
     enum: SurpriseBagCategory,

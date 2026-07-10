@@ -72,6 +72,7 @@ describe('SurpriseBagsService', () => {
           originalPrice: '180.00',
           discountedPrice: '75.00',
           availableQuantity: 4,
+          imageUrl: '/uploads/bag.png',
           expirationTime: '2026-07-10T21:00:00.000Z',
         },
         'en',
@@ -82,6 +83,7 @@ describe('SurpriseBagsService', () => {
       expect.objectContaining({
         storeId: 'store-1',
         title: 'Evening bakery box',
+        imageUrl: '/uploads/bag.png',
         status: SurpriseBagStatus.ACTIVE,
       }),
     );

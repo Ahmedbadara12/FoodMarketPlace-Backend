@@ -14,6 +14,12 @@ export class CreateSurpriseBagDto {
   @Length(1, 1000)
   description?: string;
 
+  @ApiPropertyOptional({ example: '/uploads/bag-image.webp' })
+  @IsOptional()
+  @IsString()
+  @Length(1, 500)
+  imageUrl?: string;
+
   @ApiProperty({ enum: SurpriseBagCategory, example: SurpriseBagCategory.BAKERY })
   @IsEnum(SurpriseBagCategory)
   category!: SurpriseBagCategory;

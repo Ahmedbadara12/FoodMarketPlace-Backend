@@ -38,6 +38,7 @@ export class SurpriseBagsService {
       storeId,
       title: dto.title,
       description: dto.description ?? null,
+      imageUrl: dto.imageUrl ?? null,
       category: dto.category,
       originalPrice: dto.originalPrice,
       discountedPrice: dto.discountedPrice,

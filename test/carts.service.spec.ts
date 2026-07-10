@@ -90,6 +90,7 @@ describe('CartsService', () => {
       storeId,
       title: 'Evening bakery box',
       description: null,
+      imageUrl: null,
       category: SurpriseBagCategory.BAKERY,
       originalPrice: '180.00',
       discountedPrice: '75.00',
