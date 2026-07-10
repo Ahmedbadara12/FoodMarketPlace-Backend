@@ -18,7 +18,8 @@ describe('PermissionsGuard', () => {
     } as unknown as ExecutionContext;
   }
 
-  it('maps admin to all permissions and consumers to consumer permissions only', () => {
+  it('maps superadmin and admin to all permissions and consumers to consumer permissions only', () => {
+    expect(ROLE_PERMISSIONS[UserRole.SUPERADMIN]).toEqual(Object.values(Permission));
     expect(ROLE_PERMISSIONS[UserRole.ADMIN]).toContain(Permission.USERS_MANAGE);
     expect(ROLE_PERMISSIONS[UserRole.CONSUMER]).not.toContain(Permission.USERS_MANAGE);
   });
@@ -29,6 +30,7 @@ describe('PermissionsGuard', () => {
     } as unknown as Reflector;
     const guard = new PermissionsGuard(reflector);
 
+    expect(guard.canActivate(contextWithRole(UserRole.SUPERADMIN))).toBe(true);
     expect(guard.canActivate(contextWithRole(UserRole.ADMIN))).toBe(true);
     expect(guard.canActivate(contextWithRole(UserRole.MERCHANT))).toBe(false);
     expect(guard.canActivate(contextWithRole())).toBe(false);

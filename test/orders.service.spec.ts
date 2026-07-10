@@ -12,7 +12,6 @@ import {
 } from '../src/modules/payments/entities/payment.entity';
 import {
   SurpriseBag,
-  SurpriseBagCategory,
   SurpriseBagStatus,
 } from '../src/modules/surprise-bags/entities/surprise-bag.entity';
 import { UserRole } from '../src/modules/users/entities/user.entity';
@@ -31,6 +30,11 @@ describe('OrdersService', () => {
     id: 'merchant-1',
     email: 'merchant@example.com',
     role: UserRole.MERCHANT,
+  };
+  const superadmin: AuthenticatedUser = {
+    id: 'superadmin-1',
+    email: 'superadmin@example.com',
+    role: UserRole.SUPERADMIN,
   };
 
   let ordersRepository: {
@@ -82,7 +86,7 @@ describe('OrdersService', () => {
       title: 'Lunch rescue box',
       description: null,
       imageUrl: null,
-      category: SurpriseBagCategory.MEALS,
+      categoryId: 'category-1',
       originalPrice: '200.00',
       discountedPrice: '75.00',
       availableQuantity: quantity,
@@ -91,6 +95,7 @@ describe('OrdersService', () => {
       createdAt: new Date('2026-07-10T10:00:00.000Z'),
       orders: [],
       store: {} as MerchantStore,
+      category: undefined as never,
     };
   }
 
@@ -171,6 +176,34 @@ describe('OrdersService', () => {
     await expect(service.claimOrder(merchant, 'order-1', { qrCodeSecret: 'secret' }, 'en')).resolves.toMatchObject({
       status: OrderStatus.CLAIMED,
     });
+  });
+
+  it('allows superadmin to claim a paid order for any store', async () => {
+    ordersRepository.findOne.mockResolvedValue({
+      id: 'order-1',
+      status: OrderStatus.PAID,
+      qrCodeSecret: 'secret',
+      store: { userId: 'merchant-1' },
+    });
+    ordersRepository.save.mockImplementation(async (order) => order as Order);
+
+    await expect(service.claimOrder(superadmin, 'order-1', { qrCodeSecret: 'secret' }, 'en')).resolves.toMatchObject({
+      status: OrderStatus.CLAIMED,
+    });
+  });
+
+  it('rejects direct claim transitions from pending to claimed', async () => {
+    ordersRepository.findOne.mockResolvedValue({
+      id: 'order-1',
+      status: OrderStatus.PENDING,
+      qrCodeSecret: 'secret',
+      store: { userId: merchant.id },
+    });
+
+    await expect(
+      service.claimOrder(merchant, 'order-1', { qrCodeSecret: 'secret' }, 'en'),
+    ).rejects.toThrow(new BadRequestException('Order cannot be claimed'));
+    expect(ordersRepository.save).not.toHaveBeenCalled();
   });
 
   it('rejects claiming another merchant order', async () => {

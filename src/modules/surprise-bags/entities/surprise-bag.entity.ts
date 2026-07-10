@@ -8,15 +8,9 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import { Category } from '../../categories/entities/category.entity';
 import { MerchantStore } from '../../merchant-stores/entities/merchant-store.entity';
 import { Order } from '../../orders/entities/order.entity';
-
-export enum SurpriseBagCategory {
-  BAKERY = 'bakery',
-  MEALS = 'meals',
-  VEGETARIAN = 'vegetarian',
-  DESSERTS = 'desserts',
-}
 
 export enum SurpriseBagStatus {
   ACTIVE = 'active',
@@ -26,8 +20,8 @@ export enum SurpriseBagStatus {
 
 @Entity({ name: 'surprise_bags' })
 @Index('idx_surprise_bags_store_id', ['storeId'])
+@Index('idx_surprise_bags_category_id', ['categoryId'])
 @Index('idx_surprise_bags_status_expiration', ['status', 'expirationTime'])
-@Index('idx_surprise_bags_category', ['category'])
 export class SurpriseBag {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
@@ -51,11 +45,15 @@ export class SurpriseBag {
   @Column({ type: 'varchar', length: 500, nullable: true })
   imageUrl!: string | null;
 
-  @Column({
-    type: 'enum',
-    enum: SurpriseBagCategory,
+  @Column({ type: 'uuid' })
+  categoryId!: string;
+
+  @ManyToOne(() => Category, (category) => category.surpriseBags, {
+    nullable: false,
+    onDelete: 'RESTRICT',
   })
-  category!: SurpriseBagCategory;
+  @JoinColumn({ name: 'categoryId' })
+  category!: Category;
 
   @Column({ type: 'numeric', precision: 10, scale: 2 })
   originalPrice!: string;

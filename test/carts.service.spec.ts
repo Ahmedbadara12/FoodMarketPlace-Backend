@@ -7,11 +7,7 @@ import { Cart, CartStatus } from '../src/modules/carts/entities/cart.entity';
 import { CartsService } from '../src/modules/carts/carts.service';
 import { OrderStatus } from '../src/modules/orders/entities/order.entity';
 import { Payment, PaymentProvider, PaymentStatus } from '../src/modules/payments/entities/payment.entity';
-import {
-  SurpriseBag,
-  SurpriseBagCategory,
-  SurpriseBagStatus,
-} from '../src/modules/surprise-bags/entities/surprise-bag.entity';
+import { SurpriseBag, SurpriseBagStatus } from '../src/modules/surprise-bags/entities/surprise-bag.entity';
 import { UserRole } from '../src/modules/users/entities/user.entity';
 
 jest.mock('crypto', () => ({
@@ -91,7 +87,7 @@ describe('CartsService', () => {
       title: 'Evening bakery box',
       description: null,
       imageUrl: null,
-      category: SurpriseBagCategory.BAKERY,
+      categoryId: 'category-1',
       originalPrice: '180.00',
       discountedPrice: '75.00',
       availableQuantity: quantity,
@@ -99,6 +95,7 @@ describe('CartsService', () => {
       createdAt: new Date('2026-07-10T10:00:00.000Z'),
       expirationTime: new Date('2026-07-10T22:00:00.000Z'),
       store: undefined as never,
+      category: undefined as never,
       orders: [],
     };
   }

@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { I18nService, SupportedLanguage } from '../../common/i18n/i18n.service';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
+import { Category } from '../categories/entities/category.entity';
 import { MerchantStore } from '../merchant-stores/entities/merchant-store.entity';
 import { UserRole } from '../users/entities/user.entity';
 import { CreateSurpriseBagDto } from './dto/create-surprise-bag.dto';
@@ -15,6 +16,8 @@ export class SurpriseBagsService {
     private readonly bagsRepository: Repository<SurpriseBag>,
     @InjectRepository(MerchantStore)
     private readonly storesRepository: Repository<MerchantStore>,
+    @InjectRepository(Category)
+    private readonly categoriesRepository: Repository<Category>,
     private readonly i18n: I18nService,
   ) {}
 
@@ -30,16 +33,24 @@ export class SurpriseBagsService {
       throw new NotFoundException(this.i18n.translate('store.notFound', language));
     }
 
-    if (user.role !== UserRole.ADMIN && store.userId !== user.id) {
+    if (![UserRole.ADMIN, UserRole.SUPERADMIN].includes(user.role) && store.userId !== user.id) {
       throw new ForbiddenException(this.i18n.translate('bag.forbidden', language));
+    }
+
+    const category = await this.categoriesRepository.findOne({
+      where: { id: dto.categoryId, storeId },
+    });
+
+    if (!category) {
+      throw new NotFoundException(this.i18n.translate('category.notFound', language));
     }
 
     const bag = this.bagsRepository.create({
       storeId,
+      categoryId: dto.categoryId,
       title: dto.title,
       description: dto.description ?? null,
       imageUrl: dto.imageUrl ?? null,
-      category: dto.category,
       originalPrice: dto.originalPrice,
       discountedPrice: dto.discountedPrice,
       availableQuantity: dto.availableQuantity,
@@ -56,6 +67,7 @@ export class SurpriseBagsService {
         storeId,
         status: SurpriseBagStatus.ACTIVE,
       },
+      relations: { category: true },
       order: {
         expirationTime: 'ASC',
       },

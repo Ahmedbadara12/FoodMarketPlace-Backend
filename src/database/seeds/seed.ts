@@ -1,6 +1,7 @@
 import 'reflect-metadata';
 import * as bcrypt from 'bcrypt';
 import dataSource from '../data-source';
+import { Category } from '../../modules/categories/entities/category.entity';
 import { MerchantStore } from '../../modules/merchant-stores/entities/merchant-store.entity';
 import { SurpriseBag, SurpriseBagStatus } from '../../modules/surprise-bags/entities/surprise-bag.entity';
 import { User } from '../../modules/users/entities/user.entity';
@@ -11,6 +12,7 @@ async function seed(): Promise<void> {
 
   const usersRepository = dataSource.getRepository(User);
   const storesRepository = dataSource.getRepository(MerchantStore);
+  const categoriesRepository = dataSource.getRepository(Category);
   const bagsRepository = dataSource.getRepository(SurpriseBag);
   const userByEmail = new Map<string, User>();
 
@@ -57,11 +59,40 @@ async function seed(): Promise<void> {
     }
   }
 
+  for (const seedCategory of egyptSeedData.categories) {
+    const store = await storesRepository.findOne({ where: { storeName: seedCategory.storeName } });
+
+    if (!store) {
+      throw new Error(`Missing seed store: ${seedCategory.storeName}`);
+    }
+
+    const existingCategory = await categoriesRepository.findOne({
+      where: { storeId: store.id, name: seedCategory.name },
+    });
+
+    if (!existingCategory) {
+      await categoriesRepository.save(
+        categoriesRepository.create({
+          storeId: store.id,
+          name: seedCategory.name,
+        }),
+      );
+    }
+  }
+
   for (const seedBag of egyptSeedData.surpriseBags) {
     const store = await storesRepository.findOne({ where: { storeName: seedBag.storeName } });
 
     if (!store) {
       throw new Error(`Missing seed store: ${seedBag.storeName}`);
+    }
+
+    const category = await categoriesRepository.findOne({
+      where: { storeId: store.id, name: seedBag.categoryName },
+    });
+
+    if (!category) {
+      throw new Error(`Missing seed category: ${seedBag.categoryName}`);
     }
 
     const existingBag = await bagsRepository.findOne({
@@ -75,9 +106,9 @@ async function seed(): Promise<void> {
       await bagsRepository.save(
         bagsRepository.create({
           storeId: store.id,
+          categoryId: category.id,
           title: seedBag.title,
           description: seedBag.description,
-          category: seedBag.category,
           originalPrice: seedBag.originalPrice,
           discountedPrice: seedBag.discountedPrice,
           availableQuantity: seedBag.availableQuantity,

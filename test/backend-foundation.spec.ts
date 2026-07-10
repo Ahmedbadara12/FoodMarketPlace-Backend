@@ -5,6 +5,8 @@ import { AppModule } from '../src/app.module';
 import { appDataSourceOptions } from '../src/database/data-source';
 import { AuditModule } from '../src/modules/audit/audit.module';
 import { CartsModule } from '../src/modules/carts/carts.module';
+import { CategoriesModule } from '../src/modules/categories/categories.module';
+import { Category } from '../src/modules/categories/entities/category.entity';
 import { MerchantStoresModule } from '../src/modules/merchant-stores/merchant-stores.module';
 import { OrdersModule } from '../src/modules/orders/orders.module';
 import { PaymentsModule } from '../src/modules/payments/payments.module';
@@ -18,6 +20,7 @@ describe('backend foundation', () => {
 
     expect(imports).toContain(UsersModule);
     expect(imports).toContain(CartsModule);
+    expect(imports).toContain(CategoriesModule);
     expect(imports).toContain(MerchantStoresModule);
     expect(imports).toContain(SurpriseBagsModule);
     expect(imports).toContain(OrdersModule);
@@ -29,12 +32,15 @@ describe('backend foundation', () => {
 
   it('registers core entities and lookup indexes in TypeORM metadata', () => {
     expect(appDataSourceOptions.type).toBe('postgres');
-    expect(appDataSourceOptions.entities).toHaveLength(9);
+    expect(appDataSourceOptions.entities).toContain(Category);
+    expect(appDataSourceOptions.entities).toHaveLength(10);
 
     const indexNames = getMetadataArgsStorage().indices.map((index) => index.name);
     expect(indexNames).toContain('idx_merchant_stores_latitude_longitude');
     expect(indexNames).toContain('idx_carts_consumer_active_unique');
     expect(indexNames).toContain('idx_cart_items_cart_bag_unique');
+    expect(indexNames).toContain('idx_categories_store_id');
+    expect(indexNames).toContain('idx_categories_store_name_unique');
     expect(indexNames).toContain('idx_orders_status_created_at');
     expect(indexNames).toContain('idx_orders_status_expires_at');
     expect(indexNames).toContain('idx_payments_order_id_unique');

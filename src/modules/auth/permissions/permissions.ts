@@ -11,6 +11,7 @@ export enum Permission {
 }
 
 export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
+  [UserRole.SUPERADMIN]: Object.values(Permission),
   [UserRole.ADMIN]: Object.values(Permission),
   [UserRole.MERCHANT]: [Permission.STORES_MANAGE, Permission.ORDERS_MANAGE],
   [UserRole.CONSUMER]: [Permission.REVIEWS_CREATE],

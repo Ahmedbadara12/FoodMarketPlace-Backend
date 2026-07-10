@@ -1,0 +1,15 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { MerchantStore } from '../merchant-stores/entities/merchant-store.entity';
+import { SurpriseBag } from '../surprise-bags/entities/surprise-bag.entity';
+import { CategoriesController } from './categories.controller';
+import { CategoriesService } from './categories.service';
+import { Category } from './entities/category.entity';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Category, MerchantStore, SurpriseBag])],
+  controllers: [CategoriesController],
+  providers: [CategoriesService],
+  exports: [TypeOrmModule, CategoriesService],
+})
+export class CategoriesModule {}

@@ -9,6 +9,8 @@ import { ForgotPasswordDto } from '../modules/auth/dto/forgot-password.dto';
 import { ResetPasswordDto } from '../modules/auth/dto/reset-password.dto';
 import { AddCartItemDto } from '../modules/carts/dto/add-cart-item.dto';
 import { UpdateCartItemDto } from '../modules/carts/dto/update-cart-item.dto';
+import { CreateCategoryDto } from '../modules/categories/dto/create-category.dto';
+import { UpdateCategoryDto } from '../modules/categories/dto/update-category.dto';
 import { ListUsersQueryDto } from '../modules/users/dto/list-users-query.dto';
 import { UpdateUserDto } from '../modules/users/dto/update-user.dto';
 import { DiscoverBagsQueryDto } from '../modules/discovery/dto/discover-bags-query.dto';
@@ -160,6 +162,35 @@ export class CartsDocsController {
   @ApiOperation({ summary: 'Checkout cart into pending orders and payments' })
   @ApiEnvelopeCreated()
   checkout(): void {}
+}
+
+@ApiTags('categories')
+@ApiBearerAuth()
+@Controller('merchant-stores/:storeId/categories')
+export class CategoriesDocsController {
+  @Post()
+  @ApiOperation({ summary: 'Create a merchant-owned food category for a store' })
+  @ApiEnvelopeCreated()
+  createCategory(@Param('storeId') _storeId: string, @Body() _dto: CreateCategoryDto): void {}
+
+  @Get()
+  @ApiOperation({ summary: 'List merchant-owned food categories for a store' })
+  @ApiEnvelopeOk()
+  getCategoriesByStore(@Param('storeId') _storeId: string): void {}
+
+  @Patch(':categoryId')
+  @ApiOperation({ summary: 'Update a merchant-owned food category name' })
+  @ApiEnvelopeOk()
+  updateCategory(
+    @Param('storeId') _storeId: string,
+    @Param('categoryId') _categoryId: string,
+    @Body() _dto: UpdateCategoryDto,
+  ): void {}
+
+  @Delete(':categoryId')
+  @ApiOperation({ summary: 'Delete an empty category after active bags are reassigned or expired' })
+  @ApiEnvelopeOk()
+  deleteCategory(@Param('storeId') _storeId: string, @Param('categoryId') _categoryId: string): void {}
 }
 
 @ApiTags('merchant stores')

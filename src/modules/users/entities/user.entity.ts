@@ -17,6 +17,7 @@ export enum UserRole {
   CONSUMER = 'consumer',
   MERCHANT = 'merchant',
   ADMIN = 'admin',
+  SUPERADMIN = 'superadmin',
 }
 
 @Entity({ name: 'users' })

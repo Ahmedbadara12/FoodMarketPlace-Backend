@@ -44,7 +44,7 @@ export class OrdersController {
   @Patch(':orderId/claim')
   @ApiOperation({ summary: 'Merchant claims a paid order using the QR secret' })
   @ApiEnvelopeOk()
-  @Roles(UserRole.MERCHANT, UserRole.ADMIN)
+  @Roles(UserRole.MERCHANT, UserRole.ADMIN, UserRole.SUPERADMIN)
   claimOrder(
     @CurrentUser() user: AuthenticatedUser,
     @Param('orderId') orderId: string,

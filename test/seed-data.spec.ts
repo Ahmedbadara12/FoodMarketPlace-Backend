@@ -2,9 +2,21 @@ import { egyptSeedData } from '../src/database/seeds/egypt-seed-data';
 import { UserRole } from '../src/modules/users/entities/user.entity';
 
 describe('egyptSeedData', () => {
-  it('includes admin, merchant, and consumer accounts for frontend development', () => {
+  it('includes superadmin, admin, merchant, and consumer accounts for frontend development', () => {
     expect(egyptSeedData.users.map((user) => user.role)).toEqual(
-      expect.arrayContaining([UserRole.ADMIN, UserRole.MERCHANT, UserRole.CONSUMER]),
+      expect.arrayContaining([UserRole.SUPERADMIN, UserRole.ADMIN, UserRole.MERCHANT, UserRole.CONSUMER]),
+    );
+  });
+
+  it('includes a stable superadmin login for protected admin workflows', () => {
+    expect(egyptSeedData.users).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          email: 'superadmin@foodrescue.eg',
+          password: expect.any(String),
+          role: UserRole.SUPERADMIN,
+        }),
+      ]),
     );
   });
 
@@ -16,5 +28,17 @@ describe('egyptSeedData', () => {
       ]),
     );
     expect(egyptSeedData.surpriseBags.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('includes recommended merchant categories for Egypt launch stores', () => {
+    expect(egyptSeedData.categories.map((category) => category.name)).toEqual(
+      expect.arrayContaining([
+        'Bakery & Pastries',
+        'Ready Meals',
+        'Fresh Produce & Salads',
+        'Groceries & Dairy',
+        'Desserts & Drinks',
+      ]),
+    );
   });
 });

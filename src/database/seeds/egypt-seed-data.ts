@@ -1,8 +1,14 @@
-import { SurpriseBagCategory } from '../../modules/surprise-bags/entities/surprise-bag.entity';
 import { UserRole } from '../../modules/users/entities/user.entity';
 
 export const egyptSeedData = {
   users: [
+    {
+      name: 'Super Admin Egypt',
+      email: 'superadmin@foodrescue.eg',
+      password: 'SuperAdminPass123!',
+      role: UserRole.SUPERADMIN,
+      phoneNumber: '+201000000000',
+    },
     {
       name: 'Admin Egypt',
       email: 'admin@foodrescue.eg',
@@ -51,12 +57,34 @@ export const egyptSeedData = {
       pickupEnd: '20:30',
     },
   ],
+  categories: [
+    {
+      storeName: 'Zamalek Bakery',
+      name: 'Bakery & Pastries',
+    },
+    {
+      storeName: 'Zamalek Bakery',
+      name: 'Desserts & Drinks',
+    },
+    {
+      storeName: 'Dokki Meals',
+      name: 'Ready Meals',
+    },
+    {
+      storeName: 'Dokki Meals',
+      name: 'Fresh Produce & Salads',
+    },
+    {
+      storeName: 'Dokki Meals',
+      name: 'Groceries & Dairy',
+    },
+  ],
   surpriseBags: [
     {
       storeName: 'Zamalek Bakery',
       title: 'Evening bakery box',
       description: 'Mixed pastries, baladi bread, and sweet bakes from today.',
-      category: SurpriseBagCategory.BAKERY,
+      categoryName: 'Bakery & Pastries',
       originalPrice: '180.00',
       discountedPrice: '75.00',
       availableQuantity: 6,
@@ -66,7 +94,7 @@ export const egyptSeedData = {
       storeName: 'Dokki Meals',
       title: 'Lunch rescue meal',
       description: 'Fresh cooked meal box with rice, vegetables, and protein.',
-      category: SurpriseBagCategory.MEALS,
+      categoryName: 'Ready Meals',
       originalPrice: '220.00',
       discountedPrice: '95.00',
       availableQuantity: 5,
@@ -76,7 +104,7 @@ export const egyptSeedData = {
       storeName: 'Dokki Meals',
       title: 'Vegetarian dinner box',
       description: 'Vegetarian Egyptian comfort food packed for pickup.',
-      category: SurpriseBagCategory.VEGETARIAN,
+      categoryName: 'Ready Meals',
       originalPrice: '160.00',
       discountedPrice: '70.00',
       availableQuantity: 4,

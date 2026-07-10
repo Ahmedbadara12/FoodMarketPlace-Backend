@@ -27,21 +27,21 @@ describe('StoreAnalyticsService', () => {
         status: OrderStatus.PAID,
         quantity: 2,
         totalAmount: '120.00',
-        bag: { title: 'Bakery rescue', category: 'bakery' },
+        bag: { title: 'Bakery rescue', category: { name: 'Bakery & Pastries' } },
       },
       {
         id: 'order-2',
         status: OrderStatus.CLAIMED,
         quantity: 1,
         totalAmount: '80.00',
-        bag: { title: 'Bakery rescue', category: 'bakery' },
+        bag: { title: 'Bakery rescue', category: { name: 'Bakery & Pastries' } },
       },
       {
         id: 'order-3',
         status: OrderStatus.CANCELLED,
         quantity: 1,
         totalAmount: '50.00',
-        bag: { title: 'Dessert box', category: 'desserts' },
+        bag: { title: 'Dessert box', category: { name: 'Desserts & Drinks' } },
       },
     ]);
 
@@ -62,7 +62,7 @@ describe('StoreAnalyticsService', () => {
         averageOrderValue: '100.00',
         itemsSold: 3,
       },
-      topCategories: [{ category: 'bakery', orders: 2, revenue: '200.00', quantity: 3 }],
+      topCategories: [{ category: 'Bakery & Pastries', orders: 2, revenue: '200.00', quantity: 3 }],
       topBags: [{ title: 'Bakery rescue', orders: 2, revenue: '200.00', quantity: 3 }],
       insights: expect.arrayContaining([
         expect.objectContaining({ type: 'top_category', severity: 'info' }),

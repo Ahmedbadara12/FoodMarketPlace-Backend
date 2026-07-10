@@ -100,13 +100,21 @@ const store = {
   createdAt: '2026-07-10T09:00:00.000Z',
 };
 
+const category = {
+  id: '6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8',
+  storeId: store.id,
+  name: 'Bakery & Pastries',
+  createdAt: '2026-07-10T09:30:00.000Z',
+};
+
 const bag = {
   id: 'bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10',
   storeId: store.id,
   title: 'Evening bakery box',
   description: 'A mixed box of fresh pastries and bread from today.',
   imageUrl: '/uploads/evening-bakery-box.webp',
-  category: 'bakery',
+  categoryId: category.id,
+  category,
   originalPrice: '180.00',
   discountedPrice: '75.00',
   availableQuantity: 4,
@@ -169,13 +177,13 @@ const analytics = {
     averageOrderValue: '142.31',
     itemsSold: 26,
   },
-  topCategories: [{ category: 'bakery', orders: 10, revenue: '1450.00', quantity: 20 }],
+  topCategories: [{ category: 'Bakery & Pastries', orders: 10, revenue: '1450.00', quantity: 20 }],
   topBags: [{ title: 'Evening bakery box', orders: 8, revenue: '1200.00', quantity: 16 }],
   insights: [
     {
       type: 'top_category',
       severity: 'info',
-      message: 'bakery is your strongest category.',
+      message: 'Bakery & Pastries is your strongest category.',
     },
   ],
 };
@@ -285,6 +293,15 @@ const responseExamples: Record<string, Record<string, unknown>> = {
   'POST /merchant-stores': envelope('/merchant-stores', { ...store, isVerified: false }),
   'GET /merchant-stores/mine': envelope('/merchant-stores/mine', [store]),
   'GET /merchant-stores/{storeId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777', store),
+  'POST /merchant-stores/{storeId}/categories': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories', category),
+  'GET /merchant-stores/{storeId}/categories': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories', [category]),
+  'PATCH /merchant-stores/{storeId}/categories/{categoryId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories/6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8', {
+    ...category,
+    name: 'Desserts & Drinks',
+  }),
+  'DELETE /merchant-stores/{storeId}/categories/{categoryId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories/6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8', {
+    success: true,
+  }),
   'PATCH /merchant-stores/{storeId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777', {
     ...store,
     storeName: 'Zamalek Bakery Updated',

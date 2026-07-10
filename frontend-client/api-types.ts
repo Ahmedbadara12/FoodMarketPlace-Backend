@@ -312,6 +312,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/merchant-stores/{storeId}/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List merchant-owned food categories for a store */
+        get: operations["CategoriesDocsController_getCategoriesByStore"];
+        put?: never;
+        /** Create a merchant-owned food category for a store */
+        post: operations["CategoriesDocsController_createCategory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/merchant-stores/{storeId}/categories/{categoryId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete an empty category after active bags are reassigned or expired */
+        delete: operations["CategoriesDocsController_deleteCategory"];
+        options?: never;
+        head?: never;
+        /** Update a merchant-owned food category name */
+        patch: operations["CategoriesDocsController_updateCategory"];
+        trace?: never;
+    };
     "/merchant-stores": {
         parameters: {
             query?: never;
@@ -690,7 +726,7 @@ export interface components {
              * @example merchant
              * @enum {string}
              */
-            role: "consumer" | "merchant" | "admin";
+            role: "consumer" | "merchant" | "admin" | "superadmin";
             /** @example +201000000000 */
             phoneNumber?: string;
         };
@@ -720,6 +756,14 @@ export interface components {
             /** @example 3 */
             quantity: number;
         };
+        CreateCategoryDto: {
+            /** @example Bakery & Pastries */
+            name: string;
+        };
+        UpdateCategoryDto: {
+            /** @example Desserts & Drinks */
+            name: string;
+        };
         CreateMerchantStoreDto: {
             /** @example Zamalek Bakery */
             storeName: string;
@@ -743,11 +787,8 @@ export interface components {
             description?: string;
             /** @example /uploads/bag-image.webp */
             imageUrl?: string;
-            /**
-             * @example bakery
-             * @enum {string}
-             */
-            category: "bakery" | "meals" | "vegetarian" | "desserts";
+            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+            categoryId: string;
             /** @example 180.00 */
             originalPrice: string;
             /** @example 75.00 */
@@ -795,7 +836,7 @@ export interface components {
              * @example merchant
              * @enum {string}
              */
-            role?: "consumer" | "merchant" | "admin";
+            role?: "consumer" | "merchant" | "admin" | "superadmin";
             /** @example +201000000000 */
             phoneNumber?: Record<string, never>;
         };
@@ -1194,7 +1235,7 @@ export interface operations {
                      *         },
                      *         "topCategories": [
                      *           {
-                     *             "category": "bakery",
+                     *             "category": "Bakery & Pastries",
                      *             "orders": 10,
                      *             "revenue": "1450.00",
                      *             "quantity": 20
@@ -1212,7 +1253,7 @@ export interface operations {
                      *           {
                      *             "type": "top_category",
                      *             "severity": "info",
-                     *             "message": "bakery is your strongest category."
+                     *             "message": "Bakery & Pastries is your strongest category."
                      *           }
                      *         ]
                      *       },
@@ -1246,7 +1287,7 @@ export interface operations {
                                 itemsSold: number;
                             };
                             topCategories: {
-                                /** @example bakery */
+                                /** @example Bakery & Pastries */
                                 category: string;
                                 /** @example 10 */
                                 orders: number;
@@ -1270,7 +1311,7 @@ export interface operations {
                                 type: string;
                                 /** @example info */
                                 severity: string;
-                                /** @example bakery is your strongest category. */
+                                /** @example Bakery & Pastries is your strongest category. */
                                 message: string;
                             }[];
                         };
@@ -1334,7 +1375,7 @@ export interface operations {
                      *           },
                      *           "topCategories": [
                      *             {
-                     *               "category": "bakery",
+                     *               "category": "Bakery & Pastries",
                      *               "orders": 10,
                      *               "revenue": "1450.00",
                      *               "quantity": 20
@@ -1352,7 +1393,7 @@ export interface operations {
                      *             {
                      *               "type": "top_category",
                      *               "severity": "info",
-                     *               "message": "bakery is your strongest category."
+                     *               "message": "Bakery & Pastries is your strongest category."
                      *             }
                      *           ]
                      *         }
@@ -1395,7 +1436,7 @@ export interface operations {
                                     itemsSold: number;
                                 };
                                 topCategories: {
-                                    /** @example bakery */
+                                    /** @example Bakery & Pastries */
                                     category: string;
                                     /** @example 10 */
                                     orders: number;
@@ -1419,7 +1460,7 @@ export interface operations {
                                     type: string;
                                     /** @example info */
                                     severity: string;
-                                    /** @example bakery is your strongest category. */
+                                    /** @example Bakery & Pastries is your strongest category. */
                                     message: string;
                                 }[];
                             };
@@ -1981,7 +2022,13 @@ export interface operations {
                      *               "title": "Evening bakery box",
                      *               "description": "A mixed box of fresh pastries and bread from today.",
                      *               "imageUrl": "/uploads/evening-bakery-box.webp",
-                     *               "category": "bakery",
+                     *               "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *               "category": {
+                     *                 "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *                 "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *                 "name": "Bakery & Pastries",
+                     *                 "createdAt": "2026-07-10T09:30:00.000Z"
+                     *               },
                      *               "originalPrice": "180.00",
                      *               "discountedPrice": "75.00",
                      *               "availableQuantity": 4,
@@ -2031,8 +2078,21 @@ export interface operations {
                                     description: string;
                                     /** @example /uploads/evening-bakery-box.webp */
                                     imageUrl: string;
-                                    /** @example bakery */
-                                    category: string;
+                                    /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                    categoryId: string;
+                                    category: {
+                                        /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                        id: string;
+                                        /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                        storeId: string;
+                                        /** @example Bakery & Pastries */
+                                        name: string;
+                                        /**
+                                         * Format: date-time
+                                         * @example 2026-07-10T09:30:00.000Z
+                                         */
+                                        createdAt: string;
+                                    };
                                     /** @example 180.00 */
                                     originalPrice: string;
                                     /** @example 75.00 */
@@ -2175,7 +2235,13 @@ export interface operations {
                      *               "title": "Evening bakery box",
                      *               "description": "A mixed box of fresh pastries and bread from today.",
                      *               "imageUrl": "/uploads/evening-bakery-box.webp",
-                     *               "category": "bakery",
+                     *               "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *               "category": {
+                     *                 "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *                 "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *                 "name": "Bakery & Pastries",
+                     *                 "createdAt": "2026-07-10T09:30:00.000Z"
+                     *               },
                      *               "originalPrice": "180.00",
                      *               "discountedPrice": "75.00",
                      *               "availableQuantity": 4,
@@ -2225,8 +2291,21 @@ export interface operations {
                                     description: string;
                                     /** @example /uploads/evening-bakery-box.webp */
                                     imageUrl: string;
-                                    /** @example bakery */
-                                    category: string;
+                                    /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                    categoryId: string;
+                                    category: {
+                                        /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                        id: string;
+                                        /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                        storeId: string;
+                                        /** @example Bakery & Pastries */
+                                        name: string;
+                                        /**
+                                         * Format: date-time
+                                         * @example 2026-07-10T09:30:00.000Z
+                                         */
+                                        createdAt: string;
+                                    };
                                     /** @example 180.00 */
                                     originalPrice: string;
                                     /** @example 75.00 */
@@ -2373,7 +2452,13 @@ export interface operations {
                      *               "title": "Evening bakery box",
                      *               "description": "A mixed box of fresh pastries and bread from today.",
                      *               "imageUrl": "/uploads/evening-bakery-box.webp",
-                     *               "category": "bakery",
+                     *               "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *               "category": {
+                     *                 "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *                 "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *                 "name": "Bakery & Pastries",
+                     *                 "createdAt": "2026-07-10T09:30:00.000Z"
+                     *               },
                      *               "originalPrice": "180.00",
                      *               "discountedPrice": "75.00",
                      *               "availableQuantity": 4,
@@ -2423,8 +2508,21 @@ export interface operations {
                                     description: string;
                                     /** @example /uploads/evening-bakery-box.webp */
                                     imageUrl: string;
-                                    /** @example bakery */
-                                    category: string;
+                                    /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                    categoryId: string;
+                                    category: {
+                                        /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                        id: string;
+                                        /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                        storeId: string;
+                                        /** @example Bakery & Pastries */
+                                        name: string;
+                                        /**
+                                         * Format: date-time
+                                         * @example 2026-07-10T09:30:00.000Z
+                                         */
+                                        createdAt: string;
+                                    };
                                     /** @example 180.00 */
                                     originalPrice: string;
                                     /** @example 75.00 */
@@ -2598,6 +2696,274 @@ export interface operations {
                                 status: string;
                                 items: unknown[];
                             };
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    CategoriesDocsController_getCategoriesByStore: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "name": "Bakery & Pastries",
+                     *           "createdAt": "2026-07-10T09:30:00.000Z"
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example Bakery & Pastries */
+                            name: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:30:00.000Z
+                             */
+                            createdAt: string;
+                        }[];
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    CategoriesDocsController_createCategory: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCategoryDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "name": "Bakery & Pastries",
+                     *         "createdAt": "2026-07-10T09:30:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example Bakery & Pastries */
+                            name: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:30:00.000Z
+                             */
+                            createdAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    CategoriesDocsController_deleteCategory: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories/6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    CategoriesDocsController_updateCategory: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+                categoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCategoryDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "name": "Desserts & Drinks",
+                     *         "createdAt": "2026-07-10T09:30:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories/6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example Desserts & Drinks */
+                            name: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:30:00.000Z
+                             */
+                            createdAt: string;
                         };
                         meta: {
                             /** @example /auth/login */
@@ -2910,7 +3276,13 @@ export interface operations {
                      *           "title": "Evening bakery box",
                      *           "description": "A mixed box of fresh pastries and bread from today.",
                      *           "imageUrl": "/uploads/evening-bakery-box.webp",
-                     *           "category": "bakery",
+                     *           "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *           "category": {
+                     *             "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "name": "Bakery & Pastries",
+                     *             "createdAt": "2026-07-10T09:30:00.000Z"
+                     *           },
                      *           "originalPrice": "180.00",
                      *           "discountedPrice": "75.00",
                      *           "availableQuantity": 4,
@@ -2940,8 +3312,21 @@ export interface operations {
                             description: string;
                             /** @example /uploads/evening-bakery-box.webp */
                             imageUrl: string;
-                            /** @example bakery */
-                            category: string;
+                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                            categoryId: string;
+                            category: {
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example Bakery & Pastries */
+                                name: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T09:30:00.000Z
+                                 */
+                                createdAt: string;
+                            };
                             /** @example 180.00 */
                             originalPrice: string;
                             /** @example 75.00 */
@@ -3009,7 +3394,13 @@ export interface operations {
                      *         "title": "Evening bakery box",
                      *         "description": "A mixed box of fresh pastries and bread from today.",
                      *         "imageUrl": "/uploads/evening-bakery-box.webp",
-                     *         "category": "bakery",
+                     *         "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *         "category": {
+                     *           "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "name": "Bakery & Pastries",
+                     *           "createdAt": "2026-07-10T09:30:00.000Z"
+                     *         },
                      *         "originalPrice": "180.00",
                      *         "discountedPrice": "75.00",
                      *         "availableQuantity": 4,
@@ -3038,8 +3429,21 @@ export interface operations {
                             description: string;
                             /** @example /uploads/evening-bakery-box.webp */
                             imageUrl: string;
-                            /** @example bakery */
-                            category: string;
+                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                            categoryId: string;
+                            category: {
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example Bakery & Pastries */
+                                name: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T09:30:00.000Z
+                                 */
+                                createdAt: string;
+                            };
                             /** @example 180.00 */
                             originalPrice: string;
                             /** @example 75.00 */
@@ -3203,7 +3607,13 @@ export interface operations {
                      *             "title": "Evening bakery box",
                      *             "description": "A mixed box of fresh pastries and bread from today.",
                      *             "imageUrl": "/uploads/evening-bakery-box.webp",
-                     *             "category": "bakery",
+                     *             "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *             "category": {
+                     *               "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *               "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *               "name": "Bakery & Pastries",
+                     *               "createdAt": "2026-07-10T09:30:00.000Z"
+                     *             },
                      *             "originalPrice": "180.00",
                      *             "discountedPrice": "75.00",
                      *             "availableQuantity": 4,
@@ -3274,8 +3684,21 @@ export interface operations {
                                 description: string;
                                 /** @example /uploads/evening-bakery-box.webp */
                                 imageUrl: string;
-                                /** @example bakery */
-                                category: string;
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                categoryId: string;
+                                category: {
+                                    /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                    id: string;
+                                    /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                    storeId: string;
+                                    /** @example Bakery & Pastries */
+                                    name: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T09:30:00.000Z
+                                     */
+                                    createdAt: string;
+                                };
                                 /** @example 180.00 */
                                 originalPrice: string;
                                 /** @example 75.00 */
@@ -3980,7 +4403,7 @@ export interface operations {
             query?: {
                 page?: number;
                 limit?: number;
-                role?: "consumer" | "merchant" | "admin";
+                role?: "consumer" | "merchant" | "admin" | "superadmin";
                 search?: string;
                 /** @description Response language override. If omitted, x-language or Accept-Language is used. */
                 lang?: "en" | "ar";
@@ -4637,7 +5060,7 @@ export interface operations {
                 lat: number;
                 lng: number;
                 radiusKm?: number;
-                category?: "bakery" | "meals" | "vegetarian" | "desserts";
+                categoryId?: string;
                 maxPrice?: string;
                 /** @description Response language override. If omitted, x-language or Accept-Language is used. */
                 lang?: "en" | "ar";
@@ -4663,7 +5086,13 @@ export interface operations {
                      *           "title": "Evening bakery box",
                      *           "description": "A mixed box of fresh pastries and bread from today.",
                      *           "imageUrl": "/uploads/evening-bakery-box.webp",
-                     *           "category": "bakery",
+                     *           "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *           "category": {
+                     *             "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "name": "Bakery & Pastries",
+                     *             "createdAt": "2026-07-10T09:30:00.000Z"
+                     *           },
                      *           "originalPrice": "180.00",
                      *           "discountedPrice": "75.00",
                      *           "availableQuantity": 4,
@@ -4707,8 +5136,21 @@ export interface operations {
                             description: string;
                             /** @example /uploads/evening-bakery-box.webp */
                             imageUrl: string;
-                            /** @example bakery */
-                            category: string;
+                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                            categoryId: string;
+                            category: {
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example Bakery & Pastries */
+                                name: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T09:30:00.000Z
+                                 */
+                                createdAt: string;
+                            };
                             /** @example 180.00 */
                             originalPrice: string;
                             /** @example 75.00 */

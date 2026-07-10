@@ -10,12 +10,13 @@ import { DataSource, Repository } from 'typeorm';
 import { I18nService, SupportedLanguage } from '../../common/i18n/i18n.service';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
 import { MerchantStore } from '../merchant-stores/entities/merchant-store.entity';
+import { Payment, PaymentProvider, PaymentStatus } from '../payments/entities/payment.entity';
 import { SurpriseBag, SurpriseBagStatus } from '../surprise-bags/entities/surprise-bag.entity';
 import { UserRole } from '../users/entities/user.entity';
 import { ClaimOrderDto } from './dto/claim-order.dto';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { Order, OrderStatus } from './entities/order.entity';
-import { Payment, PaymentProvider, PaymentStatus } from '../payments/entities/payment.entity';
+import { transitionOrderStatus } from './order-state-machine';
 
 const ORDER_RESERVATION_MINUTES = 15;
 
@@ -113,15 +114,15 @@ export class OrdersService {
 
     this.assertCanClaimOrder(user, order.store, language);
 
-    if (order.status !== OrderStatus.PAID) {
-      throw new BadRequestException(this.i18n.translate('order.notClaimable', language));
-    }
-
     if (order.qrCodeSecret !== dto.qrCodeSecret) {
       throw new BadRequestException(this.i18n.translate('order.invalidQr', language));
     }
 
-    order.status = OrderStatus.CLAIMED;
+    transitionOrderStatus(
+      order,
+      OrderStatus.CLAIMED,
+      this.i18n.translate('order.notClaimable', language),
+    );
 
     return this.ordersRepository.save(order);
   }
@@ -131,7 +132,7 @@ export class OrdersService {
     store: MerchantStore,
     language: SupportedLanguage,
   ): void {
-    if (user.role === UserRole.ADMIN) {
+    if ([UserRole.ADMIN, UserRole.SUPERADMIN].includes(user.role)) {
       return;
     }
 

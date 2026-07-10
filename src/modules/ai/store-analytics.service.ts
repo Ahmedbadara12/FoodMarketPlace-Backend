@@ -39,7 +39,7 @@ export class StoreAnalyticsService {
 
     const orders = await this.ordersRepository.find({
       where: { storeId },
-      relations: { bag: true },
+      relations: { bag: { category: true } },
       order: { createdAt: 'DESC' },
     });
     const totals = this.calculateTotals(orders);
@@ -81,7 +81,7 @@ export class StoreAnalyticsService {
         continue;
       }
 
-      const value = key === 'category' ? order.bag?.category : order.bag?.title;
+      const value = key === 'category' ? order.bag?.category?.name : order.bag?.title;
 
       if (!value) {
         continue;

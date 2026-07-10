@@ -15,7 +15,7 @@ import { ResetPasswordDto } from './dto/reset-password.dto';
 import { AuthResponse } from './interfaces/auth-response.interface';
 import { AuthenticatedUser, JwtPayload } from './interfaces/authenticated-user.interface';
 import { NotificationsService } from '../notifications/notifications.service';
-import { User } from '../users/entities/user.entity';
+import { User, UserRole } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
 
 const PASSWORD_HASH_ROUNDS = 12;
@@ -32,6 +32,10 @@ export class AuthService {
   ) {}
 
   async register(dto: RegisterDto): Promise<AuthResponse> {
+    if ([UserRole.ADMIN, UserRole.SUPERADMIN].includes(dto.role)) {
+      throw new BadRequestException('Privileged roles cannot register publicly');
+    }
+
     const normalizedEmail = dto.email.toLowerCase();
     const existingUser = await this.usersService.findByEmail(normalizedEmail);
 

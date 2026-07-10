@@ -23,6 +23,7 @@ export class DiscoveryService {
     const queryBuilder = this.bagsRepository
       .createQueryBuilder('bag')
       .innerJoin('bag.store', 'store')
+      .leftJoinAndSelect('bag.category', 'category')
       .addSelect(distanceExpression, 'distance_km')
       .where('bag.status = :status', { status: SurpriseBagStatus.ACTIVE })
       .andWhere('bag.expirationTime > NOW()')
@@ -41,8 +42,8 @@ export class DiscoveryService {
         radiusKm,
       });
 
-    if (query.category) {
-      queryBuilder.andWhere('bag.category = :category', { category: query.category });
+    if (query.categoryId) {
+      queryBuilder.andWhere('bag.categoryId = :categoryId', { categoryId: query.categoryId });
     }
 
     if (query.maxPrice) {

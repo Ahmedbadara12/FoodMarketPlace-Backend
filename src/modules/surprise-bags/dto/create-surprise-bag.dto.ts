@@ -1,6 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsISO8601, IsInt, IsOptional, IsString, Length, Matches, Max, Min } from 'class-validator';
-import { SurpriseBagCategory } from '../entities/surprise-bag.entity';
+import { IsISO8601, IsInt, IsOptional, IsString, IsUUID, Length, Matches, Max, Min } from 'class-validator';
 
 export class CreateSurpriseBagDto {
   @ApiProperty({ example: 'Evening bakery box' })
@@ -20,9 +19,9 @@ export class CreateSurpriseBagDto {
   @Length(1, 500)
   imageUrl?: string;
 
-  @ApiProperty({ enum: SurpriseBagCategory, example: SurpriseBagCategory.BAKERY })
-  @IsEnum(SurpriseBagCategory)
-  category!: SurpriseBagCategory;
+  @ApiProperty({ example: '6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8' })
+  @IsUUID()
+  categoryId!: string;
 
   @ApiProperty({ example: '180.00', pattern: '^\\d{1,8}(\\.\\d{2})$' })
   @IsString()

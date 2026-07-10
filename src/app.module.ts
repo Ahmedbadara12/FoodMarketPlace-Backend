@@ -10,6 +10,7 @@ import { AiModule } from './modules/ai/ai.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CartsModule } from './modules/carts/carts.module';
+import { CategoriesModule } from './modules/categories/categories.module';
 import { DiscoveryModule } from './modules/discovery/discovery.module';
 import { HealthModule } from './modules/health/health.module';
 import { MerchantStoresModule } from './modules/merchant-stores/merchant-stores.module';
@@ -45,6 +46,7 @@ import { UsersModule } from './modules/users/users.module';
     UsersModule,
     AuthModule,
     CartsModule,
+    CategoriesModule,
     NotificationsModule,
     MerchantStoresModule,
     SurpriseBagsModule,

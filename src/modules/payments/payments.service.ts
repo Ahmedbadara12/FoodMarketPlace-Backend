@@ -11,6 +11,7 @@ import { Repository } from 'typeorm';
 import { I18nService, SupportedLanguage } from '../../common/i18n/i18n.service';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
 import { Order, OrderStatus } from '../orders/entities/order.entity';
+import { transitionOrderStatus } from '../orders/order-state-machine';
 import { ConfirmPaymentDto } from './dto/confirm-payment.dto';
 import { CreatePaymentDto } from './dto/create-payment.dto';
 import { Payment, PaymentProvider, PaymentStatus } from './entities/payment.entity';
@@ -98,7 +99,12 @@ export class PaymentsService {
 
     payment.status = PaymentStatus.PAID;
     payment.providerReference = dto.providerReference ?? payment.providerReference;
-    payment.order.status = OrderStatus.PAID;
+    transitionOrderStatus(
+      payment.order,
+      OrderStatus.PAID,
+      this.i18n.translate('payment.notConfirmable', language),
+    );
+    payment.order.expiresAt = null;
 
     await this.ordersRepository.save(payment.order);
 
@@ -165,7 +171,11 @@ export class PaymentsService {
     if (obj.success === true || obj.success === 'true') {
       payment.status = PaymentStatus.PAID;
       payment.providerReference = String(obj.id ?? paymobOrderId);
-      payment.order.status = OrderStatus.PAID;
+      transitionOrderStatus(
+        payment.order,
+        OrderStatus.PAID,
+        this.i18n.translate('payment.notConfirmable', 'en'),
+      );
       payment.order.expiresAt = null;
       await this.ordersRepository.save(payment.order);
     } else if (obj.pending === false || obj.pending === 'false') {

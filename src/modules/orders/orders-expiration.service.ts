@@ -3,6 +3,7 @@ import { DataSource, LessThanOrEqual } from 'typeorm';
 import { PaymentStatus } from '../payments/entities/payment.entity';
 import { SurpriseBag, SurpriseBagStatus } from '../surprise-bags/entities/surprise-bag.entity';
 import { Order, OrderStatus } from './entities/order.entity';
+import { transitionOrderStatus } from './order-state-machine';
 
 const EXPIRATION_SWEEP_INTERVAL_MS = 60_000;
 
@@ -56,7 +57,7 @@ export class OrdersExpirationService implements OnModuleInit, OnModuleDestroy {
           await manager.save(order.payment);
         }
 
-        order.status = OrderStatus.CANCELLED;
+        transitionOrderStatus(order, OrderStatus.CANCELLED, 'Order cannot be cancelled');
         await manager.save(order);
       }
 

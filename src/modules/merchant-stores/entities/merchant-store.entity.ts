@@ -8,6 +8,7 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import { Category } from '../../categories/entities/category.entity';
 import { Order } from '../../orders/entities/order.entity';
 import { SurpriseBag } from '../../surprise-bags/entities/surprise-bag.entity';
 import { User } from '../../users/entities/user.entity';
@@ -56,6 +57,9 @@ export class MerchantStore {
 
   @OneToMany(() => SurpriseBag, (bag) => bag.store)
   surpriseBags!: SurpriseBag[];
+
+  @OneToMany(() => Category, (category) => category.store)
+  categories!: Category[];
 
   @OneToMany(() => Order, (order) => order.store)
   orders!: Order[];

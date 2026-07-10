@@ -1,13 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsEnum, IsNumber, IsOptional, IsString, Matches, Max, Min } from 'class-validator';
+import { IsNumber, IsOptional, IsString, IsUUID, Matches, Max, Min } from 'class-validator';
 import {
   EGYPT_LATITUDE_MAX,
   EGYPT_LATITUDE_MIN,
   EGYPT_LONGITUDE_MAX,
   EGYPT_LONGITUDE_MIN,
 } from '../../../common/constants/egypt-bounds';
-import { SurpriseBagCategory } from '../../surprise-bags/entities/surprise-bag.entity';
 
 export class DiscoverBagsQueryDto {
   @ApiProperty({ example: 30.0444, minimum: EGYPT_LATITUDE_MIN, maximum: EGYPT_LATITUDE_MAX })
@@ -32,10 +31,10 @@ export class DiscoverBagsQueryDto {
   @Max(50)
   radiusKm?: number = 5;
 
-  @ApiPropertyOptional({ enum: SurpriseBagCategory, example: SurpriseBagCategory.BAKERY })
+  @ApiPropertyOptional({ example: '6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8' })
   @IsOptional()
-  @IsEnum(SurpriseBagCategory)
-  category?: SurpriseBagCategory;
+  @IsUUID()
+  categoryId?: string;
 
   @ApiPropertyOptional({ example: '100.00', pattern: '^\\d{1,8}(\\.\\d{2})$' })
   @IsOptional()

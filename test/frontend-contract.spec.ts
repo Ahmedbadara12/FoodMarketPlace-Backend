@@ -11,6 +11,7 @@ import { AdminController } from '../src/modules/admin/admin.controller';
 import { AiController } from '../src/modules/ai/ai.controller';
 import { AuthController } from '../src/modules/auth/auth.controller';
 import { CartsController } from '../src/modules/carts/carts.controller';
+import { CategoriesController } from '../src/modules/categories/categories.controller';
 import { MerchantStoresController } from '../src/modules/merchant-stores/merchant-stores.controller';
 import { OrdersController } from '../src/modules/orders/orders.controller';
 import { PaymentsController } from '../src/modules/payments/payments.controller';
@@ -133,6 +134,7 @@ describe('frontend API contract', () => {
       [HealthController, ['health']],
       [UploadsController, ['uploads']],
       [CartsController, ['cart']],
+      [CategoriesController, ['categories']],
       [MerchantStoresController, ['merchant stores']],
       [SurpriseBagsController, ['surprise bags']],
       [OrdersController, ['orders']],

@@ -32,7 +32,7 @@ export class AuthController {
   ) {}
 
   @Post('register')
-  @ApiOperation({ summary: 'Register a consumer, merchant, or admin user' })
+  @ApiOperation({ summary: 'Register a consumer or merchant user' })
   @ApiEnvelopeCreated()
   async register(@Body() dto: RegisterDto, @Res({ passthrough: true }) response: Response): Promise<AuthClientResponse> {
     return this.toClientResponse(await this.authService.register(dto), response);

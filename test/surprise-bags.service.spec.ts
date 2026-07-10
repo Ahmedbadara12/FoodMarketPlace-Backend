@@ -2,12 +2,9 @@ import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { I18nService } from '../src/common/i18n/i18n.service';
 import { AuthenticatedUser } from '../src/modules/auth/interfaces/authenticated-user.interface';
+import { Category } from '../src/modules/categories/entities/category.entity';
 import { MerchantStore } from '../src/modules/merchant-stores/entities/merchant-store.entity';
-import {
-  SurpriseBag,
-  SurpriseBagCategory,
-  SurpriseBagStatus,
-} from '../src/modules/surprise-bags/entities/surprise-bag.entity';
+import { SurpriseBag, SurpriseBagStatus } from '../src/modules/surprise-bags/entities/surprise-bag.entity';
 import { SurpriseBagsService } from '../src/modules/surprise-bags/surprise-bags.service';
 import { UserRole } from '../src/modules/users/entities/user.entity';
 
@@ -26,6 +23,9 @@ describe('SurpriseBagsService', () => {
   let storesRepository: {
     findOne: jest.Mock;
   };
+  let categoriesRepository: {
+    findOne: jest.Mock;
+  };
   let service: SurpriseBagsService;
 
   beforeEach(() => {
@@ -37,9 +37,13 @@ describe('SurpriseBagsService', () => {
     storesRepository = {
       findOne: jest.fn(),
     };
+    categoriesRepository = {
+      findOne: jest.fn(),
+    };
     service = new SurpriseBagsService(
       bagsRepository as unknown as Repository<SurpriseBag>,
       storesRepository as unknown as Repository<MerchantStore>,
+      categoriesRepository as unknown as Repository<Category>,
       new I18nService(),
     );
   });
@@ -49,11 +53,16 @@ describe('SurpriseBagsService', () => {
       id: 'store-1',
       userId: merchant.id,
     } as MerchantStore);
+    categoriesRepository.findOne.mockResolvedValue({
+      id: 'category-1',
+      storeId: 'store-1',
+      name: 'Bakery & Pastries',
+    } as Category);
     const bag = {
       id: 'bag-1',
       storeId: 'store-1',
       title: 'Evening bakery box',
-      category: SurpriseBagCategory.BAKERY,
+      categoryId: 'category-1',
       originalPrice: '180.00',
       discountedPrice: '75.00',
       availableQuantity: 4,
@@ -68,7 +77,7 @@ describe('SurpriseBagsService', () => {
         'store-1',
         {
           title: 'Evening bakery box',
-          category: SurpriseBagCategory.BAKERY,
+          categoryId: 'category-1',
           originalPrice: '180.00',
           discountedPrice: '75.00',
           availableQuantity: 4,
@@ -82,6 +91,7 @@ describe('SurpriseBagsService', () => {
     expect(bagsRepository.create).toHaveBeenCalledWith(
       expect.objectContaining({
         storeId: 'store-1',
+        categoryId: 'category-1',
         title: 'Evening bakery box',
         imageUrl: '/uploads/bag.png',
         status: SurpriseBagStatus.ACTIVE,
@@ -98,7 +108,7 @@ describe('SurpriseBagsService', () => {
         'missing-store',
         {
           title: 'Lunch box',
-          category: SurpriseBagCategory.MEALS,
+          categoryId: 'category-1',
           originalPrice: '150.00',
           discountedPrice: '70.00',
           availableQuantity: 3,
@@ -121,7 +131,7 @@ describe('SurpriseBagsService', () => {
         'store-1',
         {
           title: 'Dinner box',
-          category: SurpriseBagCategory.MEALS,
+          categoryId: 'category-1',
           originalPrice: '200.00',
           discountedPrice: '90.00',
           availableQuantity: 2,
@@ -130,5 +140,29 @@ describe('SurpriseBagsService', () => {
         'en',
       ),
     ).rejects.toBeInstanceOf(ForbiddenException);
+  });
+
+  it('rejects creating bags with a category from another store', async () => {
+    storesRepository.findOne.mockResolvedValue({
+      id: 'store-1',
+      userId: merchant.id,
+    } as MerchantStore);
+    categoriesRepository.findOne.mockResolvedValue(null);
+
+    await expect(
+      service.createForStore(
+        merchant,
+        'store-1',
+        {
+          title: 'Dinner box',
+          categoryId: 'other-store-category',
+          originalPrice: '200.00',
+          discountedPrice: '90.00',
+          availableQuantity: 2,
+          expirationTime: '2026-07-10T21:00:00.000Z',
+        },
+        'en',
+      ),
+    ).rejects.toBeInstanceOf(NotFoundException);
   });
 });

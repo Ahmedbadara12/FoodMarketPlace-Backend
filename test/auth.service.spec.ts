@@ -1,4 +1,4 @@
-import { ConflictException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { AuthService } from '../src/modules/auth/auth.service';
@@ -109,6 +109,29 @@ describe('AuthService', () => {
         role: UserRole.MERCHANT,
       }),
     ).rejects.toBeInstanceOf(ConflictException);
+  });
+
+  it('rejects public registration for privileged roles', async () => {
+    usersService.findByEmail.mockResolvedValue(null);
+
+    await expect(
+      authService.register({
+        name: 'Root Admin',
+        email: 'root@example.com',
+        password: 'StrongPass123!',
+        role: UserRole.SUPERADMIN,
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+
+    await expect(
+      authService.register({
+        name: 'Admin',
+        email: 'admin2@example.com',
+        password: 'StrongPass123!',
+        role: UserRole.ADMIN,
+      }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(usersService.create).not.toHaveBeenCalled();
   });
 
   it('logs in with valid credentials and rejects invalid passwords', async () => {

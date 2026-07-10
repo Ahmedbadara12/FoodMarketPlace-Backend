@@ -14,6 +14,9 @@ type TranslationKey =
   | 'cart.forbidden'
   | 'cart.itemNotFound'
   | 'cart.mixedStore'
+  | 'category.notFound'
+  | 'category.forbidden'
+  | 'category.deleteBlocked'
   | 'order.notFound'
   | 'order.quantityUnavailable'
   | 'order.notClaimable'
@@ -41,6 +44,9 @@ const translations: Record<SupportedLanguage, Record<TranslationKey, string>> = 
     'cart.forbidden': 'You cannot access this cart',
     'cart.itemNotFound': 'Cart item not found',
     'cart.mixedStore': 'Cart contains items from another store',
+    'category.notFound': 'Category not found',
+    'category.forbidden': 'You cannot manage categories for this store',
+    'category.deleteBlocked': 'Category has active surprise bags. Reassign or expire them first',
     'order.notFound': 'Order not found',
     'order.quantityUnavailable': 'Requested quantity is not available',
     'order.notClaimable': 'Order cannot be claimed',
@@ -67,6 +73,9 @@ const translations: Record<SupportedLanguage, Record<TranslationKey, string>> = 
     'cart.forbidden': 'لا يمكنك الوصول إلى هذه السلة',
     'cart.itemNotFound': 'عنصر السلة غير موجود',
     'cart.mixedStore': 'السلة تحتوي على منتجات من متجر آخر',
+    'category.notFound': 'الفئة غير موجودة',
+    'category.forbidden': 'لا يمكنك إدارة فئات هذا المتجر',
+    'category.deleteBlocked': 'تحتوي الفئة على حقائب مفاجآت نشطة. أعد تعيينها أو أنهها أولاً',
     'order.notFound': 'الطلب غير موجود',
     'order.quantityUnavailable': 'الكمية المطلوبة غير متاحة',
     'order.notClaimable': 'لا يمكن استلام هذا الطلب',

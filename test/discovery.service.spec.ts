@@ -1,11 +1,11 @@
 import { Repository } from 'typeorm';
 import { DiscoveryService } from '../src/modules/discovery/discovery.service';
-import { SurpriseBagCategory } from '../src/modules/surprise-bags/entities/surprise-bag.entity';
 import { SurpriseBag } from '../src/modules/surprise-bags/entities/surprise-bag.entity';
 
 describe('DiscoveryService', () => {
   let queryBuilder: {
     innerJoin: jest.Mock;
+    leftJoinAndSelect: jest.Mock;
     addSelect: jest.Mock;
     where: jest.Mock;
     andWhere: jest.Mock;
@@ -19,6 +19,7 @@ describe('DiscoveryService', () => {
   beforeEach(() => {
     queryBuilder = {
       innerJoin: jest.fn().mockReturnThis(),
+      leftJoinAndSelect: jest.fn().mockReturnThis(),
       addSelect: jest.fn().mockReturnThis(),
       where: jest.fn().mockReturnThis(),
       andWhere: jest.fn().mockReturnThis(),
@@ -53,7 +54,7 @@ describe('DiscoveryService', () => {
         lat: 30.0444,
         lng: 31.2357,
         radiusKm: 5,
-        category: SurpriseBagCategory.BAKERY,
+        categoryId: 'category-1',
         maxPrice: '100.00',
       }),
     ).resolves.toEqual([
@@ -65,11 +66,12 @@ describe('DiscoveryService', () => {
 
     expect(repository.createQueryBuilder).toHaveBeenCalledWith('bag');
     expect(queryBuilder.innerJoin).toHaveBeenCalledWith('bag.store', 'store');
+    expect(queryBuilder.leftJoinAndSelect).toHaveBeenCalledWith('bag.category', 'category');
     expect(queryBuilder.andWhere).toHaveBeenCalledWith('store.isVerified = :isVerified', {
       isVerified: true,
     });
-    expect(queryBuilder.andWhere).toHaveBeenCalledWith('bag.category = :category', {
-      category: SurpriseBagCategory.BAKERY,
+    expect(queryBuilder.andWhere).toHaveBeenCalledWith('bag.categoryId = :categoryId', {
+      categoryId: 'category-1',
     });
     expect(queryBuilder.andWhere).toHaveBeenCalledWith('bag.discountedPrice <= :maxPrice', {
       maxPrice: '100.00',

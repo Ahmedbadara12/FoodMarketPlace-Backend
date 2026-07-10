@@ -111,7 +111,11 @@ describe('PaymentsService', () => {
   });
 
   it('confirms a pending payment and marks its order paid', async () => {
-    const order = { id: 'order-1', status: OrderStatus.PENDING };
+    const order = {
+      id: 'order-1',
+      status: OrderStatus.PENDING,
+      expiresAt: new Date('2026-07-10T12:15:00.000Z'),
+    };
     const payment = {
       id: 'payment-1',
       status: PaymentStatus.PENDING,
@@ -129,9 +133,11 @@ describe('PaymentsService', () => {
     ).resolves.toMatchObject({
       status: PaymentStatus.PAID,
       providerReference: 'paymob-transaction-1',
-      order: { status: OrderStatus.PAID },
+      order: { status: OrderStatus.PAID, expiresAt: null },
     });
-    expect(ordersRepository.save).toHaveBeenCalledWith(expect.objectContaining({ status: OrderStatus.PAID }));
+    expect(ordersRepository.save).toHaveBeenCalledWith(
+      expect.objectContaining({ status: OrderStatus.PAID, expiresAt: null }),
+    );
   });
 
   it('rejects confirming missing or non-pending payments', async () => {
