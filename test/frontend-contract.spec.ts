@@ -14,6 +14,7 @@ import { MerchantStoresController } from '../src/modules/merchant-stores/merchan
 import { OrdersController } from '../src/modules/orders/orders.controller';
 import { PaymentsController } from '../src/modules/payments/payments.controller';
 import { SurpriseBagsController } from '../src/modules/surprise-bags/surprise-bags.controller';
+import { HealthController } from '../src/modules/health/health.controller';
 
 describe('frontend API contract', () => {
   function httpContext(path = '/auth/me', language = 'en', query: Record<string, string> = {}): ExecutionContext {
@@ -126,6 +127,7 @@ describe('frontend API contract', () => {
   it('groups real API controllers by module in Swagger', () => {
     const expectedTags = new Map<Function, string[]>([
       [AuthController, ['auth']],
+      [HealthController, ['health']],
       [CartsController, ['cart']],
       [MerchantStoresController, ['merchant stores']],
       [SurpriseBagsController, ['surprise bags']],
@@ -153,5 +155,15 @@ describe('frontend API contract', () => {
         },
       },
     });
+  });
+
+  it('documents health endpoints for deployment and frontend availability checks', async () => {
+    const app = await NestFactory.create(DocsOnlyModule, { logger: false });
+    const document = createSwaggerDocument(app);
+
+    expect(document.paths['/health']?.get?.tags).toEqual(['health']);
+    expect(document.paths['/health/ready']?.get?.tags).toEqual(['health']);
+
+    await app.close();
   });
 });

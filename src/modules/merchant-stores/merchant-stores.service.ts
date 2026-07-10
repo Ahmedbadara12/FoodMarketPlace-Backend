@@ -1,11 +1,14 @@
 import { ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { FindOptionsWhere, ILike, Repository } from 'typeorm';
 import { SupportedLanguage, I18nService } from '../../common/i18n/i18n.service';
+import { PaginatedResult } from '../../common/pagination/paginated-result.interface';
+import { normalizePagination, toPaginatedResult } from '../../common/pagination/pagination.util';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
 import { Order } from '../orders/entities/order.entity';
 import { UserRole } from '../users/entities/user.entity';
 import { CreateMerchantStoreDto } from './dto/create-merchant-store.dto';
+import { ListMerchantStoresQueryDto } from './dto/list-merchant-stores-query.dto';
 import { UpdateMerchantStoreDto } from './dto/update-merchant-store.dto';
 import { MerchantStore } from './entities/merchant-store.entity';
 
@@ -42,11 +45,18 @@ export class MerchantStoresService {
     });
   }
 
-  async listAllStores(): Promise<MerchantStore[]> {
-    return this.storesRepository.find({
+  async listAllStores(query: ListMerchantStoresQueryDto = {}): Promise<PaginatedResult<MerchantStore>> {
+    const { page, limit, skip } = normalizePagination(query);
+    const where = this.buildListAllStoresWhere(query);
+    const [items, totalItems] = await this.storesRepository.findAndCount({
+      ...(where ? { where } : {}),
       order: { createdAt: 'DESC' },
       relations: { user: true },
+      skip,
+      take: limit,
     });
+
+    return toPaginatedResult(items, totalItems, page, limit);
   }
 
   async getStoreForOwner(
@@ -108,5 +118,23 @@ export class MerchantStoresService {
     }
 
     return store;
+  }
+
+  private buildListAllStoresWhere(
+    query: ListMerchantStoresQueryDto,
+  ): FindOptionsWhere<MerchantStore>[] | FindOptionsWhere<MerchantStore> | undefined {
+    const verificationWhere = query.isVerified === undefined ? {} : { isVerified: query.isVerified };
+    const search = query.search?.trim();
+
+    if (!search) {
+      return query.isVerified === undefined ? undefined : verificationWhere;
+    }
+
+    const pattern = `%${search}%`;
+
+    return [
+      { ...verificationWhere, storeName: ILike(pattern) },
+      { ...verificationWhere, address: ILike(pattern) },
+    ];
   }
 }

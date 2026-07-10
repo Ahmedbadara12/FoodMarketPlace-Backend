@@ -1,6 +1,9 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { FindOptionsWhere, ILike, Repository } from 'typeorm';
+import { PaginatedResult } from '../../common/pagination/paginated-result.interface';
+import { normalizePagination, toPaginatedResult } from '../../common/pagination/pagination.util';
+import { ListUsersQueryDto } from './dto/list-users-query.dto';
 import { User, UserRole } from './entities/user.entity';
 
 export interface CreateUserInput {
@@ -85,8 +88,17 @@ export class UsersService {
     });
   }
 
-  async listUsers(): Promise<User[]> {
-    return this.usersRepository.find({ order: { createdAt: 'DESC' } });
+  async listUsers(query: ListUsersQueryDto = {}): Promise<PaginatedResult<User>> {
+    const { page, limit, skip } = normalizePagination(query);
+    const where = this.buildListUsersWhere(query);
+    const [items, totalItems] = await this.usersRepository.findAndCount({
+      ...(where ? { where } : {}),
+      order: { createdAt: 'DESC' },
+      skip,
+      take: limit,
+    });
+
+    return toPaginatedResult(items, totalItems, page, limit);
   }
 
   async updateUser(id: string, input: UpdateUserInput): Promise<User> {
@@ -113,5 +125,21 @@ export class UsersService {
     });
 
     return this.usersRepository.save(user);
+  }
+
+  private buildListUsersWhere(query: ListUsersQueryDto): FindOptionsWhere<User>[] | FindOptionsWhere<User> | undefined {
+    const roleWhere = query.role ? { role: query.role } : {};
+    const search = query.search?.trim();
+
+    if (!search) {
+      return query.role ? roleWhere : undefined;
+    }
+
+    const pattern = `%${search}%`;
+
+    return [
+      { ...roleWhere, name: ILike(pattern) },
+      { ...roleWhere, email: ILike(pattern) },
+    ];
   }
 }

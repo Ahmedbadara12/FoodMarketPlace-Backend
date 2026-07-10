@@ -9,11 +9,13 @@ import {
   PaymentsDocsController,
   ReviewsDocsController,
   UsersDocsController,
+  HealthDocsController,
   SurpriseBagsDocsController,
 } from './docs-only.controller';
 
 @Module({
   controllers: [
+    HealthDocsController,
     AuthDocsController,
     CartsDocsController,
     MerchantStoresDocsController,

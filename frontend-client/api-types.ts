@@ -4,6 +4,40 @@
  */
 
 export interface paths {
+    "/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Check whether the API process is alive */
+        get: operations["HealthDocsController_getHealth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/health/ready": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Check whether the API and PostgreSQL are ready for traffic */
+        get: operations["HealthDocsController_getReadiness"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/register": {
         parameters: {
             query?: never;
@@ -701,6 +735,80 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    HealthDocsController_getHealth: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: Record<string, never>;
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    HealthDocsController_getReadiness: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: Record<string, never>;
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     AuthDocsController_register: {
         parameters: {
             query?: {
@@ -1812,6 +1920,10 @@ export interface operations {
     UsersDocsController_listUsers: {
         parameters: {
             query?: {
+                page?: number;
+                limit?: number;
+                role?: "consumer" | "merchant" | "admin";
+                search?: string;
                 /** @description Response language override. If omitted, x-language or Accept-Language is used. */
                 lang?: "en" | "ar";
             };
@@ -1929,6 +2041,10 @@ export interface operations {
     AdminDocsController_listStores: {
         parameters: {
             query?: {
+                page?: number;
+                limit?: number;
+                isVerified?: boolean;
+                search?: string;
                 /** @description Response language override. If omitted, x-language or Accept-Language is used. */
                 lang?: "en" | "ar";
             };

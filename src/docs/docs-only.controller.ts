@@ -7,9 +7,11 @@ import { ForgotPasswordDto } from '../modules/auth/dto/forgot-password.dto';
 import { ResetPasswordDto } from '../modules/auth/dto/reset-password.dto';
 import { AddCartItemDto } from '../modules/carts/dto/add-cart-item.dto';
 import { UpdateCartItemDto } from '../modules/carts/dto/update-cart-item.dto';
+import { ListUsersQueryDto } from '../modules/users/dto/list-users-query.dto';
 import { UpdateUserDto } from '../modules/users/dto/update-user.dto';
 import { DiscoverBagsQueryDto } from '../modules/discovery/dto/discover-bags-query.dto';
 import { CreateMerchantStoreDto } from '../modules/merchant-stores/dto/create-merchant-store.dto';
+import { ListMerchantStoresQueryDto } from '../modules/merchant-stores/dto/list-merchant-stores-query.dto';
 import { UpdateMerchantStoreDto } from '../modules/merchant-stores/dto/update-merchant-store.dto';
 import { ClaimOrderDto } from '../modules/orders/dto/claim-order.dto';
 import { CreateOrderDto } from '../modules/orders/dto/create-order.dto';
@@ -17,6 +19,20 @@ import { ConfirmPaymentDto } from '../modules/payments/dto/confirm-payment.dto';
 import { CreatePaymentDto } from '../modules/payments/dto/create-payment.dto';
 import { CreateReviewDto } from '../modules/reviews/dto/create-review.dto';
 import { CreateSurpriseBagDto } from '../modules/surprise-bags/dto/create-surprise-bag.dto';
+
+@ApiTags('health')
+@Controller('health')
+export class HealthDocsController {
+  @Get()
+  @ApiOperation({ summary: 'Check whether the API process is alive' })
+  @ApiEnvelopeOk()
+  getHealth(): void {}
+
+  @Get('ready')
+  @ApiOperation({ summary: 'Check whether the API and PostgreSQL are ready for traffic' })
+  @ApiEnvelopeOk()
+  getReadiness(): void {}
+}
 
 @ApiTags('auth')
 @Controller('auth')
@@ -222,7 +238,7 @@ export class AdminDocsController {
   @Get('stores')
   @ApiOperation({ summary: 'Admin list of all merchant stores' })
   @ApiEnvelopeOk()
-  listStores(): void {}
+  listStores(@Query() _query: ListMerchantStoresQueryDto): void {}
 
   @Patch('stores/:storeId')
   @ApiOperation({ summary: 'Admin update a merchant store' })
@@ -247,7 +263,7 @@ export class UsersDocsController {
   @Get()
   @ApiOperation({ summary: 'Admin list users' })
   @ApiEnvelopeOk()
-  listUsers(): void {}
+  listUsers(@Query() _query: ListUsersQueryDto): void {}
 
   @Patch(':userId')
   @ApiOperation({ summary: 'Admin update user profile, role, or phone number' })

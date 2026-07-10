@@ -11,6 +11,7 @@ describe('MerchantStoresService CRUD', () => {
     save: jest.Mock;
     findOne: jest.Mock;
     find: jest.Mock;
+    findAndCount: jest.Mock;
     remove: jest.Mock;
   };
   let ordersRepository: {
@@ -24,6 +25,7 @@ describe('MerchantStoresService CRUD', () => {
       save: jest.fn(async (store) => store),
       findOne: jest.fn(),
       find: jest.fn(),
+      findAndCount: jest.fn(),
       remove: jest.fn(async (store) => store),
     };
     ordersRepository = {
@@ -36,13 +38,29 @@ describe('MerchantStoresService CRUD', () => {
     );
   });
 
-  it('lists all stores for admin review', async () => {
-    storesRepository.find.mockResolvedValue([{ id: 'store-1' }]);
+  it('paginates and filters stores for admin review', async () => {
+    storesRepository.findAndCount.mockResolvedValue([[{ id: 'store-1' }], 8]);
 
-    await expect(service.listAllStores()).resolves.toEqual([{ id: 'store-1' }]);
-    expect(storesRepository.find).toHaveBeenCalledWith({
+    await expect(service.listAllStores({ page: 2, limit: 3, isVerified: false, search: 'bakery' })).resolves.toEqual({
+      items: [{ id: 'store-1' }],
+      pagination: {
+        page: 2,
+        limit: 3,
+        totalItems: 8,
+        totalPages: 3,
+        hasNextPage: true,
+        hasPreviousPage: true,
+      },
+    });
+    expect(storesRepository.findAndCount).toHaveBeenCalledWith({
+      where: [
+        { isVerified: false, storeName: expect.any(Object) },
+        { isVerified: false, address: expect.any(Object) },
+      ],
       order: { createdAt: 'DESC' },
       relations: { user: true },
+      skip: 3,
+      take: 3,
     });
   });
 

@@ -9,6 +9,7 @@ import { AdminModule } from './modules/admin/admin.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CartsModule } from './modules/carts/carts.module';
 import { DiscoveryModule } from './modules/discovery/discovery.module';
+import { HealthModule } from './modules/health/health.module';
 import { MerchantStoresModule } from './modules/merchant-stores/merchant-stores.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { OrdersModule } from './modules/orders/orders.module';
@@ -36,6 +37,7 @@ import { UsersModule } from './modules/users/users.module';
       },
     ]),
     I18nModule,
+    HealthModule,
     UsersModule,
     AuthModule,
     CartsModule,
