@@ -7,12 +7,14 @@ import {
 } from '@nestjs/common';
 import { SupportedLanguage } from '../i18n/i18n.service';
 import { resolveRequestLanguage } from '../i18n/language.resolver';
+import { resolveRequestId } from './request-id.util';
 
 interface HttpRequestLike {
   path?: string;
   url?: string;
   query?: Record<string, unknown>;
   headers?: Record<string, string | string[] | undefined>;
+  requestId?: string;
 }
 
 interface HttpResponseLike {
@@ -30,6 +32,7 @@ interface ErrorEnvelope {
   meta: {
     path: string;
     language: SupportedLanguage;
+    requestId: string;
     timestamp: string;
   };
 }
@@ -65,6 +68,7 @@ export class ApiExceptionFilter implements ExceptionFilter {
       meta: {
         path,
         language: resolveRequestLanguage(request),
+        requestId: resolveRequestId(request),
         timestamp: new Date().toISOString(),
       },
     };

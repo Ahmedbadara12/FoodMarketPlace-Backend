@@ -1272,6 +1272,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/health",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -1298,6 +1299,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -1334,6 +1337,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/health/ready",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -1360,6 +1364,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -1405,6 +1411,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/uploads/images",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -1432,6 +1439,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -1513,6 +1522,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/audit-logs",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -1569,6 +1579,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -1637,6 +1649,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/analytics",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -1700,6 +1713,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -1778,6 +1793,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/assistant/chat",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -1850,6 +1866,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -1903,6 +1921,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/auth/register",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -1949,6 +1968,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -2002,6 +2023,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/auth/login",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -2048,6 +2070,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -2094,6 +2118,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/auth/me",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -2136,6 +2161,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -2185,6 +2212,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/auth/refresh",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -2231,6 +2259,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -2265,6 +2295,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/auth/logout",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -2284,6 +2315,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -2318,6 +2351,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/auth/logout-all",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -2337,6 +2371,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -2375,6 +2411,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/auth/change-password",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -2394,6 +2431,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -2432,6 +2471,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/auth/forgot-password",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -2451,6 +2491,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -2489,6 +2531,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/auth/reset-password",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -2508,6 +2551,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -2592,6 +2637,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/cart",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -2715,6 +2761,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -2753,6 +2801,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/cart",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -2779,6 +2828,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -2867,6 +2918,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/cart/items",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -2990,6 +3042,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -3030,6 +3084,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/cart/items/0bb4bd4d-2c79-4e13-8780-b236c20ea010",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -3056,6 +3111,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -3146,6 +3203,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/cart/items/0bb4bd4d-2c79-4e13-8780-b236c20ea010",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -3269,6 +3327,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -3338,6 +3398,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/cart/checkout",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -3422,6 +3483,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -3463,6 +3526,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -3491,6 +3555,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -3534,6 +3600,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -3562,6 +3629,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -3599,6 +3668,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories/6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -3618,6 +3688,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -3662,6 +3734,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories/6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -3690,6 +3763,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -3743,6 +3818,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -3799,6 +3875,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -3854,6 +3932,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -3910,6 +3989,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -3962,6 +4043,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items/9fe8e803-e116-48b2-a66f-6e1f199fa111",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -4018,6 +4100,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -4055,6 +4139,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items/9fe8e803-e116-48b2-a66f-6e1f199fa111",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -4074,6 +4159,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -4130,6 +4217,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items/9fe8e803-e116-48b2-a66f-6e1f199fa111",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -4186,6 +4274,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -4234,6 +4324,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -4276,6 +4367,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -4322,6 +4415,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/mine",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -4364,6 +4458,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -4410,6 +4506,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -4452,6 +4549,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -4502,6 +4601,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -4549,6 +4649,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -4601,6 +4703,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -4648,6 +4751,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -4685,6 +4790,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff/d1dbd7e4-f9c9-412a-b901-b6474ce30010",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -4704,6 +4810,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -4757,6 +4865,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff/d1dbd7e4-f9c9-412a-b901-b6474ce30010",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -4804,6 +4913,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -4878,6 +4989,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/surprise-bags",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -4981,6 +5093,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -5057,6 +5171,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/surprise-bags",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -5160,6 +5275,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -5207,6 +5324,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/orders",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -5250,6 +5368,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -5347,6 +5467,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/orders/mine",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -5505,6 +5626,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -5620,6 +5743,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/orders/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -5806,6 +5930,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -5855,6 +5981,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/claim",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -5898,6 +6025,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -5956,6 +6085,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/cancel",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -6027,6 +6157,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -6075,6 +6207,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/payments",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -6118,6 +6251,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -6164,6 +6299,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/payments/mine",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -6207,6 +6343,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -6257,6 +6395,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/payments/4e7ac656-540e-47df-b8c4-56456a016001/confirm",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -6301,6 +6440,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -6339,6 +6480,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/payments/4e7ac656-540e-47df-b8c4-56456a016001/paymob/session",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -6362,6 +6504,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -6396,6 +6540,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/payments/webhooks/paymob",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -6415,6 +6560,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -6466,6 +6613,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/roles",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -6518,6 +6666,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -6571,6 +6721,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/roles",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -6623,6 +6774,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -6674,6 +6827,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -6726,6 +6880,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -6762,6 +6918,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -6781,6 +6938,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -6836,6 +6995,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -6888,6 +7048,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -6928,6 +7090,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010/permissions",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -6947,6 +7110,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -6987,6 +7152,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/permissions",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7017,6 +7183,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -7059,6 +7227,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/permissions",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7089,6 +7258,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -7125,6 +7296,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/permissions/2b5f7aa2-f450-44e4-a224-2f4d9b820010",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7144,6 +7316,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -7188,6 +7362,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/permissions/2b5f7aa2-f450-44e4-a224-2f4d9b820010",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7218,6 +7393,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -7258,6 +7435,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa/roles",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7277,6 +7455,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -7322,6 +7502,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/review",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7354,6 +7535,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -7399,6 +7582,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/reviews",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7433,6 +7617,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -7502,6 +7688,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/users",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7560,6 +7747,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -7610,6 +7799,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/users",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7652,6 +7842,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -7700,6 +7892,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7742,6 +7935,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -7778,6 +7973,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7797,6 +7993,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -7849,6 +8047,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7891,6 +8090,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -7940,6 +8141,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/dashboard",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -7981,6 +8183,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -8048,6 +8252,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/stores",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -8118,6 +8323,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -8152,6 +8359,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -8168,6 +8376,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -8218,6 +8428,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -8260,6 +8471,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -8306,6 +8519,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/admin/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/verify",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -8348,6 +8562,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -8440,6 +8656,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/discovery/bags",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -8572,6 +8789,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };
@@ -8664,6 +8883,7 @@ export interface operations {
                      *       "meta": {
                      *         "path": "/discovery/nearby-bags",
                      *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
                      *     }
@@ -8796,6 +9016,8 @@ export interface operations {
                              * @enum {string}
                              */
                             language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
                             /** Format: date-time */
                             timestamp: string;
                         };

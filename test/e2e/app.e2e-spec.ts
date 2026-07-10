@@ -1,8 +1,11 @@
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { Client } from 'pg';
+import { io, Socket } from 'socket.io-client';
 import request from 'supertest';
 import { DataSource } from 'typeorm';
+import { NotificationsService } from '../../src/modules/notifications/notifications.service';
+import { OrderStatus } from '../../src/modules/orders/entities/order.entity';
 
 type HttpServer = Parameters<typeof request>[0];
 
@@ -11,6 +14,7 @@ const E2E_DATABASE_NAME = process.env.E2E_DATABASE_NAME ?? 'food_rescue_marketpl
 describe('API e2e', () => {
   let app: INestApplication;
   let dataSource: DataSource;
+  let appUrl: string;
 
   beforeAll(async () => {
     process.env.NODE_ENV = 'test';
@@ -40,7 +44,8 @@ describe('API e2e', () => {
 
     app = moduleRef.createNestApplication();
     applyAppConfig(app);
-    await app.init();
+    await app.listen(0);
+    appUrl = await app.getUrl();
   });
 
   afterAll(async () => {
@@ -52,7 +57,10 @@ describe('API e2e', () => {
   });
 
   it('reports readiness from the test database', async () => {
-    const response = await request(app.getHttpServer() as HttpServer).get('/health/ready').expect(200);
+    const response = await request(app.getHttpServer() as HttpServer)
+      .get('/health/ready')
+      .set('x-request-id', 'e2e-request-1')
+      .expect(200);
 
     expect(response.body).toMatchObject({
       success: true,
@@ -60,7 +68,11 @@ describe('API e2e', () => {
         status: 'ready',
         database: 'ok',
       },
+      meta: {
+        requestId: 'e2e-request-1',
+      },
     });
+    expect(response.headers['x-request-id']).toBe('e2e-request-1');
   });
 
   it('registers, logs in, stores refresh token in a cookie, and serves /auth/me with bearer auth', async () => {
@@ -109,7 +121,84 @@ describe('API e2e', () => {
         });
       });
   });
+
+  it('connects an authenticated socket and receives order status notifications', async () => {
+    const credentials = {
+      name: 'Socket Consumer',
+      email: 'socket-consumer@example.com',
+      password: 'StrongPass123!',
+      role: 'consumer',
+      phoneNumber: '+201000000222',
+    };
+
+    const registerResponse = await request(app.getHttpServer() as HttpServer)
+      .post('/auth/register')
+      .send(credentials)
+      .expect(201);
+
+    const accessToken = registerResponse.body.data.accessToken as string;
+    const consumerId = registerResponse.body.data.user.id as string;
+    const socket = io(appUrl, {
+      auth: { token: accessToken },
+      transports: ['websocket'],
+      reconnection: false,
+    });
+
+    try {
+      await waitForSocketConnect(socket);
+
+      const eventPromise = waitForSocketEvent(socket, 'order.status_changed');
+      app.get(NotificationsService).emitOrderStatusChanged({
+        orderId: 'order-1',
+        consumerId,
+        previousStatus: OrderStatus.PENDING,
+        status: OrderStatus.PAID,
+        message: 'Order paid and ready for pickup',
+        timestamp: '2026-07-10T12:00:00.000Z',
+      });
+
+      await expect(eventPromise).resolves.toMatchObject({
+        orderId: 'order-1',
+        consumerId,
+        previousStatus: OrderStatus.PENDING,
+        status: OrderStatus.PAID,
+        message: 'Order paid and ready for pickup',
+      });
+    } finally {
+      socket.disconnect();
+    }
+  });
 });
+
+function waitForSocketConnect(socket: Socket): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => {
+      reject(new Error('Socket connection timed out'));
+    }, 3000);
+
+    socket.once('connect', () => {
+      clearTimeout(timeout);
+      resolve();
+    });
+    socket.once('connect_error', (error: Error) => {
+      clearTimeout(timeout);
+      reject(error);
+    });
+  });
+}
+
+function waitForSocketEvent<T>(socket: Socket, eventName: string): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => {
+      reject(new Error(`Socket event ${eventName} timed out`));
+    }, 3000);
+
+    socket.once(eventName, (payload: T) => {
+      clearTimeout(timeout);
+      resolve(payload);
+    });
+  });
+}
 
 async function recreateDatabase(databaseName: string): Promise<void> {
   if (!databaseName.endsWith('_e2e')) {

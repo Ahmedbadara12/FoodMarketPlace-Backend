@@ -8,10 +8,11 @@ import {
 
 const metaSchema = {
   type: 'object',
-  required: ['path', 'language', 'timestamp'],
+  required: ['path', 'language', 'requestId', 'timestamp'],
   properties: {
     path: { type: 'string', example: '/auth/login' },
     language: { type: 'string', enum: ['en', 'ar'], example: 'en' },
+    requestId: { type: 'string', example: 'req_01J0Z4YQ9W8D7V6H5C4B3A2N1M' },
     timestamp: { type: 'string', format: 'date-time' },
   },
 } as const;

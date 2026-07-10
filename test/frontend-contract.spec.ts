@@ -26,7 +26,12 @@ const SWAGGER_METADATA = {
 } as const;
 
 describe('frontend API contract', () => {
-  function httpContext(path = '/auth/me', language = 'en', query: Record<string, string> = {}): ExecutionContext {
+  function httpContext(
+    path = '/auth/me',
+    language = 'en',
+    query: Record<string, string> = {},
+    requestId = 'req-test-1',
+  ): ExecutionContext {
     const response = {
       status: jest.fn().mockReturnThis(),
       json: jest.fn(),
@@ -39,6 +44,7 @@ describe('frontend API contract', () => {
           query,
           headers: {
             'accept-language': language,
+            'x-request-id': requestId,
           },
         }),
         getResponse: () => response,
@@ -59,6 +65,7 @@ describe('frontend API contract', () => {
         meta: {
           path: '/auth/me',
           language: 'en',
+          requestId: 'req-test-1',
           timestamp: expect.any(String),
         },
       });
@@ -83,6 +90,7 @@ describe('frontend API contract', () => {
       meta: {
         path: '/merchant-stores/missing',
         language: 'ar',
+        requestId: 'req-test-1',
         timestamp: expect.any(String),
       },
     });
@@ -105,10 +113,11 @@ describe('frontend API contract', () => {
         data: { type: 'object' },
         meta: {
           type: 'object',
-          required: ['path', 'language', 'timestamp'],
+          required: ['path', 'language', 'requestId', 'timestamp'],
           properties: {
             path: { type: 'string' },
             language: { type: 'string', enum: ['en', 'ar'] },
+            requestId: { type: 'string' },
             timestamp: { type: 'string', format: 'date-time' },
           },
         },
@@ -162,9 +171,10 @@ describe('frontend API contract', () => {
       required: ['success', 'data', 'meta'],
       properties: {
         meta: {
-          required: ['path', 'language', 'timestamp'],
+          required: ['path', 'language', 'requestId', 'timestamp'],
           properties: {
             language: { enum: ['en', 'ar'] },
+            requestId: { type: 'string' },
           },
         },
       },

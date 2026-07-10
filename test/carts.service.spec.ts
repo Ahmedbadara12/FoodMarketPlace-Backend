@@ -94,7 +94,7 @@ describe('CartsService', () => {
       availableQuantity: quantity,
       status: SurpriseBagStatus.ACTIVE,
       createdAt: new Date('2026-07-10T10:00:00.000Z'),
-      expirationTime: new Date('2026-07-10T22:00:00.000Z'),
+      expirationTime: new Date('2030-07-10T22:00:00.000Z'),
       store: undefined as never,
       category: undefined as never,
       item: null,

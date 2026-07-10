@@ -12,6 +12,7 @@ function envelope(path: string, data: unknown, language: 'en' | 'ar' = 'en'): Re
     meta: {
       path,
       language,
+      requestId: 'req_01J0Z4YQ9W8D7V6H5C4B3A2N1M',
       timestamp,
     },
   };

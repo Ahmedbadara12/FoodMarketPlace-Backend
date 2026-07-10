@@ -7,6 +7,7 @@ import {
 import { Observable, map } from 'rxjs';
 import { SupportedLanguage } from '../i18n/i18n.service';
 import { resolveRequestLanguage } from '../i18n/language.resolver';
+import { resolveRequestId } from './request-id.util';
 
 export interface ApiSuccessResponse<T> {
   success: true;
@@ -14,6 +15,7 @@ export interface ApiSuccessResponse<T> {
   meta: {
     path: string;
     language: SupportedLanguage;
+    requestId: string;
     timestamp: string;
   };
 }
@@ -23,6 +25,7 @@ interface HttpRequestLike {
   url?: string;
   query?: Record<string, unknown>;
   headers?: Record<string, string | string[] | undefined>;
+  requestId?: string;
 }
 
 @Injectable()
@@ -39,6 +42,7 @@ export class ApiResponseInterceptor<T> implements NestInterceptor<T, ApiSuccessR
         meta: {
           path,
           language,
+          requestId: resolveRequestId(request),
           timestamp: new Date().toISOString(),
         },
       })),

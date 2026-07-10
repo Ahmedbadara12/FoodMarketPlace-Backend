@@ -7,6 +7,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { AppCacheModule } from './common/cache/app-cache.module';
 import { I18nModule } from './common/i18n/i18n.module';
 import { databaseConfig } from './config/database.config';
+import { validateEnvironment } from './config/env.validation';
 import { AdminModule } from './modules/admin/admin.module';
 import { AiModule } from './modules/ai/ai.module';
 import { AuditModule } from './modules/audit/audit.module';
@@ -32,6 +33,7 @@ import { UsersModule } from './modules/users/users.module';
       isGlobal: true,
       envFilePath: ['.env'],
       load: [databaseConfig],
+      validate: validateEnvironment,
     }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
