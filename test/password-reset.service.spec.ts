@@ -28,6 +28,8 @@ describe('AuthService password reset', () => {
     payments: [],
     reviews: [],
     roleAssignments: [],
+    isActive: true,
+    deletedAt: null,
     createdAt: new Date('2026-07-10T10:00:00.000Z'),
     updatedAt: new Date('2026-07-10T10:00:00.000Z'),
   };

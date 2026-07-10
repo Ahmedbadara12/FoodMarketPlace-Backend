@@ -3,12 +3,24 @@ import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn } from 
 export enum AuditLogAction {
   AUTH_LOGIN = 'auth.login',
   AUTH_LOGOUT = 'auth.logout',
+  AUTH_PASSWORD_CHANGED = 'auth.password_changed',
+  AUTH_SESSIONS_REVOKED = 'auth.sessions_revoked',
+  USER_CREATED = 'user.created',
   USER_UPDATED = 'user.updated',
+  USER_DELETED = 'user.deleted',
+  USER_ROLES_UPDATED = 'user.roles_updated',
   STORE_UPDATED = 'store.updated',
   STORE_VERIFIED = 'store.verified',
   STORE_DELETED = 'store.deleted',
   PAYMENT_CONFIRMED = 'payment.confirmed',
   IMAGE_UPLOADED = 'image.uploaded',
+  RBAC_ROLE_CREATED = 'rbac.role_created',
+  RBAC_ROLE_UPDATED = 'rbac.role_updated',
+  RBAC_ROLE_DELETED = 'rbac.role_deleted',
+  RBAC_ROLE_PERMISSIONS_UPDATED = 'rbac.role_permissions_updated',
+  RBAC_PERMISSION_CREATED = 'rbac.permission_created',
+  RBAC_PERMISSION_UPDATED = 'rbac.permission_updated',
+  RBAC_PERMISSION_DELETED = 'rbac.permission_deleted',
 }
 
 export enum AuditLogResourceType {
@@ -17,6 +29,8 @@ export enum AuditLogResourceType {
   STORE = 'store',
   PAYMENT = 'payment',
   UPLOAD = 'upload',
+  RBAC_ROLE = 'rbac_role',
+  RBAC_PERMISSION = 'rbac_permission',
 }
 
 @Entity({ name: 'audit_logs' })

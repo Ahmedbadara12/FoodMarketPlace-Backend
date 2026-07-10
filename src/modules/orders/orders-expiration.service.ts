@@ -1,29 +1,25 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
+import { Cron, CronExpression } from '@nestjs/schedule';
 import { DataSource, LessThanOrEqual } from 'typeorm';
 import { PaymentStatus } from '../payments/entities/payment.entity';
 import { SurpriseBag, SurpriseBagStatus } from '../surprise-bags/entities/surprise-bag.entity';
 import { Order, OrderStatus } from './entities/order.entity';
 import { transitionOrderStatus } from './order-state-machine';
 
-const EXPIRATION_SWEEP_INTERVAL_MS = 60_000;
-
 @Injectable()
-export class OrdersExpirationService implements OnModuleInit, OnModuleDestroy {
-  private interval: NodeJS.Timeout | null = null;
-
+export class OrdersExpirationService {
   constructor(private readonly dataSource: DataSource) {}
 
-  onModuleInit(): void {
-    this.interval = setInterval(() => {
-      void this.expirePendingOrders().catch(() => undefined);
-    }, EXPIRATION_SWEEP_INTERVAL_MS);
-    this.interval.unref?.();
-  }
+  @Cron(CronExpression.EVERY_5_MINUTES)
+  async runExpirationSweep(): Promise<{ expiredOrders: number; expiredBags: number }> {
+    const now = new Date();
 
-  onModuleDestroy(): void {
-    if (this.interval) {
-      clearInterval(this.interval);
-    }
+    const [expiredOrders, expiredBags] = await Promise.all([
+      this.expirePendingOrders(now),
+      this.expireActiveBags(now),
+    ]);
+
+    return { expiredOrders, expiredBags };
   }
 
   async expirePendingOrders(now = new Date()): Promise<number> {
@@ -62,6 +58,24 @@ export class OrdersExpirationService implements OnModuleInit, OnModuleDestroy {
       }
 
       return expiredOrders.length;
+    });
+  }
+
+  async expireActiveBags(now = new Date()): Promise<number> {
+    return this.dataSource.transaction(async (manager) => {
+      const expiredBags = await manager.find(SurpriseBag, {
+        where: {
+          status: SurpriseBagStatus.ACTIVE,
+          expirationTime: LessThanOrEqual(now),
+        },
+      });
+
+      for (const bag of expiredBags) {
+        bag.status = SurpriseBagStatus.EXPIRED;
+        await manager.save(bag);
+      }
+
+      return expiredBags.length;
     });
   }
 }

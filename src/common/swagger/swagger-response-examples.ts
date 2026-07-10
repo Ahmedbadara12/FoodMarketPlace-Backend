@@ -74,6 +74,10 @@ const user = {
   email: 'mona@example.com',
   role: 'consumer',
   phoneNumber: '+201001234567',
+  isActive: true,
+  deletedAt: null,
+  permissions: ['reviews:create'],
+  storeStaffRoles: [],
   createdAt: '2026-07-10T10:00:00.000Z',
   updatedAt: '2026-07-10T10:30:00.000Z',
 };
@@ -98,6 +102,22 @@ const store = {
   pickupStart: '18:00',
   pickupEnd: '21:00',
   createdAt: '2026-07-10T09:00:00.000Z',
+};
+
+const storeStaff = {
+  id: 'd1dbd7e4-f9c9-412a-b901-b6474ce30010',
+  storeId: store.id,
+  userId: 'b6ae8517-821e-476c-8af6-c35d06440010',
+  role: 'manager',
+  isActive: true,
+  user: {
+    id: 'b6ae8517-821e-476c-8af6-c35d06440010',
+    name: 'Store Cashier',
+    email: 'cashier@zamalekbakery.eg',
+    role: 'merchant',
+  },
+  createdAt: '2026-07-10T09:45:00.000Z',
+  updatedAt: '2026-07-10T09:45:00.000Z',
 };
 
 const category = {
@@ -310,6 +330,8 @@ const responseExamples: Record<string, Record<string, unknown>> = {
     user,
   }),
   'POST /auth/logout': envelope('/auth/logout', { success: true }),
+  'POST /auth/logout-all': envelope('/auth/logout-all', { success: true }),
+  'POST /auth/change-password': envelope('/auth/change-password', { success: true }),
   'POST /auth/forgot-password': envelope('/auth/forgot-password', { success: true }),
   'POST /auth/reset-password': envelope('/auth/reset-password', { success: true }),
   'GET /cart': envelope('/cart', cart),
@@ -328,6 +350,15 @@ const responseExamples: Record<string, Record<string, unknown>> = {
   'POST /merchant-stores': envelope('/merchant-stores', { ...store, isVerified: false }),
   'GET /merchant-stores/mine': envelope('/merchant-stores/mine', [store]),
   'GET /merchant-stores/{storeId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777', store),
+  'POST /merchant-stores/{storeId}/staff': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff', storeStaff),
+  'GET /merchant-stores/{storeId}/staff': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff', [storeStaff]),
+  'PATCH /merchant-stores/{storeId}/staff/{staffId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff/d1dbd7e4-f9c9-412a-b901-b6474ce30010', {
+    ...storeStaff,
+    role: 'cashier',
+  }),
+  'DELETE /merchant-stores/{storeId}/staff/{staffId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff/d1dbd7e4-f9c9-412a-b901-b6474ce30010', {
+    success: true,
+  }),
   'POST /merchant-stores/{storeId}/categories': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories', category),
   'GET /merchant-stores/{storeId}/categories': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories', [category]),
   'PATCH /merchant-stores/{storeId}/categories/{categoryId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories/6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8', {
@@ -361,11 +392,32 @@ const responseExamples: Record<string, Record<string, unknown>> = {
       distanceKm: 1.8,
     },
   ]),
+  'GET /discovery/nearby-bags': envelope('/discovery/nearby-bags', [
+    {
+      ...bag,
+      store,
+      distanceKm: 1.8,
+    },
+  ]),
   'POST /orders': envelope('/orders', order),
   'GET /orders/mine': envelope('/orders/mine', [{ ...order, bag, store }]),
+  'GET /orders/stores/{storeId}': envelope('/orders/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777', [
+    {
+      ...order,
+      status: 'paid',
+      bag,
+      consumer: user,
+      payment: { ...payment, status: 'paid' },
+    },
+  ]),
   'PATCH /orders/{orderId}/claim': envelope('/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/claim', {
     ...order,
     status: 'claimed',
+  }),
+  'PATCH /orders/{orderId}/cancel': envelope('/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/cancel', {
+    ...order,
+    status: 'cancelled',
+    payment: { ...payment, status: 'refunded' },
   }),
   'POST /payments': envelope('/payments', payment),
   'GET /payments/mine': envelope('/payments/mine', [payment]),

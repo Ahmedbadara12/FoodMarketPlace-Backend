@@ -47,11 +47,12 @@ export class UsersService {
       .createQueryBuilder('user')
       .addSelect('user.password')
       .where('LOWER(user.email) = LOWER(:email)', { email })
+      .andWhere('user.isActive = true')
       .getOne();
   }
 
   async findById(id: string): Promise<User | null> {
-    return this.usersRepository.findOne({ where: { id } });
+    return this.usersRepository.findOne({ where: { id, isActive: true } });
   }
 
   async findByIdWithRefreshToken(id: string): Promise<User | null> {
@@ -59,6 +60,16 @@ export class UsersService {
       .createQueryBuilder('user')
       .addSelect('user.refreshTokenHash')
       .where('user.id = :id', { id })
+      .andWhere('user.isActive = true')
+      .getOne();
+  }
+
+  async findByIdWithPassword(id: string): Promise<User | null> {
+    return this.usersRepository
+      .createQueryBuilder('user')
+      .addSelect('user.password')
+      .where('user.id = :id', { id })
+      .andWhere('user.isActive = true')
       .getOne();
   }
 
@@ -80,6 +91,7 @@ export class UsersService {
       .addSelect('user.passwordResetTokenHash')
       .addSelect('user.passwordResetExpiresAt')
       .where('user.passwordResetTokenHash IS NOT NULL')
+      .andWhere('user.isActive = true')
       .getOne();
   }
 
@@ -107,7 +119,7 @@ export class UsersService {
 
   async createManagedUser(dto: CreateManagedUserDto): Promise<User> {
     const email = dto.email.toLowerCase();
-    const existingUser = await this.usersRepository.findOne({ where: { email } });
+    const existingUser = await this.usersRepository.findOne({ where: { email, isActive: true } });
 
     if (existingUser) {
       throw new ConflictException('Email is already registered');
@@ -127,7 +139,7 @@ export class UsersService {
   async getUser(id: string): Promise<User> {
     const user = await this.findById(id);
 
-    if (!user) {
+    if (!user || user.isActive === false) {
       throw new NotFoundException('User not found');
     }
 
@@ -157,25 +169,35 @@ export class UsersService {
   }
 
   async deleteUser(id: string): Promise<{ success: true }> {
-    await this.getUser(id);
-    await this.usersRepository.delete(id);
+    const user = await this.getUser(id);
+    Object.assign(user, {
+      isActive: false,
+      deletedAt: new Date(),
+      refreshTokenHash: null,
+      passwordResetTokenHash: null,
+      passwordResetExpiresAt: null,
+    });
+    await this.usersRepository.save(user);
 
     return { success: true };
   }
 
   private buildListUsersWhere(query: ListUsersQueryDto): FindOptionsWhere<User>[] | FindOptionsWhere<User> | undefined {
-    const roleWhere = query.role ? { role: query.role } : {};
+    const baseWhere = {
+      isActive: true,
+      ...(query.role ? { role: query.role } : {}),
+    };
     const search = query.search?.trim();
 
     if (!search) {
-      return query.role ? roleWhere : undefined;
+      return baseWhere;
     }
 
     const pattern = `%${search}%`;
 
     return [
-      { ...roleWhere, name: ILike(pattern) },
-      { ...roleWhere, email: ILike(pattern) },
+      { ...baseWhere, name: ILike(pattern) },
+      { ...baseWhere, email: ILike(pattern) },
     ];
   }
 }

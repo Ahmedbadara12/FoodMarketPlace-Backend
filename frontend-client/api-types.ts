@@ -208,6 +208,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/auth/logout-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revoke all refresh sessions for the authenticated user */
+        post: operations["AuthDocsController_logoutAll"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/change-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change password after verifying the current password */
+        post: operations["AuthDocsController_changePassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/forgot-password": {
         parameters: {
             query?: never;
@@ -436,6 +470,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/merchant-stores/{storeId}/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List active staff for a merchant store */
+        get: operations["MerchantStoresDocsController_listStaff"];
+        put?: never;
+        /** Add an existing merchant user as store staff */
+        post: operations["MerchantStoresDocsController_addStaff"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/merchant-stores/{storeId}/staff/{staffId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove a store staff member */
+        delete: operations["MerchantStoresDocsController_removeStaff"];
+        options?: never;
+        head?: never;
+        /** Update a store staff role */
+        patch: operations["MerchantStoresDocsController_updateStaffRole"];
+        trace?: never;
+    };
     "/merchant-stores/{storeId}/surprise-bags": {
         parameters: {
             query?: never;
@@ -488,6 +558,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/orders/stores/{storeId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Merchant queue of orders for one store */
+        get: operations["OrdersDocsController_listStoreOrders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/orders/{orderId}/claim": {
         parameters: {
             query?: never;
@@ -503,6 +590,23 @@ export interface paths {
         head?: never;
         /** Merchant claims a paid order using the QR secret */
         patch: operations["OrdersDocsController_claimOrder"];
+        trace?: never;
+    };
+    "/orders/{orderId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Merchant cancels a pending or paid store order */
+        patch: operations["OrdersDocsController_cancelStoreOrder"];
         trace?: never;
     };
     "/payments": {
@@ -854,6 +958,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/discovery/nearby-bags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Find nearby active bags sorted closest-first with exact distance */
+        get: operations["DiscoveryDocsController_findNearbyBagsByDistance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -882,6 +1003,12 @@ export interface components {
             email: string;
             /** @example StrongPass123! */
             password: string;
+        };
+        ChangePasswordDto: {
+            /** @example OldPass123! */
+            currentPassword: string;
+            /** @example NewPass123! */
+            newPassword: string;
         };
         ForgotPasswordDto: {
             /** @example mona@example.com */
@@ -952,6 +1079,22 @@ export interface components {
             pickupStart: string;
             /** @example 21:00 */
             pickupEnd: string;
+        };
+        AddStoreStaffDto: {
+            /** @example cashier@zamalekbakery.eg */
+            email: string;
+            /**
+             * @example manager
+             * @enum {string}
+             */
+            role: "manager" | "cashier" | "viewer";
+        };
+        UpdateStoreStaffRoleDto: {
+            /**
+             * @example cashier
+             * @enum {string}
+             */
+            role: "manager" | "cashier" | "viewer";
         };
         CreateSurpriseBagDto: {
             /** @example Evening bakery box */
@@ -1321,8 +1464,8 @@ export interface operations {
             query?: {
                 page?: number;
                 limit?: number;
-                action?: "auth.login" | "auth.logout" | "user.updated" | "store.updated" | "store.verified" | "store.deleted" | "payment.confirmed" | "image.uploaded";
-                resourceType?: "auth" | "user" | "store" | "payment" | "upload";
+                action?: "auth.login" | "auth.logout" | "auth.password_changed" | "auth.sessions_revoked" | "user.created" | "user.updated" | "user.deleted" | "user.roles_updated" | "store.updated" | "store.verified" | "store.deleted" | "payment.confirmed" | "image.uploaded" | "rbac.role_created" | "rbac.role_updated" | "rbac.role_deleted" | "rbac.role_permissions_updated" | "rbac.permission_created" | "rbac.permission_updated" | "rbac.permission_deleted";
+                resourceType?: "auth" | "user" | "store" | "payment" | "upload" | "rbac_role" | "rbac_permission";
                 resourceId?: string;
                 actorUserId?: string;
                 /** @description Response language override. If omitted, x-language or Accept-Language is used. */
@@ -1747,6 +1890,12 @@ export interface operations {
                      *           "email": "mona@example.com",
                      *           "role": "consumer",
                      *           "phoneNumber": "+201001234567",
+                     *           "isActive": true,
+                     *           "deletedAt": null,
+                     *           "permissions": [
+                     *             "reviews:create"
+                     *           ],
+                     *           "storeStaffRoles": [],
                      *           "createdAt": "2026-07-10T10:00:00.000Z",
                      *           "updatedAt": "2026-07-10T10:30:00.000Z"
                      *         }
@@ -1775,6 +1924,11 @@ export interface operations {
                                 role: string;
                                 /** @example +201001234567 */
                                 phoneNumber: string;
+                                /** @example true */
+                                isActive: boolean;
+                                deletedAt: unknown;
+                                permissions: string[];
+                                storeStaffRoles: unknown[];
                                 /**
                                  * Format: date-time
                                  * @example 2026-07-10T10:00:00.000Z
@@ -1835,6 +1989,12 @@ export interface operations {
                      *           "email": "mona@example.com",
                      *           "role": "consumer",
                      *           "phoneNumber": "+201001234567",
+                     *           "isActive": true,
+                     *           "deletedAt": null,
+                     *           "permissions": [
+                     *             "reviews:create"
+                     *           ],
+                     *           "storeStaffRoles": [],
                      *           "createdAt": "2026-07-10T10:00:00.000Z",
                      *           "updatedAt": "2026-07-10T10:30:00.000Z"
                      *         }
@@ -1863,6 +2023,11 @@ export interface operations {
                                 role: string;
                                 /** @example +201001234567 */
                                 phoneNumber: string;
+                                /** @example true */
+                                isActive: boolean;
+                                deletedAt: unknown;
+                                permissions: string[];
+                                storeStaffRoles: unknown[];
                                 /**
                                  * Format: date-time
                                  * @example 2026-07-10T10:00:00.000Z
@@ -1917,6 +2082,12 @@ export interface operations {
                      *         "email": "mona@example.com",
                      *         "role": "consumer",
                      *         "phoneNumber": "+201001234567",
+                     *         "isActive": true,
+                     *         "deletedAt": null,
+                     *         "permissions": [
+                     *           "reviews:create"
+                     *         ],
+                     *         "storeStaffRoles": [],
                      *         "createdAt": "2026-07-10T10:00:00.000Z",
                      *         "updatedAt": "2026-07-10T10:30:00.000Z"
                      *       },
@@ -1941,6 +2112,11 @@ export interface operations {
                             role: string;
                             /** @example +201001234567 */
                             phoneNumber: string;
+                            /** @example true */
+                            isActive: boolean;
+                            deletedAt: unknown;
+                            permissions: string[];
+                            storeStaffRoles: unknown[];
                             /**
                              * Format: date-time
                              * @example 2026-07-10T10:00:00.000Z
@@ -1996,6 +2172,12 @@ export interface operations {
                      *           "email": "mona@example.com",
                      *           "role": "consumer",
                      *           "phoneNumber": "+201001234567",
+                     *           "isActive": true,
+                     *           "deletedAt": null,
+                     *           "permissions": [
+                     *             "reviews:create"
+                     *           ],
+                     *           "storeStaffRoles": [],
                      *           "createdAt": "2026-07-10T10:00:00.000Z",
                      *           "updatedAt": "2026-07-10T10:30:00.000Z"
                      *         }
@@ -2024,6 +2206,11 @@ export interface operations {
                                 role: string;
                                 /** @example +201001234567 */
                                 phoneNumber: string;
+                                /** @example true */
+                                isActive: boolean;
+                                deletedAt: unknown;
+                                permissions: string[];
+                                storeStaffRoles: unknown[];
                                 /**
                                  * Format: date-time
                                  * @example 2026-07-10T10:00:00.000Z
@@ -2077,6 +2264,116 @@ export interface operations {
                      *       },
                      *       "meta": {
                      *         "path": "/auth/logout",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    AuthDocsController_logoutAll: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/auth/logout-all",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    AuthDocsController_changePassword: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangePasswordDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/auth/change-password",
                      *         "language": "en",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }
@@ -4163,6 +4460,358 @@ export interface operations {
             };
         };
     };
+    MerchantStoresDocsController_listStaff: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "d1dbd7e4-f9c9-412a-b901-b6474ce30010",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "userId": "b6ae8517-821e-476c-8af6-c35d06440010",
+                     *           "role": "manager",
+                     *           "isActive": true,
+                     *           "user": {
+                     *             "id": "b6ae8517-821e-476c-8af6-c35d06440010",
+                     *             "name": "Store Cashier",
+                     *             "email": "cashier@zamalekbakery.eg",
+                     *             "role": "merchant"
+                     *           },
+                     *           "createdAt": "2026-07-10T09:45:00.000Z",
+                     *           "updatedAt": "2026-07-10T09:45:00.000Z"
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example d1dbd7e4-f9c9-412a-b901-b6474ce30010 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example b6ae8517-821e-476c-8af6-c35d06440010 */
+                            userId: string;
+                            /** @example manager */
+                            role: string;
+                            /** @example true */
+                            isActive: boolean;
+                            user: {
+                                /** @example b6ae8517-821e-476c-8af6-c35d06440010 */
+                                id: string;
+                                /** @example Store Cashier */
+                                name: string;
+                                /** @example cashier@zamalekbakery.eg */
+                                email: string;
+                                /** @example merchant */
+                                role: string;
+                            };
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:45:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:45:00.000Z
+                             */
+                            updatedAt: string;
+                        }[];
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    MerchantStoresDocsController_addStaff: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddStoreStaffDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "d1dbd7e4-f9c9-412a-b901-b6474ce30010",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "userId": "b6ae8517-821e-476c-8af6-c35d06440010",
+                     *         "role": "manager",
+                     *         "isActive": true,
+                     *         "user": {
+                     *           "id": "b6ae8517-821e-476c-8af6-c35d06440010",
+                     *           "name": "Store Cashier",
+                     *           "email": "cashier@zamalekbakery.eg",
+                     *           "role": "merchant"
+                     *         },
+                     *         "createdAt": "2026-07-10T09:45:00.000Z",
+                     *         "updatedAt": "2026-07-10T09:45:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example d1dbd7e4-f9c9-412a-b901-b6474ce30010 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example b6ae8517-821e-476c-8af6-c35d06440010 */
+                            userId: string;
+                            /** @example manager */
+                            role: string;
+                            /** @example true */
+                            isActive: boolean;
+                            user: {
+                                /** @example b6ae8517-821e-476c-8af6-c35d06440010 */
+                                id: string;
+                                /** @example Store Cashier */
+                                name: string;
+                                /** @example cashier@zamalekbakery.eg */
+                                email: string;
+                                /** @example merchant */
+                                role: string;
+                            };
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:45:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:45:00.000Z
+                             */
+                            updatedAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    MerchantStoresDocsController_removeStaff: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+                staffId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff/d1dbd7e4-f9c9-412a-b901-b6474ce30010",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    MerchantStoresDocsController_updateStaffRole: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+                staffId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateStoreStaffRoleDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "d1dbd7e4-f9c9-412a-b901-b6474ce30010",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "userId": "b6ae8517-821e-476c-8af6-c35d06440010",
+                     *         "role": "cashier",
+                     *         "isActive": true,
+                     *         "user": {
+                     *           "id": "b6ae8517-821e-476c-8af6-c35d06440010",
+                     *           "name": "Store Cashier",
+                     *           "email": "cashier@zamalekbakery.eg",
+                     *           "role": "merchant"
+                     *         },
+                     *         "createdAt": "2026-07-10T09:45:00.000Z",
+                     *         "updatedAt": "2026-07-10T09:45:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff/d1dbd7e4-f9c9-412a-b901-b6474ce30010",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example d1dbd7e4-f9c9-412a-b901-b6474ce30010 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example b6ae8517-821e-476c-8af6-c35d06440010 */
+                            userId: string;
+                            /** @example cashier */
+                            role: string;
+                            /** @example true */
+                            isActive: boolean;
+                            user: {
+                                /** @example b6ae8517-821e-476c-8af6-c35d06440010 */
+                                id: string;
+                                /** @example Store Cashier */
+                                name: string;
+                                /** @example cashier@zamalekbakery.eg */
+                                email: string;
+                                /** @example merchant */
+                                role: string;
+                            };
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:45:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:45:00.000Z
+                             */
+                            updatedAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     SurpriseBagsDocsController_listActiveForStore: {
         parameters: {
             query?: {
@@ -4864,6 +5513,307 @@ export interface operations {
             };
         };
     };
+    OrdersDocsController_listStoreOrders: {
+        parameters: {
+            query?: {
+                status?: "pending" | "paid" | "claimed" | "cancelled";
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *           "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *           "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "quantity": 2,
+                     *           "totalAmount": "150.00",
+                     *           "status": "paid",
+                     *           "qrCodeSecret": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a",
+                     *           "expiresAt": "2026-07-10T15:15:00.000Z",
+                     *           "createdAt": "2026-07-10T15:00:00.000Z",
+                     *           "bag": {
+                     *             "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "title": "Evening bakery box",
+                     *             "description": "A mixed box of fresh pastries and bread from today.",
+                     *             "imageUrl": "/uploads/evening-bakery-box.webp",
+                     *             "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *             "category": {
+                     *               "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *               "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *               "name": "Bakery & Pastries",
+                     *               "createdAt": "2026-07-10T09:30:00.000Z"
+                     *             },
+                     *             "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *             "item": {
+                     *               "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *               "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *               "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *               "name": "Croissant box",
+                     *               "description": "Fresh croissants and danish pastries from today.",
+                     *               "imageUrl": "/uploads/croissant-box.webp",
+                     *               "basePrice": "120.00",
+                     *               "isActive": true,
+                     *               "category": {
+                     *                 "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *                 "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *                 "name": "Bakery & Pastries",
+                     *                 "createdAt": "2026-07-10T09:30:00.000Z"
+                     *               },
+                     *               "createdAt": "2026-07-10T10:00:00.000Z",
+                     *               "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *             },
+                     *             "originalPrice": "180.00",
+                     *             "discountedPrice": "75.00",
+                     *             "availableQuantity": 4,
+                     *             "status": "active",
+                     *             "createdAt": "2026-07-10T11:00:00.000Z",
+                     *             "expirationTime": "2026-07-10T21:00:00.000Z"
+                     *           },
+                     *           "consumer": {
+                     *             "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *             "name": "Mona Hassan",
+                     *             "email": "mona@example.com",
+                     *             "role": "consumer",
+                     *             "phoneNumber": "+201001234567",
+                     *             "isActive": true,
+                     *             "deletedAt": null,
+                     *             "permissions": [
+                     *               "reviews:create"
+                     *             ],
+                     *             "storeStaffRoles": [],
+                     *             "createdAt": "2026-07-10T10:00:00.000Z",
+                     *             "updatedAt": "2026-07-10T10:30:00.000Z"
+                     *           },
+                     *           "payment": {
+                     *             "id": "4e7ac656-540e-47df-b8c4-56456a016001",
+                     *             "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *             "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *             "provider": "paymob",
+                     *             "status": "paid",
+                     *             "amount": "150.00",
+                     *             "currency": "EGP",
+                     *             "providerReference": null,
+                     *             "metadata": null,
+                     *             "createdAt": "2026-07-10T15:00:00.000Z",
+                     *             "updatedAt": "2026-07-10T15:00:00.000Z"
+                     *           }
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/orders/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                            id: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                            bagId: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example 2 */
+                            quantity: number;
+                            /** @example 150.00 */
+                            totalAmount: string;
+                            /** @example paid */
+                            status: string;
+                            /** @example 49f35cf4-7d5b-42e4-8731-74fb88c88d9a */
+                            qrCodeSecret: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:15:00.000Z
+                             */
+                            expiresAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                            bag: {
+                                /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example Evening bakery box */
+                                title: string;
+                                /** @example A mixed box of fresh pastries and bread from today. */
+                                description: string;
+                                /** @example /uploads/evening-bakery-box.webp */
+                                imageUrl: string;
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                categoryId: string;
+                                category: {
+                                    /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                    id: string;
+                                    /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                    storeId: string;
+                                    /** @example Bakery & Pastries */
+                                    name: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T09:30:00.000Z
+                                     */
+                                    createdAt: string;
+                                };
+                                /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                itemId: string;
+                                item: {
+                                    /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                    id: string;
+                                    /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                    storeId: string;
+                                    /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                    categoryId: string;
+                                    /** @example Croissant box */
+                                    name: string;
+                                    /** @example Fresh croissants and danish pastries from today. */
+                                    description: string;
+                                    /** @example /uploads/croissant-box.webp */
+                                    imageUrl: string;
+                                    /** @example 120.00 */
+                                    basePrice: string;
+                                    /** @example true */
+                                    isActive: boolean;
+                                    category: {
+                                        /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                        id: string;
+                                        /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                        storeId: string;
+                                        /** @example Bakery & Pastries */
+                                        name: string;
+                                        /**
+                                         * Format: date-time
+                                         * @example 2026-07-10T09:30:00.000Z
+                                         */
+                                        createdAt: string;
+                                    };
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T10:00:00.000Z
+                                     */
+                                    createdAt: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T10:00:00.000Z
+                                     */
+                                    updatedAt: string;
+                                };
+                                /** @example 180.00 */
+                                originalPrice: string;
+                                /** @example 75.00 */
+                                discountedPrice: string;
+                                /** @example 4 */
+                                availableQuantity: number;
+                                /** @example active */
+                                status: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T11:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T21:00:00.000Z
+                                 */
+                                expirationTime: string;
+                            };
+                            consumer: {
+                                /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                                id: string;
+                                /** @example Mona Hassan */
+                                name: string;
+                                /** @example mona@example.com */
+                                email: string;
+                                /** @example consumer */
+                                role: string;
+                                /** @example +201001234567 */
+                                phoneNumber: string;
+                                /** @example true */
+                                isActive: boolean;
+                                deletedAt: unknown;
+                                permissions: string[];
+                                storeStaffRoles: unknown[];
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:30:00.000Z
+                                 */
+                                updatedAt: string;
+                            };
+                            payment: {
+                                /** @example 4e7ac656-540e-47df-b8c4-56456a016001 */
+                                id: string;
+                                /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                                orderId: string;
+                                /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                                consumerId: string;
+                                /** @example paymob */
+                                provider: string;
+                                /** @example paid */
+                                status: string;
+                                /** @example 150.00 */
+                                amount: string;
+                                /** @example EGP */
+                                currency: string;
+                                providerReference: unknown;
+                                metadata: unknown;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:00:00.000Z
+                                 */
+                                updatedAt: string;
+                            };
+                        }[];
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     OrdersDocsController_claimOrder: {
         parameters: {
             query?: {
@@ -4939,6 +5889,135 @@ export interface operations {
                              * @example 2026-07-10T15:00:00.000Z
                              */
                             createdAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    OrdersDocsController_cancelStoreOrder: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                orderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *         "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "quantity": 2,
+                     *         "totalAmount": "150.00",
+                     *         "status": "cancelled",
+                     *         "qrCodeSecret": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a",
+                     *         "expiresAt": "2026-07-10T15:15:00.000Z",
+                     *         "createdAt": "2026-07-10T15:00:00.000Z",
+                     *         "payment": {
+                     *           "id": "4e7ac656-540e-47df-b8c4-56456a016001",
+                     *           "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *           "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *           "provider": "paymob",
+                     *           "status": "refunded",
+                     *           "amount": "150.00",
+                     *           "currency": "EGP",
+                     *           "providerReference": null,
+                     *           "metadata": null,
+                     *           "createdAt": "2026-07-10T15:00:00.000Z",
+                     *           "updatedAt": "2026-07-10T15:00:00.000Z"
+                     *         }
+                     *       },
+                     *       "meta": {
+                     *         "path": "/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/cancel",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                            id: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                            bagId: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example 2 */
+                            quantity: number;
+                            /** @example 150.00 */
+                            totalAmount: string;
+                            /** @example cancelled */
+                            status: string;
+                            /** @example 49f35cf4-7d5b-42e4-8731-74fb88c88d9a */
+                            qrCodeSecret: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:15:00.000Z
+                             */
+                            expiresAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                            payment: {
+                                /** @example 4e7ac656-540e-47df-b8c4-56456a016001 */
+                                id: string;
+                                /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                                orderId: string;
+                                /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                                consumerId: string;
+                                /** @example paymob */
+                                provider: string;
+                                /** @example refunded */
+                                status: string;
+                                /** @example 150.00 */
+                                amount: string;
+                                /** @example EGP */
+                                currency: string;
+                                providerReference: unknown;
+                                metadata: unknown;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:00:00.000Z
+                                 */
+                                updatedAt: string;
+                            };
                         };
                         meta: {
                             /** @example /auth/login */
@@ -6394,6 +7473,12 @@ export interface operations {
                      *             "email": "mona@example.com",
                      *             "role": "consumer",
                      *             "phoneNumber": "+201001234567",
+                     *             "isActive": true,
+                     *             "deletedAt": null,
+                     *             "permissions": [
+                     *               "reviews:create"
+                     *             ],
+                     *             "storeStaffRoles": [],
                      *             "createdAt": "2026-07-10T10:00:00.000Z",
                      *             "updatedAt": "2026-07-10T10:30:00.000Z"
                      *           },
@@ -6436,6 +7521,11 @@ export interface operations {
                                 role: string;
                                 /** @example +201001234567 */
                                 phoneNumber: string;
+                                /** @example true */
+                                isActive: boolean;
+                                deletedAt: unknown;
+                                permissions: string[];
+                                storeStaffRoles: unknown[];
                                 /**
                                  * Format: date-time
                                  * @example 2026-07-10T10:00:00.000Z
@@ -6508,6 +7598,12 @@ export interface operations {
                      *         "email": "operations.admin@foodrescue.eg",
                      *         "role": "admin",
                      *         "phoneNumber": "+201001234567",
+                     *         "isActive": true,
+                     *         "deletedAt": null,
+                     *         "permissions": [
+                     *           "reviews:create"
+                     *         ],
+                     *         "storeStaffRoles": [],
                      *         "createdAt": "2026-07-10T10:00:00.000Z",
                      *         "updatedAt": "2026-07-10T10:30:00.000Z"
                      *       },
@@ -6532,6 +7628,11 @@ export interface operations {
                             role: string;
                             /** @example +201001234567 */
                             phoneNumber: string;
+                            /** @example true */
+                            isActive: boolean;
+                            deletedAt: unknown;
+                            permissions: string[];
+                            storeStaffRoles: unknown[];
                             /**
                              * Format: date-time
                              * @example 2026-07-10T10:00:00.000Z
@@ -6587,6 +7688,12 @@ export interface operations {
                      *         "email": "mona@example.com",
                      *         "role": "consumer",
                      *         "phoneNumber": "+201001234567",
+                     *         "isActive": true,
+                     *         "deletedAt": null,
+                     *         "permissions": [
+                     *           "reviews:create"
+                     *         ],
+                     *         "storeStaffRoles": [],
                      *         "createdAt": "2026-07-10T10:00:00.000Z",
                      *         "updatedAt": "2026-07-10T10:30:00.000Z"
                      *       },
@@ -6611,6 +7718,11 @@ export interface operations {
                             role: string;
                             /** @example +201001234567 */
                             phoneNumber: string;
+                            /** @example true */
+                            isActive: boolean;
+                            deletedAt: unknown;
+                            permissions: string[];
+                            storeStaffRoles: unknown[];
                             /**
                              * Format: date-time
                              * @example 2026-07-10T10:00:00.000Z
@@ -6725,6 +7837,12 @@ export interface operations {
                      *         "email": "mona@example.com",
                      *         "role": "merchant",
                      *         "phoneNumber": "+201001234567",
+                     *         "isActive": true,
+                     *         "deletedAt": null,
+                     *         "permissions": [
+                     *           "reviews:create"
+                     *         ],
+                     *         "storeStaffRoles": [],
                      *         "createdAt": "2026-07-10T10:00:00.000Z",
                      *         "updatedAt": "2026-07-10T10:30:00.000Z"
                      *       },
@@ -6749,6 +7867,11 @@ export interface operations {
                             role: string;
                             /** @example +201001234567 */
                             phoneNumber: string;
+                            /** @example true */
+                            isActive: boolean;
+                            deletedAt: unknown;
+                            permissions: string[];
+                            storeStaffRoles: unknown[];
                             /**
                              * Format: date-time
                              * @example 2026-07-10T10:00:00.000Z
@@ -7239,6 +8362,7 @@ export interface operations {
                 lat: number;
                 lng: number;
                 radiusKm?: number;
+                limit?: number;
                 categoryId?: string;
                 maxPrice?: string;
                 /** @description Response language override. If omitted, x-language or Accept-Language is used. */
@@ -7315,6 +8439,230 @@ export interface operations {
                      *       ],
                      *       "meta": {
                      *         "path": "/discovery/bags",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example Evening bakery box */
+                            title: string;
+                            /** @example A mixed box of fresh pastries and bread from today. */
+                            description: string;
+                            /** @example /uploads/evening-bakery-box.webp */
+                            imageUrl: string;
+                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                            categoryId: string;
+                            category: {
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example Bakery & Pastries */
+                                name: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T09:30:00.000Z
+                                 */
+                                createdAt: string;
+                            };
+                            /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                            itemId: string;
+                            item: {
+                                /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                categoryId: string;
+                                /** @example Croissant box */
+                                name: string;
+                                /** @example Fresh croissants and danish pastries from today. */
+                                description: string;
+                                /** @example /uploads/croissant-box.webp */
+                                imageUrl: string;
+                                /** @example 120.00 */
+                                basePrice: string;
+                                /** @example true */
+                                isActive: boolean;
+                                category: {
+                                    /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                    id: string;
+                                    /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                    storeId: string;
+                                    /** @example Bakery & Pastries */
+                                    name: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T09:30:00.000Z
+                                     */
+                                    createdAt: string;
+                                };
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                updatedAt: string;
+                            };
+                            /** @example 180.00 */
+                            originalPrice: string;
+                            /** @example 75.00 */
+                            discountedPrice: string;
+                            /** @example 4 */
+                            availableQuantity: number;
+                            /** @example active */
+                            status: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T11:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T21:00:00.000Z
+                             */
+                            expirationTime: string;
+                            store: {
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                id: string;
+                                /** @example 6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111 */
+                                userId: string;
+                                /** @example Zamalek Bakery */
+                                storeName: string;
+                                /** @example /uploads/zamalek-bakery-logo.webp */
+                                logoUrl: string;
+                                /** @example 30.0444 */
+                                latitude: number;
+                                /** @example 31.2357 */
+                                longitude: number;
+                                /** @example 26 July Corridor, Zamalek, Cairo */
+                                address: string;
+                                /** @example true */
+                                isVerified: boolean;
+                                /** @example 18:00 */
+                                pickupStart: string;
+                                /** @example 21:00 */
+                                pickupEnd: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T09:00:00.000Z
+                                 */
+                                createdAt: string;
+                            };
+                            /** @example 1.8 */
+                            distanceKm: number;
+                        }[];
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    DiscoveryDocsController_findNearbyBagsByDistance: {
+        parameters: {
+            query: {
+                lat: number;
+                lng: number;
+                radiusKm?: number;
+                limit?: number;
+                categoryId?: string;
+                maxPrice?: string;
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "title": "Evening bakery box",
+                     *           "description": "A mixed box of fresh pastries and bread from today.",
+                     *           "imageUrl": "/uploads/evening-bakery-box.webp",
+                     *           "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *           "category": {
+                     *             "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "name": "Bakery & Pastries",
+                     *             "createdAt": "2026-07-10T09:30:00.000Z"
+                     *           },
+                     *           "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *           "item": {
+                     *             "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *             "name": "Croissant box",
+                     *             "description": "Fresh croissants and danish pastries from today.",
+                     *             "imageUrl": "/uploads/croissant-box.webp",
+                     *             "basePrice": "120.00",
+                     *             "isActive": true,
+                     *             "category": {
+                     *               "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *               "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *               "name": "Bakery & Pastries",
+                     *               "createdAt": "2026-07-10T09:30:00.000Z"
+                     *             },
+                     *             "createdAt": "2026-07-10T10:00:00.000Z",
+                     *             "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *           },
+                     *           "originalPrice": "180.00",
+                     *           "discountedPrice": "75.00",
+                     *           "availableQuantity": 4,
+                     *           "status": "active",
+                     *           "createdAt": "2026-07-10T11:00:00.000Z",
+                     *           "expirationTime": "2026-07-10T21:00:00.000Z",
+                     *           "store": {
+                     *             "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                     *             "storeName": "Zamalek Bakery",
+                     *             "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                     *             "latitude": 30.0444,
+                     *             "longitude": 31.2357,
+                     *             "address": "26 July Corridor, Zamalek, Cairo",
+                     *             "isVerified": true,
+                     *             "pickupStart": "18:00",
+                     *             "pickupEnd": "21:00",
+                     *             "createdAt": "2026-07-10T09:00:00.000Z"
+                     *           },
+                     *           "distanceKm": 1.8
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/discovery/nearby-bags",
                      *         "language": "en",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"
                      *       }

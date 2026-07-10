@@ -9,10 +9,14 @@ import { Roles } from '../auth/decorators/roles.decorator';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
 import { UserRole } from '../users/entities/user.entity';
 import { SupportedLanguage } from '../../common/i18n/i18n.service';
+import { AddStoreStaffDto } from './dto/add-store-staff.dto';
 import { CreateMerchantStoreDto } from './dto/create-merchant-store.dto';
+import { UpdateStoreStaffRoleDto } from './dto/update-store-staff-role.dto';
 import { UpdateMerchantStoreDto } from './dto/update-merchant-store.dto';
 import { MerchantStore } from './entities/merchant-store.entity';
+import { StoreStaff, StoreStaffRole } from './entities/store-staff.entity';
 import { MerchantStoresService } from './merchant-stores.service';
+import { StoreStaffService } from './store-staff.service';
 
 @ApiTags('merchant stores')
 @ApiBearerAuth()
@@ -20,7 +24,10 @@ import { MerchantStoresService } from './merchant-stores.service';
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(UserRole.MERCHANT, UserRole.ADMIN)
 export class MerchantStoresController {
-  constructor(private readonly merchantStoresService: MerchantStoresService) {}
+  constructor(
+    private readonly merchantStoresService: MerchantStoresService,
+    private readonly storeStaffService: StoreStaffService,
+  ) {}
 
   @Post()
   @ApiOperation({ summary: 'Create an Egypt-based merchant store' })
@@ -60,7 +67,7 @@ export class MerchantStoresController {
     @Language() language: SupportedLanguage,
   ): Promise<MerchantStore> {
     return this.merchantStoresService
-      .getStoreForOwner(storeId, user, language)
+      .getStoreForOwner(storeId, user, language, [StoreStaffRole.MANAGER])
       .then(() => this.merchantStoresService.updateStore(storeId, dto, language));
   }
 
@@ -73,7 +80,55 @@ export class MerchantStoresController {
     @Language() language: SupportedLanguage,
   ): Promise<void> {
     return this.merchantStoresService
-      .getStoreForOwner(storeId, user, language)
+      .getStoreForOwner(storeId, user, language, [StoreStaffRole.MANAGER])
       .then(() => this.merchantStoresService.deleteStore(storeId, language));
+  }
+
+  @Post(':storeId/staff')
+  @ApiOperation({ summary: 'Add an existing merchant user as store staff' })
+  @ApiEnvelopeCreated()
+  addStaff(
+    @Param('storeId') storeId: string,
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: AddStoreStaffDto,
+    @Language() language: SupportedLanguage,
+  ): Promise<StoreStaff> {
+    return this.storeStaffService.addStaff(user, storeId, dto, language);
+  }
+
+  @Get(':storeId/staff')
+  @ApiOperation({ summary: 'List active staff for a merchant store' })
+  @ApiEnvelopeOk()
+  listStaff(
+    @Param('storeId') storeId: string,
+    @CurrentUser() user: AuthenticatedUser,
+    @Language() language: SupportedLanguage,
+  ): Promise<StoreStaff[]> {
+    return this.storeStaffService.listStaff(user, storeId, language);
+  }
+
+  @Patch(':storeId/staff/:staffId')
+  @ApiOperation({ summary: 'Update a store staff role' })
+  @ApiEnvelopeOk()
+  updateStaffRole(
+    @Param('storeId') storeId: string,
+    @Param('staffId') staffId: string,
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: UpdateStoreStaffRoleDto,
+    @Language() language: SupportedLanguage,
+  ): Promise<StoreStaff> {
+    return this.storeStaffService.updateStaffRole(user, storeId, staffId, dto, language);
+  }
+
+  @Delete(':storeId/staff/:staffId')
+  @ApiOperation({ summary: 'Remove a store staff member' })
+  @ApiEnvelopeOk()
+  removeStaff(
+    @Param('storeId') storeId: string,
+    @Param('staffId') staffId: string,
+    @CurrentUser() user: AuthenticatedUser,
+    @Language() language: SupportedLanguage,
+  ): Promise<{ success: true }> {
+    return this.storeStaffService.removeStaff(user, storeId, staffId, language);
   }
 }

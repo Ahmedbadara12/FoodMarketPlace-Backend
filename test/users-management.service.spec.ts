@@ -50,8 +50,8 @@ describe('UsersService management', () => {
     });
     expect(repository.findAndCount).toHaveBeenCalledWith({
       where: [
-        { role: UserRole.MERCHANT, name: expect.any(Object) },
-        { role: UserRole.MERCHANT, email: expect.any(Object) },
+        { isActive: true, role: UserRole.MERCHANT, name: expect.any(Object) },
+        { isActive: true, role: UserRole.MERCHANT, email: expect.any(Object) },
       ],
       order: { createdAt: 'DESC' },
       skip: 5,
@@ -106,7 +106,7 @@ describe('UsersService management', () => {
     expect(bcrypt.hash).toHaveBeenCalledWith('StrongPass123!', 12);
   });
 
-  it('gets and deletes users for admin management', async () => {
+  it('gets and soft deletes users for admin management', async () => {
     const user = { id: 'user-1', email: 'user@example.com' } as User;
     repository.findOne.mockResolvedValueOnce(user);
 
@@ -114,6 +114,20 @@ describe('UsersService management', () => {
 
     repository.findOne.mockResolvedValueOnce(user);
     await expect(service.deleteUser('user-1')).resolves.toEqual({ success: true });
-    expect(repository.delete).toHaveBeenCalledWith('user-1');
+    expect(repository.save).toHaveBeenCalledWith(expect.objectContaining({
+      id: 'user-1',
+      isActive: false,
+      deletedAt: expect.any(Date),
+      refreshTokenHash: null,
+      passwordResetTokenHash: null,
+      passwordResetExpiresAt: null,
+    }));
+    expect(repository.delete).not.toHaveBeenCalled();
+  });
+
+  it('does not return inactive users from getUser', async () => {
+    repository.findOne.mockResolvedValue({ id: 'user-1', isActive: false });
+
+    await expect(service.getUser('user-1')).rejects.toBeInstanceOf(NotFoundException);
   });
 });

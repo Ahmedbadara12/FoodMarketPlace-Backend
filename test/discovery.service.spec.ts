@@ -14,6 +14,10 @@ describe('DiscoveryService', () => {
     getRawAndEntities: jest.Mock;
   };
   let repository: { createQueryBuilder: jest.Mock };
+  let cacheService: {
+    get: jest.Mock;
+    set: jest.Mock;
+  };
   let service: DiscoveryService;
 
   beforeEach(() => {
@@ -45,7 +49,11 @@ describe('DiscoveryService', () => {
     repository = {
       createQueryBuilder: jest.fn().mockReturnValue(queryBuilder),
     };
-    service = new DiscoveryService(repository as unknown as Repository<SurpriseBag>);
+    cacheService = {
+      get: jest.fn().mockResolvedValue(null),
+      set: jest.fn(),
+    };
+    service = new DiscoveryService(repository as unknown as Repository<SurpriseBag>, cacheService as never);
   });
 
   it('finds active bags near an Egypt location and returns distance in kilometers', async () => {
@@ -77,5 +85,26 @@ describe('DiscoveryService', () => {
       maxPrice: '100.00',
     });
     expect(queryBuilder.orderBy).toHaveBeenCalledWith('distance_km', 'ASC');
+    expect(queryBuilder.limit).toHaveBeenCalledWith(50);
+    expect(cacheService.set).toHaveBeenCalledWith(
+      'discovery:bags:30.04440:31.23570:5:50:category-1:100.00',
+      [{ bag: expect.objectContaining({ id: 'bag-1' }), distanceKm: 1.25 }],
+      30,
+    );
+  });
+
+  it('returns cached nearby bags without querying the database', async () => {
+    cacheService.get.mockResolvedValue([{ bag: { id: 'cached-bag' }, distanceKm: 0.8 }]);
+
+    await expect(
+      service.findNearbyBags({
+        lat: 30.0444,
+        lng: 31.2357,
+        radiusKm: 3,
+        limit: 10,
+      }),
+    ).resolves.toEqual([{ bag: { id: 'cached-bag' }, distanceKm: 0.8 }]);
+
+    expect(repository.createQueryBuilder).not.toHaveBeenCalled();
   });
 });

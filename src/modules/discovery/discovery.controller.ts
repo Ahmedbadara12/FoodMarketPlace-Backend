@@ -16,4 +16,11 @@ export class DiscoveryController {
   findNearbyBags(@Query() query: DiscoverBagsQueryDto): Promise<DiscoveryResult[]> {
     return this.discoveryService.findNearbyBags(query);
   }
+
+  @Get('nearby-bags')
+  @ApiOperation({ summary: 'Find nearby active bags sorted closest-first with exact distance' })
+  @ApiEnvelopeOk()
+  findNearbyBagsByDistance(@Query() query: DiscoverBagsQueryDto): Promise<DiscoveryResult[]> {
+    return this.discoveryService.findNearbyBags(query);
+  }
 }

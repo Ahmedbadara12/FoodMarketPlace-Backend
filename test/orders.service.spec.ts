@@ -3,6 +3,8 @@ import { DataSource, EntityManager, Repository } from 'typeorm';
 import { I18nService } from '../src/common/i18n/i18n.service';
 import { AuthenticatedUser } from '../src/modules/auth/interfaces/authenticated-user.interface';
 import { MerchantStore } from '../src/modules/merchant-stores/entities/merchant-store.entity';
+import { StoreStaffRole } from '../src/modules/merchant-stores/entities/store-staff.entity';
+import { StoreStaffService } from '../src/modules/merchant-stores/store-staff.service';
 import { Order, OrderStatus } from '../src/modules/orders/entities/order.entity';
 import { OrdersService } from '../src/modules/orders/orders.service';
 import {
@@ -42,6 +44,12 @@ describe('OrdersService', () => {
     findOne: jest.Mock;
     save: jest.Mock;
   };
+  let paymentsRepository: {
+    save: jest.Mock;
+  };
+  let storeStaffService: {
+    assertCanAccessStore: jest.Mock;
+  };
   let dataSource: {
     transaction: jest.Mock;
   };
@@ -57,6 +65,12 @@ describe('OrdersService', () => {
       find: jest.fn(),
       findOne: jest.fn(),
       save: jest.fn(),
+    };
+    paymentsRepository = {
+      save: jest.fn(),
+    };
+    storeStaffService = {
+      assertCanAccessStore: jest.fn(),
     };
     manager = {
       findOne: jest.fn(),
@@ -74,8 +88,10 @@ describe('OrdersService', () => {
     };
     service = new OrdersService(
       ordersRepository as unknown as Repository<Order>,
+      paymentsRepository as unknown as Repository<Payment>,
       dataSource as unknown as DataSource,
       new I18nService(),
+      storeStaffService as unknown as StoreStaffService,
     );
   });
 
@@ -166,18 +182,51 @@ describe('OrdersService', () => {
     ).rejects.toThrow(new BadRequestException('الكمية المطلوبة غير متاحة'));
   });
 
-  it('claims a paid order when the merchant owns the store and QR secret matches', async () => {
+  it('lists store orders for merchant queue after checking store access', async () => {
+    ordersRepository.find.mockResolvedValue([{ id: 'order-1', status: OrderStatus.PAID }]);
+
+    await expect(service.listStoreOrders(merchant, 'store-1', { status: OrderStatus.PAID }, 'en')).resolves.toEqual([
+      { id: 'order-1', status: OrderStatus.PAID },
+    ]);
+    expect(storeStaffService.assertCanAccessStore).toHaveBeenCalledWith(
+      merchant,
+      'store-1',
+      [StoreStaffRole.MANAGER, StoreStaffRole.CASHIER],
+      'en',
+    );
+    expect(ordersRepository.find).toHaveBeenCalledWith({
+      where: { storeId: 'store-1', status: OrderStatus.PAID },
+      relations: { bag: true, consumer: true, payment: true },
+      order: { createdAt: 'DESC' },
+    });
+  });
+
+  it('claims a paid order when the merchant owns the store, QR secret matches, and pickup window is open', async () => {
     ordersRepository.findOne.mockResolvedValue({
       id: 'order-1',
       status: OrderStatus.PAID,
       qrCodeSecret: 'secret',
-      store: { userId: merchant.id },
+      store: { userId: merchant.id, pickupStart: '18:00', pickupEnd: '21:00' },
     });
     ordersRepository.save.mockImplementation(async (order) => order as Order);
 
-    await expect(service.claimOrder(merchant, 'order-1', { qrCodeSecret: 'secret' }, 'en')).resolves.toMatchObject({
-      status: OrderStatus.CLAIMED,
+    await expect(
+      service.claimOrder(merchant, 'order-1', { qrCodeSecret: 'secret' }, 'en', new Date('2026-07-10T18:30:00')),
+    ).resolves.toMatchObject({ status: OrderStatus.CLAIMED });
+  });
+
+  it('rejects claiming a paid order outside the pickup window', async () => {
+    ordersRepository.findOne.mockResolvedValue({
+      id: 'order-1',
+      status: OrderStatus.PAID,
+      qrCodeSecret: 'secret',
+      store: { userId: merchant.id, pickupStart: '18:00', pickupEnd: '21:00' },
     });
+
+    await expect(
+      service.claimOrder(merchant, 'order-1', { qrCodeSecret: 'secret' }, 'en', new Date('2026-07-10T16:30:00')),
+    ).rejects.toThrow(new BadRequestException('Order can only be claimed during the store pickup window'));
+    expect(ordersRepository.save).not.toHaveBeenCalled();
   });
 
   it('allows superadmin to claim a paid order for any store', async () => {
@@ -185,13 +234,13 @@ describe('OrdersService', () => {
       id: 'order-1',
       status: OrderStatus.PAID,
       qrCodeSecret: 'secret',
-      store: { userId: 'merchant-1' },
+      store: { userId: 'merchant-1', pickupStart: '18:00', pickupEnd: '21:00' },
     });
     ordersRepository.save.mockImplementation(async (order) => order as Order);
 
-    await expect(service.claimOrder(superadmin, 'order-1', { qrCodeSecret: 'secret' }, 'en')).resolves.toMatchObject({
-      status: OrderStatus.CLAIMED,
-    });
+    await expect(
+      service.claimOrder(superadmin, 'order-1', { qrCodeSecret: 'secret' }, 'en', new Date('2026-07-10T18:30:00')),
+    ).resolves.toMatchObject({ status: OrderStatus.CLAIMED });
   });
 
   it('rejects direct claim transitions from pending to claimed', async () => {
@@ -199,11 +248,11 @@ describe('OrdersService', () => {
       id: 'order-1',
       status: OrderStatus.PENDING,
       qrCodeSecret: 'secret',
-      store: { userId: merchant.id },
+      store: { userId: merchant.id, pickupStart: '18:00', pickupEnd: '21:00' },
     });
 
     await expect(
-      service.claimOrder(merchant, 'order-1', { qrCodeSecret: 'secret' }, 'en'),
+      service.claimOrder(merchant, 'order-1', { qrCodeSecret: 'secret' }, 'en', new Date('2026-07-10T18:30:00')),
     ).rejects.toThrow(new BadRequestException('Order cannot be claimed'));
     expect(ordersRepository.save).not.toHaveBeenCalled();
   });
@@ -215,10 +264,64 @@ describe('OrdersService', () => {
       qrCodeSecret: 'secret',
       store: { userId: 'other-merchant' },
     });
+    storeStaffService.assertCanAccessStore.mockRejectedValue(new ForbiddenException('You do not have access to this store'));
 
     await expect(
       service.claimOrder(merchant, 'order-1', { qrCodeSecret: 'secret' }, 'en'),
     ).rejects.toBeInstanceOf(ForbiddenException);
+  });
+
+  it('records a refund when cancelling a paid store order', async () => {
+    ordersRepository.findOne.mockResolvedValueOnce({
+      id: 'order-1',
+      status: OrderStatus.PAID,
+      storeId: 'store-1',
+      store: { id: 'store-1', userId: merchant.id },
+      payment: { id: 'payment-1', status: PaymentStatus.PAID },
+    });
+    ordersRepository.save.mockImplementation(async (order) => order as Order);
+    paymentsRepository.save.mockImplementation(async (payment) => payment as Payment);
+
+    await expect(service.cancelStoreOrder(merchant, 'order-1', 'en')).resolves.toMatchObject({
+      status: OrderStatus.CANCELLED,
+    });
+    expect(paymentsRepository.save).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'payment-1', status: PaymentStatus.REFUNDED }),
+    );
+  });
+
+  it('cancels a pending payment when cancelling a pending store order', async () => {
+    ordersRepository.findOne.mockResolvedValueOnce({
+      id: 'order-1',
+      status: OrderStatus.PENDING,
+      storeId: 'store-1',
+      store: { id: 'store-1', userId: merchant.id },
+      payment: { id: 'payment-1', status: PaymentStatus.PENDING },
+    });
+    ordersRepository.save.mockImplementation(async (order) => order as Order);
+    paymentsRepository.save.mockImplementation(async (payment) => payment as Payment);
+
+    await expect(service.cancelStoreOrder(merchant, 'order-1', 'en')).resolves.toMatchObject({
+      status: OrderStatus.CANCELLED,
+    });
+    expect(paymentsRepository.save).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'payment-1', status: PaymentStatus.CANCELLED }),
+    );
+  });
+
+  it('blocks claimed order cancellation without changing payment state', async () => {
+    ordersRepository.findOne.mockResolvedValueOnce({
+      id: 'order-2',
+      status: OrderStatus.CLAIMED,
+      storeId: 'store-1',
+      store: { id: 'store-1', userId: merchant.id },
+      payment: { id: 'payment-1', status: PaymentStatus.PAID },
+    });
+
+    await expect(service.cancelStoreOrder(merchant, 'order-2', 'en')).rejects.toThrow(
+      new BadRequestException('Order cannot be cancelled'),
+    );
+    expect(paymentsRepository.save).not.toHaveBeenCalled();
   });
 
   it('returns not found for missing orders', async () => {

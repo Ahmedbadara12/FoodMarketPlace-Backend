@@ -40,8 +40,25 @@ export class UsersController {
   @Permissions(Permission.USERS_MANAGE)
   @ApiOperation({ summary: 'Admin create a user' })
   @ApiEnvelopeCreated()
-  createUser(@Body() dto: CreateManagedUserDto): Promise<User> {
-    return this.usersService.createManagedUser(dto);
+  async createUser(
+    @CurrentUser() actor: AuthenticatedUser,
+    @Body() dto: CreateManagedUserDto,
+    @Req() request: Request,
+  ): Promise<User> {
+    const user = await this.usersService.createManagedUser(dto);
+    await this.auditLogService.record({
+      actorUserId: actor.id,
+      action: AuditLogAction.USER_CREATED,
+      resourceType: AuditLogResourceType.USER,
+      resourceId: user.id,
+      metadata: {
+        email: user.email,
+        role: user.role ?? dto.role,
+      },
+      ...auditContextFromRequest(request),
+    });
+
+    return user;
   }
 
   @Get(':userId')
@@ -79,7 +96,20 @@ export class UsersController {
   @Permissions(Permission.USERS_MANAGE)
   @ApiOperation({ summary: 'Admin delete a user' })
   @ApiEnvelopeOk()
-  deleteUser(@Param('userId') userId: string): Promise<{ success: true }> {
-    return this.usersService.deleteUser(userId);
+  async deleteUser(
+    @CurrentUser() actor: AuthenticatedUser,
+    @Param('userId') userId: string,
+    @Req() request: Request,
+  ): Promise<{ success: true }> {
+    const result = await this.usersService.deleteUser(userId);
+    await this.auditLogService.record({
+      actorUserId: actor.id,
+      action: AuditLogAction.USER_DELETED,
+      resourceType: AuditLogResourceType.USER,
+      resourceId: userId,
+      ...auditContextFromRequest(request),
+    });
+
+    return result;
   }
 }

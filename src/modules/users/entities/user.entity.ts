@@ -55,6 +55,12 @@ export class User {
   @Column({ type: 'timestamptz', nullable: true, select: false })
   passwordResetExpiresAt!: Date | null;
 
+  @Column({ type: 'boolean', default: true })
+  isActive!: boolean;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  deletedAt!: Date | null;
+
   @OneToMany(() => MerchantStore, (store) => store.user)
   merchantStores!: MerchantStore[];
 

@@ -3,6 +3,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { type TypeOrmModuleOptions } from '@nestjs/typeorm';
+import { ScheduleModule } from '@nestjs/schedule';
+import { AppCacheModule } from './common/cache/app-cache.module';
 import { I18nModule } from './common/i18n/i18n.module';
 import { databaseConfig } from './config/database.config';
 import { AdminModule } from './modules/admin/admin.module';
@@ -42,6 +44,8 @@ import { UsersModule } from './modules/users/users.module';
         limit: 120,
       },
     ]),
+    ScheduleModule.forRoot(),
+    AppCacheModule,
     AuditModule,
     I18nModule,
     HealthModule,

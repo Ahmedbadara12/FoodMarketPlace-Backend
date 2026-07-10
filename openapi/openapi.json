@@ -421,12 +421,24 @@
               "enum": [
                 "auth.login",
                 "auth.logout",
+                "auth.password_changed",
+                "auth.sessions_revoked",
+                "user.created",
                 "user.updated",
+                "user.deleted",
+                "user.roles_updated",
                 "store.updated",
                 "store.verified",
                 "store.deleted",
                 "payment.confirmed",
-                "image.uploaded"
+                "image.uploaded",
+                "rbac.role_created",
+                "rbac.role_updated",
+                "rbac.role_deleted",
+                "rbac.role_permissions_updated",
+                "rbac.permission_created",
+                "rbac.permission_updated",
+                "rbac.permission_deleted"
               ],
               "type": "string"
             }
@@ -441,7 +453,9 @@
                 "user",
                 "store",
                 "payment",
-                "upload"
+                "upload",
+                "rbac_role",
+                "rbac_permission"
               ],
               "type": "string"
             }
@@ -1328,6 +1342,10 @@
                             "email",
                             "role",
                             "phoneNumber",
+                            "isActive",
+                            "deletedAt",
+                            "permissions",
+                            "storeStaffRoles",
                             "createdAt",
                             "updatedAt"
                           ],
@@ -1351,6 +1369,24 @@
                             "phoneNumber": {
                               "type": "string",
                               "example": "+201001234567"
+                            },
+                            "isActive": {
+                              "type": "boolean",
+                              "example": true
+                            },
+                            "deletedAt": {
+                              "nullable": true
+                            },
+                            "permissions": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "example": "reviews:create"
+                              }
+                            },
+                            "storeStaffRoles": {
+                              "type": "array",
+                              "items": {}
                             },
                             "createdAt": {
                               "type": "string",
@@ -1404,6 +1440,12 @@
                       "email": "mona@example.com",
                       "role": "consumer",
                       "phoneNumber": "+201001234567",
+                      "isActive": true,
+                      "deletedAt": null,
+                      "permissions": [
+                        "reviews:create"
+                      ],
+                      "storeStaffRoles": [],
                       "createdAt": "2026-07-10T10:00:00.000Z",
                       "updatedAt": "2026-07-10T10:30:00.000Z"
                     }
@@ -1488,6 +1530,10 @@
                             "email",
                             "role",
                             "phoneNumber",
+                            "isActive",
+                            "deletedAt",
+                            "permissions",
+                            "storeStaffRoles",
                             "createdAt",
                             "updatedAt"
                           ],
@@ -1511,6 +1557,24 @@
                             "phoneNumber": {
                               "type": "string",
                               "example": "+201001234567"
+                            },
+                            "isActive": {
+                              "type": "boolean",
+                              "example": true
+                            },
+                            "deletedAt": {
+                              "nullable": true
+                            },
+                            "permissions": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "example": "reviews:create"
+                              }
+                            },
+                            "storeStaffRoles": {
+                              "type": "array",
+                              "items": {}
                             },
                             "createdAt": {
                               "type": "string",
@@ -1564,6 +1628,12 @@
                       "email": "mona@example.com",
                       "role": "consumer",
                       "phoneNumber": "+201001234567",
+                      "isActive": true,
+                      "deletedAt": null,
+                      "permissions": [
+                        "reviews:create"
+                      ],
+                      "storeStaffRoles": [],
                       "createdAt": "2026-07-10T10:00:00.000Z",
                       "updatedAt": "2026-07-10T10:30:00.000Z"
                     }
@@ -1627,6 +1697,10 @@
                         "email",
                         "role",
                         "phoneNumber",
+                        "isActive",
+                        "deletedAt",
+                        "permissions",
+                        "storeStaffRoles",
                         "createdAt",
                         "updatedAt"
                       ],
@@ -1650,6 +1724,24 @@
                         "phoneNumber": {
                           "type": "string",
                           "example": "+201001234567"
+                        },
+                        "isActive": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "deletedAt": {
+                          "nullable": true
+                        },
+                        "permissions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "reviews:create"
+                          }
+                        },
+                        "storeStaffRoles": {
+                          "type": "array",
+                          "items": {}
                         },
                         "createdAt": {
                           "type": "string",
@@ -1699,6 +1791,12 @@
                     "email": "mona@example.com",
                     "role": "consumer",
                     "phoneNumber": "+201001234567",
+                    "isActive": true,
+                    "deletedAt": null,
+                    "permissions": [
+                      "reviews:create"
+                    ],
+                    "storeStaffRoles": [],
                     "createdAt": "2026-07-10T10:00:00.000Z",
                     "updatedAt": "2026-07-10T10:30:00.000Z"
                   },
@@ -1777,6 +1875,10 @@
                             "email",
                             "role",
                             "phoneNumber",
+                            "isActive",
+                            "deletedAt",
+                            "permissions",
+                            "storeStaffRoles",
                             "createdAt",
                             "updatedAt"
                           ],
@@ -1800,6 +1902,24 @@
                             "phoneNumber": {
                               "type": "string",
                               "example": "+201001234567"
+                            },
+                            "isActive": {
+                              "type": "boolean",
+                              "example": true
+                            },
+                            "deletedAt": {
+                              "nullable": true
+                            },
+                            "permissions": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "example": "reviews:create"
+                              }
+                            },
+                            "storeStaffRoles": {
+                              "type": "array",
+                              "items": {}
                             },
                             "createdAt": {
                               "type": "string",
@@ -1853,6 +1973,12 @@
                       "email": "mona@example.com",
                       "role": "consumer",
                       "phoneNumber": "+201001234567",
+                      "isActive": true,
+                      "deletedAt": null,
+                      "permissions": [
+                        "reviews:create"
+                      ],
+                      "storeStaffRoles": [],
                       "createdAt": "2026-07-10T10:00:00.000Z",
                       "updatedAt": "2026-07-10T10:30:00.000Z"
                     }
@@ -1960,6 +2086,218 @@
                   },
                   "meta": {
                     "path": "/auth/logout",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/auth/logout-all": {
+      "post": {
+        "operationId": "AuthDocsController_logoutAll",
+        "summary": "Revoke all refresh sessions for the authenticated user",
+        "parameters": [
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
+                  },
+                  "meta": {
+                    "path": "/auth/logout-all",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/auth/change-password": {
+      "post": {
+        "operationId": "AuthDocsController_changePassword",
+        "summary": "Change password after verifying the current password",
+        "parameters": [
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
+                  },
+                  "meta": {
+                    "path": "/auth/change-password",
                     "language": "en",
                     "timestamp": "2026-07-10T15:00:00.000Z"
                   }
@@ -5926,6 +6264,695 @@
         ]
       }
     },
+    "/merchant-stores/{storeId}/staff": {
+      "post": {
+        "operationId": "MerchantStoresDocsController_addStaff",
+        "summary": "Add an existing merchant user as store staff",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddStoreStaffDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "storeId",
+                        "userId",
+                        "role",
+                        "isActive",
+                        "user",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "d1dbd7e4-f9c9-412a-b901-b6474ce30010"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "userId": {
+                          "type": "string",
+                          "example": "b6ae8517-821e-476c-8af6-c35d06440010"
+                        },
+                        "role": {
+                          "type": "string",
+                          "example": "manager"
+                        },
+                        "isActive": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "user": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "name",
+                            "email",
+                            "role"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "b6ae8517-821e-476c-8af6-c35d06440010"
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "Store Cashier"
+                            },
+                            "email": {
+                              "type": "string",
+                              "example": "cashier@zamalekbakery.eg"
+                            },
+                            "role": {
+                              "type": "string",
+                              "example": "merchant"
+                            }
+                          }
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T09:45:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T09:45:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "d1dbd7e4-f9c9-412a-b901-b6474ce30010",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "userId": "b6ae8517-821e-476c-8af6-c35d06440010",
+                    "role": "manager",
+                    "isActive": true,
+                    "user": {
+                      "id": "b6ae8517-821e-476c-8af6-c35d06440010",
+                      "name": "Store Cashier",
+                      "email": "cashier@zamalekbakery.eg",
+                      "role": "merchant"
+                    },
+                    "createdAt": "2026-07-10T09:45:00.000Z",
+                    "updatedAt": "2026-07-10T09:45:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "merchant stores"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "MerchantStoresDocsController_listStaff",
+        "summary": "List active staff for a merchant store",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "storeId",
+                          "userId",
+                          "role",
+                          "isActive",
+                          "user",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "d1dbd7e4-f9c9-412a-b901-b6474ce30010"
+                          },
+                          "storeId": {
+                            "type": "string",
+                            "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                          },
+                          "userId": {
+                            "type": "string",
+                            "example": "b6ae8517-821e-476c-8af6-c35d06440010"
+                          },
+                          "role": {
+                            "type": "string",
+                            "example": "manager"
+                          },
+                          "isActive": {
+                            "type": "boolean",
+                            "example": true
+                          },
+                          "user": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "name",
+                              "email",
+                              "role"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "b6ae8517-821e-476c-8af6-c35d06440010"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Store Cashier"
+                              },
+                              "email": {
+                                "type": "string",
+                                "example": "cashier@zamalekbakery.eg"
+                              },
+                              "role": {
+                                "type": "string",
+                                "example": "merchant"
+                              }
+                            }
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2026-07-10T09:45:00.000Z",
+                            "format": "date-time"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "example": "2026-07-10T09:45:00.000Z",
+                            "format": "date-time"
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "d1dbd7e4-f9c9-412a-b901-b6474ce30010",
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "userId": "b6ae8517-821e-476c-8af6-c35d06440010",
+                      "role": "manager",
+                      "isActive": true,
+                      "user": {
+                        "id": "b6ae8517-821e-476c-8af6-c35d06440010",
+                        "name": "Store Cashier",
+                        "email": "cashier@zamalekbakery.eg",
+                        "role": "merchant"
+                      },
+                      "createdAt": "2026-07-10T09:45:00.000Z",
+                      "updatedAt": "2026-07-10T09:45:00.000Z"
+                    }
+                  ],
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "merchant stores"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/merchant-stores/{storeId}/staff/{staffId}": {
+      "patch": {
+        "operationId": "MerchantStoresDocsController_updateStaffRole",
+        "summary": "Update a store staff role",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "staffId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStoreStaffRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "storeId",
+                        "userId",
+                        "role",
+                        "isActive",
+                        "user",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "d1dbd7e4-f9c9-412a-b901-b6474ce30010"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "userId": {
+                          "type": "string",
+                          "example": "b6ae8517-821e-476c-8af6-c35d06440010"
+                        },
+                        "role": {
+                          "type": "string",
+                          "example": "cashier"
+                        },
+                        "isActive": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "user": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "name",
+                            "email",
+                            "role"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "b6ae8517-821e-476c-8af6-c35d06440010"
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "Store Cashier"
+                            },
+                            "email": {
+                              "type": "string",
+                              "example": "cashier@zamalekbakery.eg"
+                            },
+                            "role": {
+                              "type": "string",
+                              "example": "merchant"
+                            }
+                          }
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T09:45:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T09:45:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "d1dbd7e4-f9c9-412a-b901-b6474ce30010",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "userId": "b6ae8517-821e-476c-8af6-c35d06440010",
+                    "role": "cashier",
+                    "isActive": true,
+                    "user": {
+                      "id": "b6ae8517-821e-476c-8af6-c35d06440010",
+                      "name": "Store Cashier",
+                      "email": "cashier@zamalekbakery.eg",
+                      "role": "merchant"
+                    },
+                    "createdAt": "2026-07-10T09:45:00.000Z",
+                    "updatedAt": "2026-07-10T09:45:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff/d1dbd7e4-f9c9-412a-b901-b6474ce30010",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "merchant stores"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "MerchantStoresDocsController_removeStaff",
+        "summary": "Remove a store staff member",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "staffId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
+                  },
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/staff/d1dbd7e4-f9c9-412a-b901-b6474ce30010",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "merchant stores"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/merchant-stores/{storeId}/surprise-bags": {
       "post": {
         "operationId": "SurpriseBagsDocsController_createForStore",
@@ -7222,6 +8249,581 @@
         ]
       }
     },
+    "/orders/stores/{storeId}": {
+      "get": {
+        "operationId": "OrdersDocsController_listStoreOrders",
+        "summary": "Merchant queue of orders for one store",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "paid",
+              "enum": [
+                "pending",
+                "paid",
+                "claimed",
+                "cancelled"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "consumerId",
+                          "bagId",
+                          "storeId",
+                          "quantity",
+                          "totalAmount",
+                          "status",
+                          "qrCodeSecret",
+                          "expiresAt",
+                          "createdAt",
+                          "bag",
+                          "consumer",
+                          "payment"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                          },
+                          "consumerId": {
+                            "type": "string",
+                            "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                          },
+                          "bagId": {
+                            "type": "string",
+                            "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                          },
+                          "storeId": {
+                            "type": "string",
+                            "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                          },
+                          "quantity": {
+                            "type": "number",
+                            "example": 2
+                          },
+                          "totalAmount": {
+                            "type": "string",
+                            "example": "150.00"
+                          },
+                          "status": {
+                            "type": "string",
+                            "example": "paid"
+                          },
+                          "qrCodeSecret": {
+                            "type": "string",
+                            "example": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a"
+                          },
+                          "expiresAt": {
+                            "type": "string",
+                            "example": "2026-07-10T15:15:00.000Z",
+                            "format": "date-time"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2026-07-10T15:00:00.000Z",
+                            "format": "date-time"
+                          },
+                          "bag": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "storeId",
+                              "title",
+                              "description",
+                              "imageUrl",
+                              "categoryId",
+                              "category",
+                              "itemId",
+                              "item",
+                              "originalPrice",
+                              "discountedPrice",
+                              "availableQuantity",
+                              "status",
+                              "createdAt",
+                              "expirationTime"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                              },
+                              "storeId": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "title": {
+                                "type": "string",
+                                "example": "Evening bakery box"
+                              },
+                              "description": {
+                                "type": "string",
+                                "example": "A mixed box of fresh pastries and bread from today."
+                              },
+                              "imageUrl": {
+                                "type": "string",
+                                "example": "/uploads/evening-bakery-box.webp"
+                              },
+                              "categoryId": {
+                                "type": "string",
+                                "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                              },
+                              "category": {
+                                "type": "object",
+                                "required": [
+                                  "id",
+                                  "storeId",
+                                  "name",
+                                  "createdAt"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                  },
+                                  "storeId": {
+                                    "type": "string",
+                                    "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "example": "Bakery & Pastries"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "example": "2026-07-10T09:30:00.000Z",
+                                    "format": "date-time"
+                                  }
+                                }
+                              },
+                              "itemId": {
+                                "type": "string",
+                                "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                              },
+                              "item": {
+                                "type": "object",
+                                "required": [
+                                  "id",
+                                  "storeId",
+                                  "categoryId",
+                                  "name",
+                                  "description",
+                                  "imageUrl",
+                                  "basePrice",
+                                  "isActive",
+                                  "category",
+                                  "createdAt",
+                                  "updatedAt"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                                  },
+                                  "storeId": {
+                                    "type": "string",
+                                    "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                  },
+                                  "categoryId": {
+                                    "type": "string",
+                                    "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "example": "Croissant box"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "example": "Fresh croissants and danish pastries from today."
+                                  },
+                                  "imageUrl": {
+                                    "type": "string",
+                                    "example": "/uploads/croissant-box.webp"
+                                  },
+                                  "basePrice": {
+                                    "type": "string",
+                                    "example": "120.00"
+                                  },
+                                  "isActive": {
+                                    "type": "boolean",
+                                    "example": true
+                                  },
+                                  "category": {
+                                    "type": "object",
+                                    "required": [
+                                      "id",
+                                      "storeId",
+                                      "name",
+                                      "createdAt"
+                                    ],
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                      },
+                                      "storeId": {
+                                        "type": "string",
+                                        "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                      },
+                                      "name": {
+                                        "type": "string",
+                                        "example": "Bakery & Pastries"
+                                      },
+                                      "createdAt": {
+                                        "type": "string",
+                                        "example": "2026-07-10T09:30:00.000Z",
+                                        "format": "date-time"
+                                      }
+                                    }
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "example": "2026-07-10T10:00:00.000Z",
+                                    "format": "date-time"
+                                  },
+                                  "updatedAt": {
+                                    "type": "string",
+                                    "example": "2026-07-10T10:00:00.000Z",
+                                    "format": "date-time"
+                                  }
+                                }
+                              },
+                              "originalPrice": {
+                                "type": "string",
+                                "example": "180.00"
+                              },
+                              "discountedPrice": {
+                                "type": "string",
+                                "example": "75.00"
+                              },
+                              "availableQuantity": {
+                                "type": "number",
+                                "example": 4
+                              },
+                              "status": {
+                                "type": "string",
+                                "example": "active"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T11:00:00.000Z",
+                                "format": "date-time"
+                              },
+                              "expirationTime": {
+                                "type": "string",
+                                "example": "2026-07-10T21:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          },
+                          "consumer": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "name",
+                              "email",
+                              "role",
+                              "phoneNumber",
+                              "isActive",
+                              "deletedAt",
+                              "permissions",
+                              "storeStaffRoles",
+                              "createdAt",
+                              "updatedAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Mona Hassan"
+                              },
+                              "email": {
+                                "type": "string",
+                                "example": "mona@example.com"
+                              },
+                              "role": {
+                                "type": "string",
+                                "example": "consumer"
+                              },
+                              "phoneNumber": {
+                                "type": "string",
+                                "example": "+201001234567"
+                              },
+                              "isActive": {
+                                "type": "boolean",
+                                "example": true
+                              },
+                              "deletedAt": {
+                                "nullable": true
+                              },
+                              "permissions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "example": "reviews:create"
+                                }
+                              },
+                              "storeStaffRoles": {
+                                "type": "array",
+                                "items": {}
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T10:00:00.000Z",
+                                "format": "date-time"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "example": "2026-07-10T10:30:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          },
+                          "payment": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "orderId",
+                              "consumerId",
+                              "provider",
+                              "status",
+                              "amount",
+                              "currency",
+                              "providerReference",
+                              "metadata",
+                              "createdAt",
+                              "updatedAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "4e7ac656-540e-47df-b8c4-56456a016001"
+                              },
+                              "orderId": {
+                                "type": "string",
+                                "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                              },
+                              "consumerId": {
+                                "type": "string",
+                                "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                              },
+                              "provider": {
+                                "type": "string",
+                                "example": "paymob"
+                              },
+                              "status": {
+                                "type": "string",
+                                "example": "paid"
+                              },
+                              "amount": {
+                                "type": "string",
+                                "example": "150.00"
+                              },
+                              "currency": {
+                                "type": "string",
+                                "example": "EGP"
+                              },
+                              "providerReference": {
+                                "nullable": true
+                              },
+                              "metadata": {
+                                "nullable": true
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T15:00:00.000Z",
+                                "format": "date-time"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "example": "2026-07-10T15:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                      "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                      "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "quantity": 2,
+                      "totalAmount": "150.00",
+                      "status": "paid",
+                      "qrCodeSecret": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a",
+                      "expiresAt": "2026-07-10T15:15:00.000Z",
+                      "createdAt": "2026-07-10T15:00:00.000Z",
+                      "bag": {
+                        "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                        "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "title": "Evening bakery box",
+                        "description": "A mixed box of fresh pastries and bread from today.",
+                        "imageUrl": "/uploads/evening-bakery-box.webp",
+                        "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                        "category": {
+                          "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                          "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                          "name": "Bakery & Pastries",
+                          "createdAt": "2026-07-10T09:30:00.000Z"
+                        },
+                        "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                        "item": {
+                          "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                          "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                          "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                          "name": "Croissant box",
+                          "description": "Fresh croissants and danish pastries from today.",
+                          "imageUrl": "/uploads/croissant-box.webp",
+                          "basePrice": "120.00",
+                          "isActive": true,
+                          "category": {
+                            "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                            "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                            "name": "Bakery & Pastries",
+                            "createdAt": "2026-07-10T09:30:00.000Z"
+                          },
+                          "createdAt": "2026-07-10T10:00:00.000Z",
+                          "updatedAt": "2026-07-10T10:00:00.000Z"
+                        },
+                        "originalPrice": "180.00",
+                        "discountedPrice": "75.00",
+                        "availableQuantity": 4,
+                        "status": "active",
+                        "createdAt": "2026-07-10T11:00:00.000Z",
+                        "expirationTime": "2026-07-10T21:00:00.000Z"
+                      },
+                      "consumer": {
+                        "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                        "name": "Mona Hassan",
+                        "email": "mona@example.com",
+                        "role": "consumer",
+                        "phoneNumber": "+201001234567",
+                        "isActive": true,
+                        "deletedAt": null,
+                        "permissions": [
+                          "reviews:create"
+                        ],
+                        "storeStaffRoles": [],
+                        "createdAt": "2026-07-10T10:00:00.000Z",
+                        "updatedAt": "2026-07-10T10:30:00.000Z"
+                      },
+                      "payment": {
+                        "id": "4e7ac656-540e-47df-b8c4-56456a016001",
+                        "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                        "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                        "provider": "paymob",
+                        "status": "paid",
+                        "amount": "150.00",
+                        "currency": "EGP",
+                        "providerReference": null,
+                        "metadata": null,
+                        "createdAt": "2026-07-10T15:00:00.000Z",
+                        "updatedAt": "2026-07-10T15:00:00.000Z"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "path": "/orders/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "orders"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/orders/{orderId}/claim": {
       "patch": {
         "operationId": "OrdersDocsController_claimOrder",
@@ -7379,6 +8981,247 @@
                   },
                   "meta": {
                     "path": "/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/claim",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "orders"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/orders/{orderId}/cancel": {
+      "patch": {
+        "operationId": "OrdersDocsController_cancelStoreOrder",
+        "summary": "Merchant cancels a pending or paid store order",
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "consumerId",
+                        "bagId",
+                        "storeId",
+                        "quantity",
+                        "totalAmount",
+                        "status",
+                        "qrCodeSecret",
+                        "expiresAt",
+                        "createdAt",
+                        "payment"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                        },
+                        "consumerId": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "bagId": {
+                          "type": "string",
+                          "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "quantity": {
+                          "type": "number",
+                          "example": 2
+                        },
+                        "totalAmount": {
+                          "type": "string",
+                          "example": "150.00"
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "cancelled"
+                        },
+                        "qrCodeSecret": {
+                          "type": "string",
+                          "example": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a"
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:15:00.000Z",
+                          "format": "date-time"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "payment": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "orderId",
+                            "consumerId",
+                            "provider",
+                            "status",
+                            "amount",
+                            "currency",
+                            "providerReference",
+                            "metadata",
+                            "createdAt",
+                            "updatedAt"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "4e7ac656-540e-47df-b8c4-56456a016001"
+                            },
+                            "orderId": {
+                              "type": "string",
+                              "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                            },
+                            "consumerId": {
+                              "type": "string",
+                              "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                            },
+                            "provider": {
+                              "type": "string",
+                              "example": "paymob"
+                            },
+                            "status": {
+                              "type": "string",
+                              "example": "refunded"
+                            },
+                            "amount": {
+                              "type": "string",
+                              "example": "150.00"
+                            },
+                            "currency": {
+                              "type": "string",
+                              "example": "EGP"
+                            },
+                            "providerReference": {
+                              "nullable": true
+                            },
+                            "metadata": {
+                              "nullable": true
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "example": "2026-07-10T15:00:00.000Z",
+                              "format": "date-time"
+                            },
+                            "updatedAt": {
+                              "type": "string",
+                              "example": "2026-07-10T15:00:00.000Z",
+                              "format": "date-time"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                    "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "quantity": 2,
+                    "totalAmount": "150.00",
+                    "status": "cancelled",
+                    "qrCodeSecret": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a",
+                    "expiresAt": "2026-07-10T15:15:00.000Z",
+                    "createdAt": "2026-07-10T15:00:00.000Z",
+                    "payment": {
+                      "id": "4e7ac656-540e-47df-b8c4-56456a016001",
+                      "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                      "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                      "provider": "paymob",
+                      "status": "refunded",
+                      "amount": "150.00",
+                      "currency": "EGP",
+                      "providerReference": null,
+                      "metadata": null,
+                      "createdAt": "2026-07-10T15:00:00.000Z",
+                      "updatedAt": "2026-07-10T15:00:00.000Z"
+                    }
+                  },
+                  "meta": {
+                    "path": "/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/cancel",
                     "language": "en",
                     "timestamp": "2026-07-10T15:00:00.000Z"
                   }
@@ -10128,6 +11971,10 @@
                         "email",
                         "role",
                         "phoneNumber",
+                        "isActive",
+                        "deletedAt",
+                        "permissions",
+                        "storeStaffRoles",
                         "createdAt",
                         "updatedAt"
                       ],
@@ -10151,6 +11998,24 @@
                         "phoneNumber": {
                           "type": "string",
                           "example": "+201001234567"
+                        },
+                        "isActive": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "deletedAt": {
+                          "nullable": true
+                        },
+                        "permissions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "reviews:create"
+                          }
+                        },
+                        "storeStaffRoles": {
+                          "type": "array",
+                          "items": {}
                         },
                         "createdAt": {
                           "type": "string",
@@ -10200,6 +12065,12 @@
                     "email": "operations.admin@foodrescue.eg",
                     "role": "admin",
                     "phoneNumber": "+201001234567",
+                    "isActive": true,
+                    "deletedAt": null,
+                    "permissions": [
+                      "reviews:create"
+                    ],
+                    "storeStaffRoles": [],
                     "createdAt": "2026-07-10T10:00:00.000Z",
                     "updatedAt": "2026-07-10T10:30:00.000Z"
                   },
@@ -10318,6 +12189,10 @@
                               "email",
                               "role",
                               "phoneNumber",
+                              "isActive",
+                              "deletedAt",
+                              "permissions",
+                              "storeStaffRoles",
                               "createdAt",
                               "updatedAt"
                             ],
@@ -10341,6 +12216,24 @@
                               "phoneNumber": {
                                 "type": "string",
                                 "example": "+201001234567"
+                              },
+                              "isActive": {
+                                "type": "boolean",
+                                "example": true
+                              },
+                              "deletedAt": {
+                                "nullable": true
+                              },
+                              "permissions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "example": "reviews:create"
+                                }
+                              },
+                              "storeStaffRoles": {
+                                "type": "array",
+                                "items": {}
                               },
                               "createdAt": {
                                 "type": "string",
@@ -10432,6 +12325,12 @@
                         "email": "mona@example.com",
                         "role": "consumer",
                         "phoneNumber": "+201001234567",
+                        "isActive": true,
+                        "deletedAt": null,
+                        "permissions": [
+                          "reviews:create"
+                        ],
+                        "storeStaffRoles": [],
                         "createdAt": "2026-07-10T10:00:00.000Z",
                         "updatedAt": "2026-07-10T10:30:00.000Z"
                       },
@@ -10524,6 +12423,10 @@
                         "email",
                         "role",
                         "phoneNumber",
+                        "isActive",
+                        "deletedAt",
+                        "permissions",
+                        "storeStaffRoles",
                         "createdAt",
                         "updatedAt"
                       ],
@@ -10547,6 +12450,24 @@
                         "phoneNumber": {
                           "type": "string",
                           "example": "+201001234567"
+                        },
+                        "isActive": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "deletedAt": {
+                          "nullable": true
+                        },
+                        "permissions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "reviews:create"
+                          }
+                        },
+                        "storeStaffRoles": {
+                          "type": "array",
+                          "items": {}
                         },
                         "createdAt": {
                           "type": "string",
@@ -10596,6 +12517,12 @@
                     "email": "mona@example.com",
                     "role": "consumer",
                     "phoneNumber": "+201001234567",
+                    "isActive": true,
+                    "deletedAt": null,
+                    "permissions": [
+                      "reviews:create"
+                    ],
+                    "storeStaffRoles": [],
                     "createdAt": "2026-07-10T10:00:00.000Z",
                     "updatedAt": "2026-07-10T10:30:00.000Z"
                   },
@@ -10679,6 +12606,10 @@
                         "email",
                         "role",
                         "phoneNumber",
+                        "isActive",
+                        "deletedAt",
+                        "permissions",
+                        "storeStaffRoles",
                         "createdAt",
                         "updatedAt"
                       ],
@@ -10702,6 +12633,24 @@
                         "phoneNumber": {
                           "type": "string",
                           "example": "+201001234567"
+                        },
+                        "isActive": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "deletedAt": {
+                          "nullable": true
+                        },
+                        "permissions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "reviews:create"
+                          }
+                        },
+                        "storeStaffRoles": {
+                          "type": "array",
+                          "items": {}
                         },
                         "createdAt": {
                           "type": "string",
@@ -10751,6 +12700,12 @@
                     "email": "mona@example.com",
                     "role": "merchant",
                     "phoneNumber": "+201001234567",
+                    "isActive": true,
+                    "deletedAt": null,
+                    "permissions": [
+                      "reviews:create"
+                    ],
+                    "storeStaffRoles": [],
                     "createdAt": "2026-07-10T10:00:00.000Z",
                     "updatedAt": "2026-07-10T10:30:00.000Z"
                   },
@@ -11851,6 +13806,18 @@
             }
           },
           {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50,
+              "example": 25,
+              "type": "number"
+            }
+          },
+          {
             "name": "categoryId",
             "required": false,
             "in": "query",
@@ -12263,6 +14230,471 @@
           "discovery"
         ]
       }
+    },
+    "/discovery/nearby-bags": {
+      "get": {
+        "operationId": "DiscoveryDocsController_findNearbyBagsByDistance",
+        "summary": "Find nearby active bags sorted closest-first with exact distance",
+        "parameters": [
+          {
+            "name": "lat",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 22,
+              "maximum": 31.8,
+              "example": 30.0444,
+              "type": "number"
+            }
+          },
+          {
+            "name": "lng",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 24.7,
+              "maximum": 37,
+              "example": 31.2357,
+              "type": "number"
+            }
+          },
+          {
+            "name": "radiusKm",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 5,
+              "example": 5,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50,
+              "example": 25,
+              "type": "number"
+            }
+          },
+          {
+            "name": "categoryId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxPrice",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "pattern": "^\\d{1,8}(\\.\\d{2})$",
+              "example": "100.00",
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "storeId",
+                          "title",
+                          "description",
+                          "imageUrl",
+                          "categoryId",
+                          "category",
+                          "itemId",
+                          "item",
+                          "originalPrice",
+                          "discountedPrice",
+                          "availableQuantity",
+                          "status",
+                          "createdAt",
+                          "expirationTime",
+                          "store",
+                          "distanceKm"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                          },
+                          "storeId": {
+                            "type": "string",
+                            "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                          },
+                          "title": {
+                            "type": "string",
+                            "example": "Evening bakery box"
+                          },
+                          "description": {
+                            "type": "string",
+                            "example": "A mixed box of fresh pastries and bread from today."
+                          },
+                          "imageUrl": {
+                            "type": "string",
+                            "example": "/uploads/evening-bakery-box.webp"
+                          },
+                          "categoryId": {
+                            "type": "string",
+                            "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                          },
+                          "category": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "storeId",
+                              "name",
+                              "createdAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                              },
+                              "storeId": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Bakery & Pastries"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T09:30:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          },
+                          "itemId": {
+                            "type": "string",
+                            "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                          },
+                          "item": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "storeId",
+                              "categoryId",
+                              "name",
+                              "description",
+                              "imageUrl",
+                              "basePrice",
+                              "isActive",
+                              "category",
+                              "createdAt",
+                              "updatedAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                              },
+                              "storeId": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "categoryId": {
+                                "type": "string",
+                                "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Croissant box"
+                              },
+                              "description": {
+                                "type": "string",
+                                "example": "Fresh croissants and danish pastries from today."
+                              },
+                              "imageUrl": {
+                                "type": "string",
+                                "example": "/uploads/croissant-box.webp"
+                              },
+                              "basePrice": {
+                                "type": "string",
+                                "example": "120.00"
+                              },
+                              "isActive": {
+                                "type": "boolean",
+                                "example": true
+                              },
+                              "category": {
+                                "type": "object",
+                                "required": [
+                                  "id",
+                                  "storeId",
+                                  "name",
+                                  "createdAt"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                  },
+                                  "storeId": {
+                                    "type": "string",
+                                    "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "example": "Bakery & Pastries"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "example": "2026-07-10T09:30:00.000Z",
+                                    "format": "date-time"
+                                  }
+                                }
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T10:00:00.000Z",
+                                "format": "date-time"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "example": "2026-07-10T10:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          },
+                          "originalPrice": {
+                            "type": "string",
+                            "example": "180.00"
+                          },
+                          "discountedPrice": {
+                            "type": "string",
+                            "example": "75.00"
+                          },
+                          "availableQuantity": {
+                            "type": "number",
+                            "example": 4
+                          },
+                          "status": {
+                            "type": "string",
+                            "example": "active"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2026-07-10T11:00:00.000Z",
+                            "format": "date-time"
+                          },
+                          "expirationTime": {
+                            "type": "string",
+                            "example": "2026-07-10T21:00:00.000Z",
+                            "format": "date-time"
+                          },
+                          "store": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "userId",
+                              "storeName",
+                              "logoUrl",
+                              "latitude",
+                              "longitude",
+                              "address",
+                              "isVerified",
+                              "pickupStart",
+                              "pickupEnd",
+                              "createdAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "userId": {
+                                "type": "string",
+                                "example": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111"
+                              },
+                              "storeName": {
+                                "type": "string",
+                                "example": "Zamalek Bakery"
+                              },
+                              "logoUrl": {
+                                "type": "string",
+                                "example": "/uploads/zamalek-bakery-logo.webp"
+                              },
+                              "latitude": {
+                                "type": "number",
+                                "example": 30.0444
+                              },
+                              "longitude": {
+                                "type": "number",
+                                "example": 31.2357
+                              },
+                              "address": {
+                                "type": "string",
+                                "example": "26 July Corridor, Zamalek, Cairo"
+                              },
+                              "isVerified": {
+                                "type": "boolean",
+                                "example": true
+                              },
+                              "pickupStart": {
+                                "type": "string",
+                                "example": "18:00"
+                              },
+                              "pickupEnd": {
+                                "type": "string",
+                                "example": "21:00"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T09:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          },
+                          "distanceKm": {
+                            "type": "number",
+                            "example": 1.8
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "title": "Evening bakery box",
+                      "description": "A mixed box of fresh pastries and bread from today.",
+                      "imageUrl": "/uploads/evening-bakery-box.webp",
+                      "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                      "category": {
+                        "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                        "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "name": "Bakery & Pastries",
+                        "createdAt": "2026-07-10T09:30:00.000Z"
+                      },
+                      "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                      "item": {
+                        "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                        "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                        "name": "Croissant box",
+                        "description": "Fresh croissants and danish pastries from today.",
+                        "imageUrl": "/uploads/croissant-box.webp",
+                        "basePrice": "120.00",
+                        "isActive": true,
+                        "category": {
+                          "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                          "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                          "name": "Bakery & Pastries",
+                          "createdAt": "2026-07-10T09:30:00.000Z"
+                        },
+                        "createdAt": "2026-07-10T10:00:00.000Z",
+                        "updatedAt": "2026-07-10T10:00:00.000Z"
+                      },
+                      "originalPrice": "180.00",
+                      "discountedPrice": "75.00",
+                      "availableQuantity": 4,
+                      "status": "active",
+                      "createdAt": "2026-07-10T11:00:00.000Z",
+                      "expirationTime": "2026-07-10T21:00:00.000Z",
+                      "store": {
+                        "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                        "storeName": "Zamalek Bakery",
+                        "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                        "latitude": 30.0444,
+                        "longitude": 31.2357,
+                        "address": "26 July Corridor, Zamalek, Cairo",
+                        "isVerified": true,
+                        "pickupStart": "18:00",
+                        "pickupEnd": "21:00",
+                        "createdAt": "2026-07-10T09:00:00.000Z"
+                      },
+                      "distanceKm": 1.8
+                    }
+                  ],
+                  "meta": {
+                    "path": "/discovery/nearby-bags",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "discovery"
+        ]
+      }
     }
   },
   "info": {
@@ -12351,6 +14783,23 @@
         "required": [
           "email",
           "password"
+        ]
+      },
+      "ChangePasswordDto": {
+        "type": "object",
+        "properties": {
+          "currentPassword": {
+            "type": "string",
+            "example": "OldPass123!"
+          },
+          "newPassword": {
+            "type": "string",
+            "example": "NewPass123!"
+          }
+        },
+        "required": [
+          "currentPassword",
+          "newPassword"
         ]
       },
       "ForgotPasswordDto": {
@@ -12545,6 +14994,45 @@
           "address",
           "pickupStart",
           "pickupEnd"
+        ]
+      },
+      "AddStoreStaffDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "cashier@zamalekbakery.eg"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "manager",
+              "cashier",
+              "viewer"
+            ],
+            "example": "manager"
+          }
+        },
+        "required": [
+          "email",
+          "role"
+        ]
+      },
+      "UpdateStoreStaffRoleDto": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "manager",
+              "cashier",
+              "viewer"
+            ],
+            "example": "cashier"
+          }
+        },
+        "required": [
+          "role"
         ]
       },
       "CreateSurpriseBagDto": {

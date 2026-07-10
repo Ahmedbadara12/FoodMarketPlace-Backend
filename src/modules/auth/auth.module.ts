@@ -5,6 +5,7 @@ import { PassportModule } from '@nestjs/passport';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { JwtStrategy } from './strategies/jwt.strategy';
+import { MerchantStoresModule } from '../merchant-stores/merchant-stores.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { UsersModule } from '../users/users.module';
 
@@ -12,6 +13,7 @@ import { UsersModule } from '../users/users.module';
   imports: [
     UsersModule,
     NotificationsModule,
+    MerchantStoresModule,
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.registerAsync({
       inject: [ConfigService],

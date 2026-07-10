@@ -10,6 +10,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { I18nService, SupportedLanguage } from '../../common/i18n/i18n.service';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
+import { NotificationsService } from '../notifications/notifications.service';
 import { Order, OrderStatus } from '../orders/entities/order.entity';
 import { transitionOrderStatus } from '../orders/order-state-machine';
 import { ConfirmPaymentDto } from './dto/confirm-payment.dto';
@@ -29,6 +30,8 @@ export class PaymentsService {
     private readonly i18n: I18nService,
     @Optional()
     private readonly paymobService?: PaymobService,
+    @Optional()
+    private readonly notificationsService?: NotificationsService,
   ) {}
 
   async createPayment(
@@ -97,6 +100,7 @@ export class PaymentsService {
       throw new BadRequestException(this.i18n.translate('payment.notConfirmable', language));
     }
 
+    const previousStatus = payment.order.status;
     payment.status = PaymentStatus.PAID;
     payment.providerReference = dto.providerReference ?? payment.providerReference;
     transitionOrderStatus(
@@ -107,6 +111,7 @@ export class PaymentsService {
     payment.order.expiresAt = null;
 
     await this.ordersRepository.save(payment.order);
+    this.emitOrderStatusChanged(payment.order, previousStatus, 'Order paid and ready for pickup');
 
     return this.paymentsRepository.save(payment);
   }
@@ -169,6 +174,7 @@ export class PaymentsService {
     }
 
     if (obj.success === true || obj.success === 'true') {
+      const previousStatus = payment.order.status;
       payment.status = PaymentStatus.PAID;
       payment.providerReference = String(obj.id ?? paymobOrderId);
       transitionOrderStatus(
@@ -178,6 +184,7 @@ export class PaymentsService {
       );
       payment.order.expiresAt = null;
       await this.ordersRepository.save(payment.order);
+      this.emitOrderStatusChanged(payment.order, previousStatus, 'Order paid and ready for pickup');
     } else if (obj.pending === false || obj.pending === 'false') {
       payment.status = PaymentStatus.FAILED;
     }
@@ -202,5 +209,16 @@ export class PaymentsService {
 
   private getPaymobIframeIdFromCheckoutUrl(checkoutUrl: string): string {
     return checkoutUrl.split('/iframes/')[1]?.split('?')[0] ?? '';
+  }
+
+  private emitOrderStatusChanged(order: Order, previousStatus: OrderStatus, message: string): void {
+    this.notificationsService?.emitOrderStatusChanged({
+      orderId: order.id,
+      consumerId: order.consumerId,
+      previousStatus,
+      status: order.status,
+      message,
+      timestamp: new Date().toISOString(),
+    });
   }
 }

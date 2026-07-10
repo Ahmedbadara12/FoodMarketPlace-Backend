@@ -31,6 +31,14 @@ export class DiscoverBagsQueryDto {
   @Max(50)
   radiusKm?: number = 5;
 
+  @ApiPropertyOptional({ example: 25, minimum: 1, maximum: 100, default: 50 })
+  @Type(() => Number)
+  @IsOptional()
+  @IsNumber()
+  @Min(1)
+  @Max(100)
+  limit?: number = 50;
+
   @ApiPropertyOptional({ example: '6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8' })
   @IsOptional()
   @IsUUID()

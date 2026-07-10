@@ -3,6 +3,7 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { randomUUID } from 'crypto';
@@ -10,11 +11,15 @@ import { DataSource, Repository } from 'typeorm';
 import { I18nService, SupportedLanguage } from '../../common/i18n/i18n.service';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
 import { MerchantStore } from '../merchant-stores/entities/merchant-store.entity';
+import { StoreStaffRole } from '../merchant-stores/entities/store-staff.entity';
+import { StoreStaffService } from '../merchant-stores/store-staff.service';
+import { NotificationsService } from '../notifications/notifications.service';
 import { Payment, PaymentProvider, PaymentStatus } from '../payments/entities/payment.entity';
 import { SurpriseBag, SurpriseBagStatus } from '../surprise-bags/entities/surprise-bag.entity';
 import { UserRole } from '../users/entities/user.entity';
 import { ClaimOrderDto } from './dto/claim-order.dto';
 import { CreateOrderDto } from './dto/create-order.dto';
+import { ListStoreOrdersQueryDto } from './dto/list-store-orders-query.dto';
 import { Order, OrderStatus } from './entities/order.entity';
 import { transitionOrderStatus } from './order-state-machine';
 
@@ -25,8 +30,14 @@ export class OrdersService {
   constructor(
     @InjectRepository(Order)
     private readonly ordersRepository: Repository<Order>,
+    @InjectRepository(Payment)
+    private readonly paymentsRepository: Repository<Payment>,
     private readonly dataSource: DataSource,
     private readonly i18n: I18nService,
+    @Optional()
+    private readonly storeStaffService?: StoreStaffService,
+    @Optional()
+    private readonly notificationsService?: NotificationsService,
   ) {}
 
   async createOrder(
@@ -97,11 +108,30 @@ export class OrdersService {
     });
   }
 
+  async listStoreOrders(
+    user: AuthenticatedUser,
+    storeId: string,
+    query: ListStoreOrdersQueryDto = {},
+    language: SupportedLanguage = 'en',
+  ): Promise<Order[]> {
+    await this.assertCanAccessStoreOrders(user, storeId, language);
+
+    return this.ordersRepository.find({
+      where: {
+        storeId,
+        ...(query.status ? { status: query.status } : {}),
+      },
+      relations: { bag: true, consumer: true, payment: true },
+      order: { createdAt: 'DESC' },
+    });
+  }
+
   async claimOrder(
     user: AuthenticatedUser,
     orderId: string,
     dto: ClaimOrderDto,
     language: SupportedLanguage = 'en',
+    now = new Date(),
   ): Promise<Order> {
     const order = await this.ordersRepository.findOne({
       where: { id: orderId },
@@ -112,33 +142,154 @@ export class OrdersService {
       throw new NotFoundException(this.i18n.translate('order.notFound', language));
     }
 
-    this.assertCanClaimOrder(user, order.store, language);
+    await this.assertCanClaimOrder(user, order.store, language);
 
     if (order.qrCodeSecret !== dto.qrCodeSecret) {
       throw new BadRequestException(this.i18n.translate('order.invalidQr', language));
     }
 
+    this.assertWithinPickupWindow(order.store, now, language);
+
+    const previousStatus = order.status;
     transitionOrderStatus(
       order,
       OrderStatus.CLAIMED,
       this.i18n.translate('order.notClaimable', language),
     );
 
-    return this.ordersRepository.save(order);
+    const savedOrder = await this.ordersRepository.save(order);
+    this.emitOrderStatusChanged(savedOrder, previousStatus, 'Order claimed successfully');
+
+    return savedOrder;
   }
 
-  private assertCanClaimOrder(
+  async cancelStoreOrder(
+    user: AuthenticatedUser,
+    orderId: string,
+    language: SupportedLanguage = 'en',
+  ): Promise<Order> {
+    const order = await this.ordersRepository.findOne({
+      where: { id: orderId },
+      relations: { store: true, payment: true },
+    });
+
+    if (!order) {
+      throw new NotFoundException(this.i18n.translate('order.notFound', language));
+    }
+
+    await this.assertCanAccessStoreOrders(user, order.storeId, language);
+
+    const previousStatus = order.status;
+    transitionOrderStatus(
+      order,
+      OrderStatus.CANCELLED,
+      this.i18n.translate('order.notCancellable', language),
+    );
+
+    const savedOrder = await this.ordersRepository.save(order);
+    await this.syncCancelledOrderPayment(order);
+    this.emitOrderStatusChanged(savedOrder, previousStatus, 'Order cancelled');
+
+    return savedOrder;
+  }
+
+  private emitOrderStatusChanged(order: Order, previousStatus: OrderStatus, message: string): void {
+    this.notificationsService?.emitOrderStatusChanged({
+      orderId: order.id,
+      consumerId: order.consumerId,
+      previousStatus,
+      status: order.status,
+      message,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  private async syncCancelledOrderPayment(order: Order): Promise<void> {
+    if (!order.payment) {
+      return;
+    }
+
+    if (order.payment.status === PaymentStatus.PAID) {
+      order.payment.status = PaymentStatus.REFUNDED;
+      await this.paymentsRepository.save(order.payment);
+      return;
+    }
+
+    if (order.payment.status === PaymentStatus.PENDING) {
+      order.payment.status = PaymentStatus.CANCELLED;
+      await this.paymentsRepository.save(order.payment);
+    }
+  }
+
+  private async assertCanClaimOrder(
     user: AuthenticatedUser,
     store: MerchantStore,
     language: SupportedLanguage,
-  ): void {
+  ): Promise<void> {
     if ([UserRole.ADMIN, UserRole.SUPERADMIN].includes(user.role)) {
       return;
     }
 
-    if (store.userId !== user.id) {
-      throw new ForbiddenException(this.i18n.translate('order.forbiddenClaim', language));
+    if (store.userId === user.id) {
+      return;
     }
+
+    if (this.storeStaffService) {
+      await this.storeStaffService.assertCanAccessStore(
+        user,
+        store.id,
+        [StoreStaffRole.MANAGER, StoreStaffRole.CASHIER],
+        language,
+      );
+      return;
+    }
+
+    throw new ForbiddenException(this.i18n.translate('order.forbiddenClaim', language));
+  }
+
+  private async assertCanAccessStoreOrders(
+    user: AuthenticatedUser,
+    storeId: string,
+    language: SupportedLanguage,
+  ): Promise<void> {
+    if ([UserRole.ADMIN, UserRole.SUPERADMIN].includes(user.role)) {
+      return;
+    }
+
+    if (this.storeStaffService) {
+      await this.storeStaffService.assertCanAccessStore(
+        user,
+        storeId,
+        [StoreStaffRole.MANAGER, StoreStaffRole.CASHIER],
+        language,
+      );
+      return;
+    }
+
+    throw new ForbiddenException(this.i18n.translate('order.forbiddenClaim', language));
+  }
+
+  private assertWithinPickupWindow(
+    store: Pick<MerchantStore, 'pickupStart' | 'pickupEnd'>,
+    now: Date,
+    language: SupportedLanguage,
+  ): void {
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+    const startMinutes = this.parsePickupTime(store.pickupStart);
+    const endMinutes = this.parsePickupTime(store.pickupEnd);
+    const isWithinWindow = startMinutes <= endMinutes
+      ? currentMinutes >= startMinutes && currentMinutes <= endMinutes
+      : currentMinutes >= startMinutes || currentMinutes <= endMinutes;
+
+    if (!isWithinWindow) {
+      throw new BadRequestException(this.i18n.translate('order.pickupWindowClosed', language));
+    }
+  }
+
+  private parsePickupTime(value: string): number {
+    const [hours, minutes] = value.split(':').map(Number);
+
+    return hours * 60 + minutes;
   }
 
   private calculateTotalAmount(unitPrice: string, quantity: number): string {

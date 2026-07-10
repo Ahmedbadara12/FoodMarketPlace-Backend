@@ -8,13 +8,16 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { randomBytes } from 'crypto';
+import { ChangePasswordDto } from './dto/change-password.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 import { AuthResponse } from './interfaces/auth-response.interface';
 import { AuthenticatedUser, JwtPayload } from './interfaces/authenticated-user.interface';
+import { StoreStaffService } from '../merchant-stores/store-staff.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { RbacAccessService } from '../rbac/rbac-access.service';
 import { User, UserRole } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
 
@@ -29,6 +32,8 @@ export class AuthService {
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
     private readonly notificationsService: NotificationsService,
+    private readonly rbacAccessService?: RbacAccessService,
+    private readonly storeStaffService?: StoreStaffService,
   ) {}
 
   async register(dto: RegisterDto): Promise<AuthResponse> {
@@ -58,7 +63,7 @@ export class AuthService {
   async login(dto: LoginDto): Promise<AuthResponse> {
     const user = await this.usersService.findByEmail(dto.email);
 
-    if (!user) {
+    if (!user || user.isActive === false) {
       throw new UnauthorizedException('Invalid email or password');
     }
 
@@ -74,7 +79,7 @@ export class AuthService {
   async refresh(userId: string, refreshToken: string): Promise<AuthResponse> {
     const user = await this.usersService.findByIdWithRefreshToken(userId);
 
-    if (!user?.refreshTokenHash) {
+    if (!user || user.isActive === false || !user.refreshTokenHash) {
       throw new UnauthorizedException('Invalid refresh token');
     }
 
@@ -91,6 +96,31 @@ export class AuthService {
     await this.usersService.setRefreshTokenHash(userId, null);
   }
 
+  async logoutAll(userId: string): Promise<{ success: true }> {
+    await this.usersService.setRefreshTokenHash(userId, null);
+
+    return { success: true };
+  }
+
+  async changePassword(userId: string, dto: ChangePasswordDto): Promise<{ success: true }> {
+    const user = await this.usersService.findByIdWithPassword(userId);
+
+    if (!user || user.isActive === false) {
+      throw new UnauthorizedException('Invalid user session');
+    }
+
+    const currentPasswordMatches = await bcrypt.compare(dto.currentPassword, user.password);
+
+    if (!currentPasswordMatches) {
+      throw new BadRequestException('Current password is incorrect');
+    }
+
+    const passwordHash = await bcrypt.hash(dto.newPassword, PASSWORD_HASH_ROUNDS);
+    await this.usersService.updatePasswordAndClearReset(userId, passwordHash);
+
+    return { success: true };
+  }
+
   async requestPasswordReset(emailOrDto: string | ForgotPasswordDto): Promise<{ success: true }> {
     const email = typeof emailOrDto === 'string' ? emailOrDto : emailOrDto.email;
     const user = await this.usersService.findByEmail(email.toLowerCase());
@@ -104,7 +134,7 @@ export class AuthService {
     const expiresAt = new Date(Date.now() + PASSWORD_RESET_EXPIRY_MINUTES * 60 * 1000);
 
     await this.usersService.setPasswordResetToken(user.id, resetTokenHash, expiresAt);
-    await this.notificationsService.sendPasswordReset(this.toPublicUser(user), resetToken);
+    await this.notificationsService.sendPasswordReset(await this.toPublicUser(user), resetToken);
 
     return { success: true };
   }
@@ -172,17 +202,24 @@ export class AuthService {
     return {
       accessToken,
       refreshToken,
-      user: this.toPublicUser(user),
+      user: await this.toPublicUser(user),
     };
   }
 
-  private toPublicUser(user: User): AuthResponse['user'] {
+  private async toPublicUser(user: User): Promise<AuthResponse['user']> {
+    const [permissions, storeStaffRoles] = await Promise.all([
+      this.rbacAccessService?.getUserPermissionKeys(user.id) ?? [],
+      this.storeStaffService?.listStaffRolesForUser(user.id) ?? [],
+    ]);
+
     return {
       id: user.id,
       name: user.name,
       email: user.email,
       role: user.role,
       phoneNumber: user.phoneNumber,
+      permissions,
+      storeStaffRoles,
     };
   }
 }

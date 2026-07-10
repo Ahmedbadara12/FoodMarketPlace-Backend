@@ -1,4 +1,4 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { I18nService, SupportedLanguage } from '../../common/i18n/i18n.service';
@@ -6,6 +6,8 @@ import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interfa
 import { Category } from '../categories/entities/category.entity';
 import { FoodItem } from '../food-items/entities/food-item.entity';
 import { MerchantStore } from '../merchant-stores/entities/merchant-store.entity';
+import { StoreStaffRole } from '../merchant-stores/entities/store-staff.entity';
+import { StoreStaffService } from '../merchant-stores/store-staff.service';
 import { UserRole } from '../users/entities/user.entity';
 import { CreateSurpriseBagDto } from './dto/create-surprise-bag.dto';
 import { SurpriseBag, SurpriseBagStatus } from './entities/surprise-bag.entity';
@@ -22,6 +24,8 @@ export class SurpriseBagsService {
     @InjectRepository(FoodItem)
     private readonly itemsRepository: Repository<FoodItem>,
     private readonly i18n: I18nService,
+    @Optional()
+    private readonly storeStaffService?: StoreStaffService,
   ) {}
 
   async createForStore(
@@ -37,7 +41,11 @@ export class SurpriseBagsService {
     }
 
     if (![UserRole.ADMIN, UserRole.SUPERADMIN].includes(user.role) && store.userId !== user.id) {
-      throw new ForbiddenException(this.i18n.translate('bag.forbidden', language));
+      if (this.storeStaffService) {
+        await this.storeStaffService.assertCanAccessStore(user, storeId, [StoreStaffRole.MANAGER], language);
+      } else {
+        throw new ForbiddenException(this.i18n.translate('bag.forbidden', language));
+      }
     }
 
     const category = await this.categoriesRepository.findOne({

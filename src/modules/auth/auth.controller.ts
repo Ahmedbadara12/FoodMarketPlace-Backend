@@ -7,6 +7,7 @@ import { AuditLogService } from '../audit/audit-log.service';
 import { auditContextFromRequest } from '../audit/audit-request-context';
 import { AuditLogAction, AuditLogResourceType } from '../audit/entities/audit-log.entity';
 import { AuthService } from './auth.service';
+import { ChangePasswordDto } from './dto/change-password.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
@@ -98,6 +99,53 @@ export class AuthController {
     response.clearCookie(REFRESH_TOKEN_COOKIE_NAME, this.refreshCookieOptions());
 
     return { success: true };
+  }
+
+  @Post('logout-all')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Revoke all refresh sessions for the authenticated user' })
+  @ApiEnvelopeCreated()
+  @UseGuards(JwtAuthGuard)
+  async logoutAll(
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ): Promise<{ success: true }> {
+    const result = await this.authService.logoutAll(user.id);
+    await this.auditLogService.record({
+      actorUserId: user.id,
+      action: AuditLogAction.AUTH_SESSIONS_REVOKED,
+      resourceType: AuditLogResourceType.AUTH,
+      resourceId: user.id,
+      metadata: { email: user.email },
+      ...auditContextFromRequest(request),
+    });
+    response.clearCookie(REFRESH_TOKEN_COOKIE_NAME, this.refreshCookieOptions());
+
+    return result;
+  }
+
+  @Post('change-password')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Change password after verifying the current password' })
+  @ApiEnvelopeCreated()
+  @UseGuards(JwtAuthGuard)
+  async changePassword(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: ChangePasswordDto,
+    @Req() request: Request,
+  ): Promise<{ success: true }> {
+    const result = await this.authService.changePassword(user.id, dto);
+    await this.auditLogService.record({
+      actorUserId: user.id,
+      action: AuditLogAction.AUTH_PASSWORD_CHANGED,
+      resourceType: AuditLogResourceType.AUTH,
+      resourceId: user.id,
+      metadata: { email: user.email },
+      ...auditContextFromRequest(request),
+    });
+
+    return result;
   }
 
   @Post('forgot-password')

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Language } from '../../common/decorators/language.decorator';
@@ -11,6 +11,7 @@ import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interfa
 import { UserRole } from '../users/entities/user.entity';
 import { ClaimOrderDto } from './dto/claim-order.dto';
 import { CreateOrderDto } from './dto/create-order.dto';
+import { ListStoreOrdersQueryDto } from './dto/list-store-orders-query.dto';
 import { Order } from './entities/order.entity';
 import { OrdersService } from './orders.service';
 
@@ -41,6 +42,19 @@ export class OrdersController {
     return this.ordersService.listMyOrders(user);
   }
 
+  @Get('stores/:storeId')
+  @ApiOperation({ summary: 'Merchant queue of orders for one store' })
+  @ApiEnvelopeOk()
+  @Roles(UserRole.MERCHANT, UserRole.ADMIN, UserRole.SUPERADMIN)
+  listStoreOrders(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('storeId') storeId: string,
+    @Query() query: ListStoreOrdersQueryDto,
+    @Language() language: SupportedLanguage,
+  ): Promise<Order[]> {
+    return this.ordersService.listStoreOrders(user, storeId, query, language);
+  }
+
   @Patch(':orderId/claim')
   @ApiOperation({ summary: 'Merchant claims a paid order using the QR secret' })
   @ApiEnvelopeOk()
@@ -52,5 +66,17 @@ export class OrdersController {
     @Language() language: SupportedLanguage,
   ): Promise<Order> {
     return this.ordersService.claimOrder(user, orderId, dto, language);
+  }
+
+  @Patch(':orderId/cancel')
+  @ApiOperation({ summary: 'Merchant cancels a pending or paid store order' })
+  @ApiEnvelopeOk()
+  @Roles(UserRole.MERCHANT, UserRole.ADMIN, UserRole.SUPERADMIN)
+  cancelStoreOrder(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('orderId') orderId: string,
+    @Language() language: SupportedLanguage,
+  ): Promise<Order> {
+    return this.ordersService.cancelStoreOrder(user, orderId, language);
   }
 }

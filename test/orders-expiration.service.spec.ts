@@ -90,4 +90,29 @@ describe('OrdersExpirationService', () => {
       status: SurpriseBagStatus.SOLD_OUT,
     });
   });
+
+  it('expires active bags that passed their expiration time', async () => {
+    const bag = {
+      id: 'bag-1',
+      status: SurpriseBagStatus.ACTIVE,
+      expirationTime: new Date('2026-07-10T12:00:00.000Z'),
+    };
+
+    manager.find.mockResolvedValue([bag]);
+
+    await expect(service.expireActiveBags(new Date('2026-07-10T12:05:00.000Z'))).resolves.toBe(1);
+
+    expect(bag.status).toBe(SurpriseBagStatus.EXPIRED);
+    expect(manager.save).toHaveBeenCalledWith(bag);
+  });
+
+  it('runs the five-minute expiration sweep for orders and bags', async () => {
+    jest.spyOn(service, 'expirePendingOrders').mockResolvedValue(2);
+    jest.spyOn(service, 'expireActiveBags').mockResolvedValue(3);
+
+    await expect(service.runExpirationSweep()).resolves.toEqual({
+      expiredOrders: 2,
+      expiredBags: 3,
+    });
+  });
 });

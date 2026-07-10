@@ -23,8 +23,10 @@ type TranslationKey =
   | 'order.notFound'
   | 'order.quantityUnavailable'
   | 'order.notClaimable'
+  | 'order.notCancellable'
   | 'order.invalidQr'
   | 'order.forbiddenClaim'
+  | 'order.pickupWindowClosed'
   | 'payment.forbidden'
   | 'payment.orderNotPayable'
   | 'payment.duplicate'
@@ -56,8 +58,10 @@ const translations: Record<SupportedLanguage, Record<TranslationKey, string>> = 
     'order.notFound': 'Order not found',
     'order.quantityUnavailable': 'Requested quantity is not available',
     'order.notClaimable': 'Order cannot be claimed',
+    'order.notCancellable': 'Order cannot be cancelled',
     'order.invalidQr': 'Invalid QR code',
     'order.forbiddenClaim': 'You cannot claim orders for this store',
+    'order.pickupWindowClosed': 'Order can only be claimed during the store pickup window',
     'payment.forbidden': 'You cannot pay for this order',
     'payment.orderNotPayable': 'This order cannot be paid',
     'payment.duplicate': 'An active payment already exists for this order',
@@ -88,8 +92,10 @@ const translations: Record<SupportedLanguage, Record<TranslationKey, string>> = 
     'order.notFound': 'الطلب غير موجود',
     'order.quantityUnavailable': 'الكمية المطلوبة غير متاحة',
     'order.notClaimable': 'لا يمكن استلام هذا الطلب',
+    'order.notCancellable': 'لا يمكن إلغاء هذا الطلب',
     'order.invalidQr': 'رمز الاستلام غير صحيح',
     'order.forbiddenClaim': 'لا يمكنك استلام طلبات هذا المتجر',
+    'order.pickupWindowClosed': 'يمكن استلام الطلب فقط خلال وقت الاستلام المحدد للمتجر',
     'payment.forbidden': 'لا يمكنك دفع هذا الطلب',
     'payment.orderNotPayable': 'لا يمكن دفع هذا الطلب',
     'payment.duplicate': 'يوجد دفع نشط بالفعل لهذا الطلب',

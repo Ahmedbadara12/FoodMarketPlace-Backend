@@ -7,6 +7,7 @@ import { Category } from '../modules/categories/entities/category.entity';
 import { AuditLog } from '../modules/audit/entities/audit-log.entity';
 import { FoodItem } from '../modules/food-items/entities/food-item.entity';
 import { MerchantStore } from '../modules/merchant-stores/entities/merchant-store.entity';
+import { StoreStaff } from '../modules/merchant-stores/entities/store-staff.entity';
 import { Order } from '../modules/orders/entities/order.entity';
 import { Payment } from '../modules/payments/entities/payment.entity';
 import { RbacPermission } from '../modules/rbac/entities/rbac-permission.entity';
@@ -33,6 +34,7 @@ export const appDataSourceOptions: PostgresConnectionOptions = {
   entities: [
     User,
     MerchantStore,
+    StoreStaff,
     Category,
     FoodItem,
     SurpriseBag,

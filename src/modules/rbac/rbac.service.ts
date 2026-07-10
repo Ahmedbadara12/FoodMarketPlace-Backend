@@ -12,6 +12,7 @@ import { RbacPermission } from './entities/rbac-permission.entity';
 import { RbacRole } from './entities/rbac-role.entity';
 import { RolePermission } from './entities/role-permission.entity';
 import { UserRoleAssignment } from './entities/user-role-assignment.entity';
+import { RbacAccessService } from './rbac-access.service';
 
 @Injectable()
 export class RbacService {
@@ -26,10 +27,11 @@ export class RbacService {
     private readonly usersRepository: Repository<User>,
     @InjectRepository(RolePermission)
     private readonly rolePermissionsRepository?: Repository<RolePermission>,
+    private readonly rbacAccessService?: RbacAccessService,
   ) {}
 
-  createRole(dto: CreateRbacRoleDto): Promise<RbacRole> {
-    return this.rolesRepository.save(
+  async createRole(dto: CreateRbacRoleDto): Promise<RbacRole> {
+    const role = await this.rolesRepository.save(
       this.rolesRepository.create({
         key: dto.key,
         name: dto.name,
@@ -37,6 +39,9 @@ export class RbacService {
         isSystem: false,
       }),
     );
+    this.rbacAccessService?.invalidateAll();
+
+    return role;
   }
 
   listRoles(): Promise<RbacRole[]> {
@@ -64,7 +69,10 @@ export class RbacService {
     role.name = dto.name ?? role.name;
     role.description = dto.description === undefined ? role.description : dto.description;
 
-    return this.rolesRepository.save(role);
+    const updatedRole = await this.rolesRepository.save(role);
+    this.rbacAccessService?.invalidateAll();
+
+    return updatedRole;
   }
 
   async deleteRole(roleId: string): Promise<{ success: true }> {
@@ -75,12 +83,13 @@ export class RbacService {
     }
 
     await this.rolesRepository.delete(roleId);
+    this.rbacAccessService?.invalidateAll();
 
     return { success: true };
   }
 
-  createPermission(dto: CreateRbacPermissionDto): Promise<RbacPermission> {
-    return this.permissionsRepository.save(
+  async createPermission(dto: CreateRbacPermissionDto): Promise<RbacPermission> {
+    const permission = await this.permissionsRepository.save(
       this.permissionsRepository.create({
         key: dto.key,
         name: dto.name,
@@ -88,6 +97,9 @@ export class RbacService {
         isSystem: false,
       }),
     );
+    this.rbacAccessService?.invalidateAll();
+
+    return permission;
   }
 
   listPermissions(): Promise<RbacPermission[]> {
@@ -109,7 +121,10 @@ export class RbacService {
     permission.name = dto.name ?? permission.name;
     permission.description = dto.description === undefined ? permission.description : dto.description;
 
-    return this.permissionsRepository.save(permission);
+    const updatedPermission = await this.permissionsRepository.save(permission);
+    this.rbacAccessService?.invalidateAll();
+
+    return updatedPermission;
   }
 
   async deletePermission(permissionId: string): Promise<{ success: true }> {
@@ -120,6 +135,7 @@ export class RbacService {
     }
 
     await this.permissionsRepository.delete(permissionId);
+    this.rbacAccessService?.invalidateAll();
 
     return { success: true };
   }
@@ -137,6 +153,7 @@ export class RbacService {
         dto.permissionIds.map((permissionId) => ({ roleId, permissionId })),
       );
     }
+    this.rbacAccessService?.invalidateAll();
 
     return { success: true };
   }
@@ -154,6 +171,7 @@ export class RbacService {
 
     await this.userRolesRepository.delete({ userId });
     await this.userRolesRepository.save(dto.roleIds.map((roleId) => ({ userId, roleId })));
+    this.rbacAccessService?.invalidateUser(userId);
 
     return { success: true };
   }

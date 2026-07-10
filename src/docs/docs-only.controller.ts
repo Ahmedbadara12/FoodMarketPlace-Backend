@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nes
 import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../common/swagger/api-envelope.decorator';
 import { AssistantChatDto } from '../modules/ai/dto/assistant-chat.dto';
 import { ListAuditLogsQueryDto } from '../modules/audit/dto/list-audit-logs-query.dto';
+import { ChangePasswordDto } from '../modules/auth/dto/change-password.dto';
 import { LoginDto } from '../modules/auth/dto/login.dto';
 import { RegisterDto } from '../modules/auth/dto/register.dto';
 import { ForgotPasswordDto } from '../modules/auth/dto/forgot-password.dto';
@@ -16,11 +17,14 @@ import { UpdateUserDto } from '../modules/users/dto/update-user.dto';
 import { DiscoverBagsQueryDto } from '../modules/discovery/dto/discover-bags-query.dto';
 import { CreateFoodItemDto } from '../modules/food-items/dto/create-food-item.dto';
 import { UpdateFoodItemDto } from '../modules/food-items/dto/update-food-item.dto';
+import { AddStoreStaffDto } from '../modules/merchant-stores/dto/add-store-staff.dto';
 import { CreateMerchantStoreDto } from '../modules/merchant-stores/dto/create-merchant-store.dto';
 import { ListMerchantStoresQueryDto } from '../modules/merchant-stores/dto/list-merchant-stores-query.dto';
+import { UpdateStoreStaffRoleDto } from '../modules/merchant-stores/dto/update-store-staff-role.dto';
 import { UpdateMerchantStoreDto } from '../modules/merchant-stores/dto/update-merchant-store.dto';
 import { ClaimOrderDto } from '../modules/orders/dto/claim-order.dto';
 import { CreateOrderDto } from '../modules/orders/dto/create-order.dto';
+import { ListStoreOrdersQueryDto } from '../modules/orders/dto/list-store-orders-query.dto';
 import { ConfirmPaymentDto } from '../modules/payments/dto/confirm-payment.dto';
 import { CreatePaymentDto } from '../modules/payments/dto/create-payment.dto';
 import { CreateRbacPermissionDto } from '../modules/rbac/dto/create-rbac-permission.dto';
@@ -126,6 +130,18 @@ export class AuthDocsController {
   @ApiOperation({ summary: 'Clear refresh token cookie and revoke stored refresh token' })
   @ApiEnvelopeCreated()
   logout(): void {}
+
+  @Post('logout-all')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Revoke all refresh sessions for the authenticated user' })
+  @ApiEnvelopeCreated()
+  logoutAll(): void {}
+
+  @Post('change-password')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Change password after verifying the current password' })
+  @ApiEnvelopeCreated()
+  changePassword(@Body() _dto: ChangePasswordDto): void {}
 
   @Post('forgot-password')
   @ApiOperation({ summary: 'Request a password reset notification without revealing account existence' })
@@ -254,6 +270,30 @@ export class MerchantStoresDocsController {
   @ApiOperation({ summary: 'Get one owned store, localized by Accept-Language' })
   @ApiEnvelopeOk()
   getMyStore(@Param('storeId') _storeId: string): void {}
+
+  @Post(':storeId/staff')
+  @ApiOperation({ summary: 'Add an existing merchant user as store staff' })
+  @ApiEnvelopeCreated()
+  addStaff(@Param('storeId') _storeId: string, @Body() _dto: AddStoreStaffDto): void {}
+
+  @Get(':storeId/staff')
+  @ApiOperation({ summary: 'List active staff for a merchant store' })
+  @ApiEnvelopeOk()
+  listStaff(@Param('storeId') _storeId: string): void {}
+
+  @Patch(':storeId/staff/:staffId')
+  @ApiOperation({ summary: 'Update a store staff role' })
+  @ApiEnvelopeOk()
+  updateStaffRole(
+    @Param('storeId') _storeId: string,
+    @Param('staffId') _staffId: string,
+    @Body() _dto: UpdateStoreStaffRoleDto,
+  ): void {}
+
+  @Delete(':storeId/staff/:staffId')
+  @ApiOperation({ summary: 'Remove a store staff member' })
+  @ApiEnvelopeOk()
+  removeStaff(@Param('storeId') _storeId: string, @Param('staffId') _staffId: string): void {}
 }
 
 @ApiTags('surprise bags')
@@ -281,6 +321,11 @@ export class DiscoveryDocsController {
   @ApiOperation({ summary: 'Find nearby active bags from verified stores for the mobile app' })
   @ApiEnvelopeOk()
   findNearbyBags(@Query() _query: DiscoverBagsQueryDto): void {}
+
+  @Get('nearby-bags')
+  @ApiOperation({ summary: 'Find nearby active bags sorted closest-first with exact distance' })
+  @ApiEnvelopeOk()
+  findNearbyBagsByDistance(@Query() _query: DiscoverBagsQueryDto): void {}
 }
 
 @ApiTags('orders')
@@ -297,10 +342,20 @@ export class OrdersDocsController {
   @ApiEnvelopeOk()
   listMyOrders(): void {}
 
+  @Get('stores/:storeId')
+  @ApiOperation({ summary: 'Merchant queue of orders for one store' })
+  @ApiEnvelopeOk()
+  listStoreOrders(@Param('storeId') _storeId: string, @Query() _query: ListStoreOrdersQueryDto): void {}
+
   @Patch(':orderId/claim')
   @ApiOperation({ summary: 'Merchant claims a paid order using the QR secret' })
   @ApiEnvelopeOk()
   claimOrder(@Param('orderId') _orderId: string, @Body() _dto: ClaimOrderDto): void {}
+
+  @Patch(':orderId/cancel')
+  @ApiOperation({ summary: 'Merchant cancels a pending or paid store order' })
+  @ApiEnvelopeOk()
+  cancelStoreOrder(@Param('orderId') _orderId: string): void {}
 }
 
 @ApiTags('payments')

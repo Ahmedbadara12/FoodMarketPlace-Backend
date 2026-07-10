@@ -1,10 +1,12 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { I18nService, SupportedLanguage } from '../../common/i18n/i18n.service';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
 import { Category } from '../categories/entities/category.entity';
 import { MerchantStore } from '../merchant-stores/entities/merchant-store.entity';
+import { StoreStaffRole } from '../merchant-stores/entities/store-staff.entity';
+import { StoreStaffService } from '../merchant-stores/store-staff.service';
 import { UserRole } from '../users/entities/user.entity';
 import { CreateFoodItemDto } from './dto/create-food-item.dto';
 import { UpdateFoodItemDto } from './dto/update-food-item.dto';
@@ -20,6 +22,8 @@ export class FoodItemsService {
     @InjectRepository(Category)
     private readonly categoriesRepository: Repository<Category>,
     private readonly i18n: I18nService,
+    @Optional()
+    private readonly storeStaffService?: StoreStaffService,
   ) {}
 
   async createItem(
@@ -143,9 +147,16 @@ export class FoodItemsService {
       return;
     }
 
-    if (store.userId !== user.id) {
-      throw new ForbiddenException(this.i18n.translate('item.forbidden', language));
+    if (store.userId === user.id) {
+      return;
     }
+
+    if (this.storeStaffService) {
+      await this.storeStaffService.assertCanAccessStore(user, storeId, [StoreStaffRole.MANAGER], language);
+      return;
+    }
+
+    throw new ForbiddenException(this.i18n.translate('item.forbidden', language));
   }
 
   private async assertCategoryBelongsToStore(
