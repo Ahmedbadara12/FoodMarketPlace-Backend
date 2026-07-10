@@ -2,12 +2,18 @@ import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestj
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { LoginDto } from '../modules/auth/dto/login.dto';
 import { RegisterDto } from '../modules/auth/dto/register.dto';
+import { ForgotPasswordDto } from '../modules/auth/dto/forgot-password.dto';
+import { ResetPasswordDto } from '../modules/auth/dto/reset-password.dto';
+import { AddCartItemDto } from '../modules/carts/dto/add-cart-item.dto';
+import { UpdateCartItemDto } from '../modules/carts/dto/update-cart-item.dto';
 import { UpdateUserDto } from '../modules/users/dto/update-user.dto';
 import { DiscoverBagsQueryDto } from '../modules/discovery/dto/discover-bags-query.dto';
 import { CreateMerchantStoreDto } from '../modules/merchant-stores/dto/create-merchant-store.dto';
 import { UpdateMerchantStoreDto } from '../modules/merchant-stores/dto/update-merchant-store.dto';
 import { ClaimOrderDto } from '../modules/orders/dto/claim-order.dto';
 import { CreateOrderDto } from '../modules/orders/dto/create-order.dto';
+import { ConfirmPaymentDto } from '../modules/payments/dto/confirm-payment.dto';
+import { CreatePaymentDto } from '../modules/payments/dto/create-payment.dto';
 import { CreateReviewDto } from '../modules/reviews/dto/create-review.dto';
 import { CreateSurpriseBagDto } from '../modules/surprise-bags/dto/create-surprise-bag.dto';
 
@@ -36,6 +42,43 @@ export class AuthDocsController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Clear refresh token cookie and revoke stored refresh token' })
   logout(): void {}
+
+  @Post('forgot-password')
+  @ApiOperation({ summary: 'Request a password reset notification without revealing account existence' })
+  forgotPassword(@Body() _dto: ForgotPasswordDto): void {}
+
+  @Post('reset-password')
+  @ApiOperation({ summary: 'Reset password using a secure single-use reset token' })
+  resetPassword(@Body() _dto: ResetPasswordDto): void {}
+}
+
+@ApiTags('cart')
+@ApiBearerAuth()
+@Controller('cart')
+export class CartsDocsController {
+  @Get()
+  @ApiOperation({ summary: 'Get or create the authenticated consumer cart' })
+  getCart(): void {}
+
+  @Post('items')
+  @ApiOperation({ summary: 'Add a surprise bag to the single-store cart' })
+  addItem(@Body() _dto: AddCartItemDto): void {}
+
+  @Patch('items/:itemId')
+  @ApiOperation({ summary: 'Update cart item quantity' })
+  updateItem(@Param('itemId') _itemId: string, @Body() _dto: UpdateCartItemDto): void {}
+
+  @Delete('items/:itemId')
+  @ApiOperation({ summary: 'Remove a cart item' })
+  removeItem(@Param('itemId') _itemId: string): void {}
+
+  @Delete()
+  @ApiOperation({ summary: 'Clear the authenticated consumer cart' })
+  clearCart(): void {}
+
+  @Post('checkout')
+  @ApiOperation({ summary: 'Checkout cart into pending orders and payments' })
+  checkout(): void {}
 }
 
 @ApiTags('merchant stores')
@@ -84,7 +127,7 @@ export class DiscoveryDocsController {
 @Controller('orders')
 export class OrdersDocsController {
   @Post()
-  @ApiOperation({ summary: 'Consumer reserves a surprise bag and receives a QR secret' })
+  @ApiOperation({ summary: 'Consumer reserves a surprise bag and receives a pending payment' })
   createOrder(@Body() _dto: CreateOrderDto): void {}
 
   @Get('mine')
@@ -94,6 +137,26 @@ export class OrdersDocsController {
   @Patch(':orderId/claim')
   @ApiOperation({ summary: 'Merchant claims a paid order using the QR secret' })
   claimOrder(@Param('orderId') _orderId: string, @Body() _dto: ClaimOrderDto): void {}
+}
+
+@ApiTags('payments')
+@ApiBearerAuth()
+@Controller('payments')
+export class PaymentsDocsController {
+  @Post()
+  @ApiOperation({ summary: 'Consumer creates a provider payment for a pending order' })
+  createPayment(@Body() _dto: CreatePaymentDto): void {}
+
+  @Get('mine')
+  @ApiOperation({ summary: 'List authenticated consumer payments' })
+  listMyPayments(): void {}
+
+  @Patch(':paymentId/confirm')
+  @ApiOperation({ summary: 'Admin confirms successful payment and marks the order paid' })
+  confirmPayment(
+    @Param('paymentId') _paymentId: string,
+    @Body() _dto: ConfirmPaymentDto,
+  ): void {}
 }
 
 @ApiTags('reviews')

@@ -3,24 +3,32 @@ import {
   Injectable,
   NotFoundException,
   UnauthorizedException,
+  BadRequestException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
+import { randomBytes } from 'crypto';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
+import { ResetPasswordDto } from './dto/reset-password.dto';
 import { AuthResponse } from './interfaces/auth-response.interface';
 import { AuthenticatedUser, JwtPayload } from './interfaces/authenticated-user.interface';
+import { NotificationsService } from '../notifications/notifications.service';
 import { User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
 
 const PASSWORD_HASH_ROUNDS = 12;
 const REFRESH_TOKEN_HASH_ROUNDS = 12;
+const PASSWORD_RESET_HASH_ROUNDS = 12;
+const PASSWORD_RESET_EXPIRY_MINUTES = 30;
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async register(dto: RegisterDto): Promise<AuthResponse> {
@@ -77,6 +85,59 @@ export class AuthService {
 
   async logout(userId: string): Promise<void> {
     await this.usersService.setRefreshTokenHash(userId, null);
+  }
+
+  async requestPasswordReset(emailOrDto: string | ForgotPasswordDto): Promise<{ success: true }> {
+    const email = typeof emailOrDto === 'string' ? emailOrDto : emailOrDto.email;
+    const user = await this.usersService.findByEmail(email.toLowerCase());
+
+    if (!user) {
+      return { success: true };
+    }
+
+    const resetToken = randomBytes(32).toString('base64url');
+    const resetTokenHash = await bcrypt.hash(resetToken, PASSWORD_RESET_HASH_ROUNDS);
+    const expiresAt = new Date(Date.now() + PASSWORD_RESET_EXPIRY_MINUTES * 60 * 1000);
+
+    await this.usersService.setPasswordResetToken(user.id, resetTokenHash, expiresAt);
+    await this.notificationsService.sendPasswordReset(this.toPublicUser(user), resetToken);
+
+    return { success: true };
+  }
+
+  async resetPassword(
+    tokenOrDto: string | ResetPasswordDto,
+    newPassword?: string,
+    now = new Date(),
+  ): Promise<{ success: true }> {
+    const token = typeof tokenOrDto === 'string' ? tokenOrDto : tokenOrDto.token;
+    const password = typeof tokenOrDto === 'string' ? newPassword : tokenOrDto.password;
+
+    if (!password) {
+      throw new BadRequestException('Invalid reset token');
+    }
+
+    const user = await this.usersService.findByPasswordResetToken();
+
+    if (!user?.passwordResetTokenHash || !user.passwordResetExpiresAt) {
+      throw new BadRequestException('Invalid reset token');
+    }
+
+    if (user.passwordResetExpiresAt <= now) {
+      throw new BadRequestException('Invalid reset token');
+    }
+
+    const tokenMatches = await bcrypt.compare(token, user.passwordResetTokenHash);
+
+    if (!tokenMatches) {
+      throw new BadRequestException('Invalid reset token');
+    }
+
+    const passwordHash = await bcrypt.hash(password, PASSWORD_HASH_ROUNDS);
+
+    await this.usersService.updatePasswordAndClearReset(user.id, passwordHash);
+
+    return { success: true };
   }
 
   async me(currentUser: AuthenticatedUser): Promise<AuthResponse['user']> {

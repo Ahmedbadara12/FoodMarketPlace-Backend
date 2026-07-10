@@ -2,9 +2,11 @@ import { Module } from '@nestjs/common';
 import {
   AuthDocsController,
   AdminDocsController,
+  CartsDocsController,
   DiscoveryDocsController,
   MerchantStoresDocsController,
   OrdersDocsController,
+  PaymentsDocsController,
   ReviewsDocsController,
   UsersDocsController,
   SurpriseBagsDocsController,
@@ -13,9 +15,11 @@ import {
 @Module({
   controllers: [
     AuthDocsController,
+    CartsDocsController,
     MerchantStoresDocsController,
     SurpriseBagsDocsController,
     OrdersDocsController,
+    PaymentsDocsController,
     ReviewsDocsController,
     UsersDocsController,
     AdminDocsController,

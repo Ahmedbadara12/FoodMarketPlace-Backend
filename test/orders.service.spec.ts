@@ -6,6 +6,11 @@ import { MerchantStore } from '../src/modules/merchant-stores/entities/merchant-
 import { Order, OrderStatus } from '../src/modules/orders/entities/order.entity';
 import { OrdersService } from '../src/modules/orders/orders.service';
 import {
+  Payment,
+  PaymentProvider,
+  PaymentStatus,
+} from '../src/modules/payments/entities/payment.entity';
+import {
   SurpriseBag,
   SurpriseBagCategory,
   SurpriseBagStatus,
@@ -52,7 +57,13 @@ describe('OrdersService', () => {
     manager = {
       findOne: jest.fn(),
       create: jest.fn((entity, input) => ({ ...input })),
-      save: jest.fn(async (entity) => entity),
+      save: jest.fn(async (entity) => {
+        if ('bagId' in entity && !('id' in entity)) {
+          return { ...entity, id: 'order-1' };
+        }
+
+        return entity;
+      }),
     };
     dataSource = {
       transaction: jest.fn((callback) => callback(manager as unknown as EntityManager)),
@@ -82,7 +93,7 @@ describe('OrdersService', () => {
     };
   }
 
-  it('creates a paid order, decrements quantity, and generates a QR secret', async () => {
+  it('creates a pending order and payment, decrements quantity, and generates a QR secret', async () => {
     manager.findOne.mockResolvedValue(activeBag(3));
 
     const order = await service.createOrder(
@@ -98,10 +109,22 @@ describe('OrdersService', () => {
       storeId: 'store-1',
       quantity: 2,
       totalAmount: '150.00',
-      status: OrderStatus.PAID,
+      status: OrderStatus.PENDING,
       qrCodeSecret: 'qr-secret-1',
+      expiresAt: new Date('2026-07-10T12:15:00.000Z'),
     });
     expect(manager.save).toHaveBeenCalledWith(expect.objectContaining({ availableQuantity: 1 }));
+    expect(manager.create).toHaveBeenCalledWith(
+      Payment,
+      expect.objectContaining({
+        orderId: 'order-1',
+        consumerId: 'consumer-1',
+        provider: PaymentProvider.MANUAL,
+        status: PaymentStatus.PENDING,
+        amount: '150.00',
+        currency: 'EGP',
+      }),
+    );
   });
 
   it('marks a bag sold out when the last quantity is ordered', async () => {

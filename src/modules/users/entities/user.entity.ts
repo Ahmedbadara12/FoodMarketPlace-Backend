@@ -8,7 +8,9 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { MerchantStore } from '../../merchant-stores/entities/merchant-store.entity';
+import { Cart } from '../../carts/entities/cart.entity';
 import { Order } from '../../orders/entities/order.entity';
+import { Payment } from '../../payments/entities/payment.entity';
 import { Review } from '../../reviews/entities/review.entity';
 
 export enum UserRole {
@@ -45,11 +47,23 @@ export class User {
   @Column({ type: 'varchar', length: 255, nullable: true, select: false })
   refreshTokenHash!: string | null;
 
+  @Column({ type: 'varchar', length: 255, nullable: true, select: false })
+  passwordResetTokenHash!: string | null;
+
+  @Column({ type: 'timestamptz', nullable: true, select: false })
+  passwordResetExpiresAt!: Date | null;
+
   @OneToMany(() => MerchantStore, (store) => store.user)
   merchantStores!: MerchantStore[];
 
+  @OneToMany(() => Cart, (cart) => cart.consumer)
+  carts!: Cart[];
+
   @OneToMany(() => Order, (order) => order.consumer)
   orders!: Order[];
+
+  @OneToMany(() => Payment, (payment) => payment.consumer)
+  payments!: Payment[];
 
   @OneToMany(() => Review, (review) => review.consumer)
   reviews!: Review[];

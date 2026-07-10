@@ -1,8 +1,11 @@
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
 import { type PostgresConnectionOptions } from 'typeorm/driver/postgres/PostgresConnectionOptions';
+import { CartItem } from '../modules/carts/entities/cart-item.entity';
+import { Cart } from '../modules/carts/entities/cart.entity';
 import { MerchantStore } from '../modules/merchant-stores/entities/merchant-store.entity';
 import { Order } from '../modules/orders/entities/order.entity';
+import { Payment } from '../modules/payments/entities/payment.entity';
 import { Review } from '../modules/reviews/entities/review.entity';
 import { SurpriseBag } from '../modules/surprise-bags/entities/surprise-bag.entity';
 import { User } from '../modules/users/entities/user.entity';
@@ -20,7 +23,7 @@ export const appDataSourceOptions: PostgresConnectionOptions = {
           rejectUnauthorized: false,
         }
       : false,
-  entities: [User, MerchantStore, SurpriseBag, Order, Review],
+  entities: [User, MerchantStore, SurpriseBag, Cart, CartItem, Order, Payment, Review],
   migrations: [`${__dirname}/migrations/*{.ts,.js}`],
   synchronize: false,
   logging: process.env.NODE_ENV !== 'production' && process.env.TYPEORM_LOGGING === 'true',

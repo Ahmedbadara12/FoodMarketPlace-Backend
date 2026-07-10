@@ -71,6 +71,250 @@
         ]
       }
     },
+    "/auth/refresh": {
+      "post": {
+        "operationId": "AuthDocsController_refresh",
+        "summary": "Rotate refresh cookie and return a new access token",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "AuthDocsController_logout",
+        "summary": "Clear refresh token cookie and revoke stored refresh token",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/auth/forgot-password": {
+      "post": {
+        "operationId": "AuthDocsController_forgotPassword",
+        "summary": "Request a password reset notification without revealing account existence",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgotPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/reset-password": {
+      "post": {
+        "operationId": "AuthDocsController_resetPassword",
+        "summary": "Reset password using a secure single-use reset token",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/cart": {
+      "get": {
+        "operationId": "CartsDocsController_getCart",
+        "summary": "Get or create the authenticated consumer cart",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cart"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "CartsDocsController_clearCart",
+        "summary": "Clear the authenticated consumer cart",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cart"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/cart/items": {
+      "post": {
+        "operationId": "CartsDocsController_addItem",
+        "summary": "Add a surprise bag to the single-store cart",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddCartItemDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cart"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/cart/items/{itemId}": {
+      "patch": {
+        "operationId": "CartsDocsController_updateItem",
+        "summary": "Update cart item quantity",
+        "parameters": [
+          {
+            "name": "itemId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCartItemDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cart"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "CartsDocsController_removeItem",
+        "summary": "Remove a cart item",
+        "parameters": [
+          {
+            "name": "itemId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cart"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/cart/checkout": {
+      "post": {
+        "operationId": "CartsDocsController_checkout",
+        "summary": "Checkout cart into pending orders and payments",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cart"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/merchant-stores": {
       "post": {
         "operationId": "MerchantStoresDocsController_createStore",
@@ -214,7 +458,7 @@
     "/orders": {
       "post": {
         "operationId": "OrdersDocsController_createOrder",
-        "summary": "Consumer reserves a surprise bag and receives a QR secret",
+        "summary": "Consumer reserves a surprise bag and receives a pending payment",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -300,6 +544,95 @@
         ]
       }
     },
+    "/payments": {
+      "post": {
+        "operationId": "PaymentsDocsController_createPayment",
+        "summary": "Consumer creates a provider payment for a pending order",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "payments"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/payments/mine": {
+      "get": {
+        "operationId": "PaymentsDocsController_listMyPayments",
+        "summary": "List authenticated consumer payments",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "payments"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/payments/{paymentId}/confirm": {
+      "patch": {
+        "operationId": "PaymentsDocsController_confirmPayment",
+        "summary": "Admin confirms successful payment and marks the order paid",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmPaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "payments"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/orders/{orderId}/review": {
       "post": {
         "operationId": "ReviewsDocsController_createReview",
@@ -360,6 +693,65 @@
         },
         "tags": [
           "reviews"
+        ]
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "operationId": "UsersDocsController_listUsers",
+        "summary": "Admin list users",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/users/{userId}": {
+      "patch": {
+        "operationId": "UsersDocsController_updateUser",
+        "summary": "Admin update user profile, role, or phone number",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
         ]
       }
     },
@@ -644,6 +1036,68 @@
           "password"
         ]
       },
+      "ForgotPasswordDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "mona@example.com"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "ResetPasswordDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "example": "reset-token-from-email"
+          },
+          "password": {
+            "type": "string",
+            "example": "NewPass123!"
+          }
+        },
+        "required": [
+          "token",
+          "password"
+        ]
+      },
+      "AddCartItemDto": {
+        "type": "object",
+        "properties": {
+          "bagId": {
+            "type": "string",
+            "example": "9b8f7fd4-1d8b-4f44-a870-7b3a096a6a5d"
+          },
+          "quantity": {
+            "type": "number",
+            "example": 2,
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "bagId",
+          "quantity"
+        ]
+      },
+      "UpdateCartItemDto": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "number",
+            "example": 3,
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "quantity"
+        ]
+      },
       "CreateMerchantStoreDto": {
         "type": "object",
         "properties": {
@@ -773,6 +1227,38 @@
           "qrCodeSecret"
         ]
       },
+      "CreatePaymentDto": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "example": "9b8f7fd4-1d8b-4f44-a870-7b3a096a6a5d"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "paymob",
+              "fawry",
+              "stripe"
+            ],
+            "example": "paymob"
+          }
+        },
+        "required": [
+          "orderId",
+          "provider"
+        ]
+      },
+      "ConfirmPaymentDto": {
+        "type": "object",
+        "properties": {
+          "providerReference": {
+            "type": "string",
+            "example": "paymob-transaction-12345"
+          }
+        }
+      },
       "CreateReviewDto": {
         "type": "object",
         "properties": {
@@ -790,6 +1276,32 @@
         "required": [
           "rating"
         ]
+      },
+      "UpdateUserDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Mona Merchant"
+          },
+          "email": {
+            "type": "string",
+            "example": "mona@example.com"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "consumer",
+              "merchant",
+              "admin"
+            ],
+            "example": "merchant"
+          },
+          "phoneNumber": {
+            "type": "object",
+            "example": "+201000000000"
+          }
+        }
       },
       "UpdateMerchantStoreDto": {
         "type": "object",

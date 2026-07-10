@@ -2,6 +2,7 @@ import { UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { AuthService } from '../src/modules/auth/auth.service';
+import { NotificationsService } from '../src/modules/notifications/notifications.service';
 import { User, UserRole } from '../src/modules/users/entities/user.entity';
 import { UsersService } from '../src/modules/users/users.service';
 
@@ -19,8 +20,12 @@ describe('AuthService refresh token flow', () => {
     role: UserRole.MERCHANT,
     phoneNumber: '+201000000000',
     refreshTokenHash: 'stored-refresh-hash',
+    passwordResetTokenHash: null,
+    passwordResetExpiresAt: null,
     merchantStores: [],
+    carts: [],
     orders: [],
+    payments: [],
     reviews: [],
     createdAt: new Date('2026-07-10T10:00:00.000Z'),
     updatedAt: new Date('2026-07-10T10:00:00.000Z'),
@@ -42,7 +47,11 @@ describe('AuthService refresh token flow', () => {
     jwtService = {
       signAsync: jest.fn(),
     };
-    authService = new AuthService(usersService as unknown as UsersService, jwtService as unknown as JwtService);
+    authService = new AuthService(
+      usersService as unknown as UsersService,
+      jwtService as unknown as JwtService,
+      {} as NotificationsService,
+    );
     jest.resetAllMocks();
   });
 

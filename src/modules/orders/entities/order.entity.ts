@@ -12,6 +12,7 @@ import { MerchantStore } from '../../merchant-stores/entities/merchant-store.ent
 import { Review } from '../../reviews/entities/review.entity';
 import { SurpriseBag } from '../../surprise-bags/entities/surprise-bag.entity';
 import { User } from '../../users/entities/user.entity';
+import { Payment } from '../../payments/entities/payment.entity';
 
 export enum OrderStatus {
   PENDING = 'pending',
@@ -25,6 +26,7 @@ export enum OrderStatus {
 @Index('idx_orders_bag_id', ['bagId'])
 @Index('idx_orders_store_id', ['storeId'])
 @Index('idx_orders_status_created_at', ['status', 'createdAt'])
+@Index('idx_orders_status_expires_at', ['status', 'expiresAt'])
 @Index('idx_orders_qr_code_secret_unique', ['qrCodeSecret'], { unique: true })
 export class Order {
   @PrimaryGeneratedColumn('uuid')
@@ -76,8 +78,14 @@ export class Order {
   @Column({ type: 'varchar', length: 128 })
   qrCodeSecret!: string;
 
+  @Column({ type: 'timestamptz', nullable: true })
+  expiresAt!: Date | null;
+
   @OneToOne(() => Review, (review) => review.order)
   review!: Review | null;
+
+  @OneToOne(() => Payment, (payment) => payment.order)
+  payment!: Payment | null;
 
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt!: Date;

@@ -9,11 +9,20 @@ type TranslationKey =
   | 'bag.notFound'
   | 'bag.forbidden'
   | 'bag.unavailable'
+  | 'cart.empty'
+  | 'cart.forbidden'
+  | 'cart.itemNotFound'
+  | 'cart.mixedStore'
   | 'order.notFound'
   | 'order.quantityUnavailable'
   | 'order.notClaimable'
   | 'order.invalidQr'
   | 'order.forbiddenClaim'
+  | 'payment.forbidden'
+  | 'payment.orderNotPayable'
+  | 'payment.duplicate'
+  | 'payment.notFound'
+  | 'payment.notConfirmable'
   | 'review.forbidden'
   | 'review.orderNotClaimed'
   | 'review.duplicate'
@@ -27,11 +36,20 @@ const translations: Record<SupportedLanguage, Record<TranslationKey, string>> = 
     'bag.notFound': 'Surprise bag not found',
     'bag.forbidden': 'You cannot manage surprise bags for this store',
     'bag.unavailable': 'This surprise bag is no longer available',
+    'cart.empty': 'Cart is empty',
+    'cart.forbidden': 'You cannot access this cart',
+    'cart.itemNotFound': 'Cart item not found',
+    'cart.mixedStore': 'Cart contains items from another store',
     'order.notFound': 'Order not found',
     'order.quantityUnavailable': 'Requested quantity is not available',
     'order.notClaimable': 'Order cannot be claimed',
     'order.invalidQr': 'Invalid QR code',
     'order.forbiddenClaim': 'You cannot claim orders for this store',
+    'payment.forbidden': 'You cannot pay for this order',
+    'payment.orderNotPayable': 'This order cannot be paid',
+    'payment.duplicate': 'An active payment already exists for this order',
+    'payment.notFound': 'Payment not found',
+    'payment.notConfirmable': 'Payment cannot be confirmed',
     'review.forbidden': 'You cannot review this order',
     'review.orderNotClaimed': 'Order must be claimed before it can be reviewed',
     'review.duplicate': 'Order has already been reviewed',
@@ -44,11 +62,20 @@ const translations: Record<SupportedLanguage, Record<TranslationKey, string>> = 
     'bag.notFound': 'حقيبة المفاجآت غير موجودة',
     'bag.forbidden': 'لا يمكنك إدارة حقائب المفاجآت لهذا المتجر',
     'bag.unavailable': 'حقيبة المفاجآت لم تعد متاحة',
+    'cart.empty': 'السلة فارغة',
+    'cart.forbidden': 'لا يمكنك الوصول إلى هذه السلة',
+    'cart.itemNotFound': 'عنصر السلة غير موجود',
+    'cart.mixedStore': 'السلة تحتوي على منتجات من متجر آخر',
     'order.notFound': 'الطلب غير موجود',
     'order.quantityUnavailable': 'الكمية المطلوبة غير متاحة',
     'order.notClaimable': 'لا يمكن استلام هذا الطلب',
     'order.invalidQr': 'رمز الاستلام غير صحيح',
     'order.forbiddenClaim': 'لا يمكنك استلام طلبات هذا المتجر',
+    'payment.forbidden': 'لا يمكنك دفع هذا الطلب',
+    'payment.orderNotPayable': 'لا يمكن دفع هذا الطلب',
+    'payment.duplicate': 'يوجد دفع نشط بالفعل لهذا الطلب',
+    'payment.notFound': 'الدفع غير موجود',
+    'payment.notConfirmable': 'لا يمكن تأكيد هذا الدفع',
     'review.forbidden': 'لا يمكنك تقييم هذا الطلب',
     'review.orderNotClaimed': 'لا يمكن تقييم الطلب قبل استلامه',
     'review.duplicate': 'تم تقييم هذا الطلب من قبل',

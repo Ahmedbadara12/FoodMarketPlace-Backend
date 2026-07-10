@@ -59,6 +59,32 @@ export class UsersService {
     await this.usersRepository.update(id, { refreshTokenHash });
   }
 
+  async setPasswordResetToken(
+    id: string,
+    passwordResetTokenHash: string,
+    passwordResetExpiresAt: Date,
+  ): Promise<void> {
+    await this.usersRepository.update(id, { passwordResetTokenHash, passwordResetExpiresAt });
+  }
+
+  async findByPasswordResetToken(): Promise<User | null> {
+    return this.usersRepository
+      .createQueryBuilder('user')
+      .addSelect('user.passwordResetTokenHash')
+      .addSelect('user.passwordResetExpiresAt')
+      .where('user.passwordResetTokenHash IS NOT NULL')
+      .getOne();
+  }
+
+  async updatePasswordAndClearReset(id: string, password: string): Promise<void> {
+    await this.usersRepository.update(id, {
+      password,
+      refreshTokenHash: null,
+      passwordResetTokenHash: null,
+      passwordResetExpiresAt: null,
+    });
+  }
+
   async listUsers(): Promise<User[]> {
     return this.usersRepository.find({ order: { createdAt: 'DESC' } });
   }

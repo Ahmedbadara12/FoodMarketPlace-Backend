@@ -1,4 +1,5 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Language } from '../../common/decorators/language.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -12,6 +13,8 @@ import { UpdateMerchantStoreDto } from './dto/update-merchant-store.dto';
 import { MerchantStore } from './entities/merchant-store.entity';
 import { MerchantStoresService } from './merchant-stores.service';
 
+@ApiTags('merchant stores')
+@ApiBearerAuth()
 @Controller('merchant-stores')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(UserRole.MERCHANT, UserRole.ADMIN)
@@ -19,6 +22,7 @@ export class MerchantStoresController {
   constructor(private readonly merchantStoresService: MerchantStoresService) {}
 
   @Post()
+  @ApiOperation({ summary: 'Create an Egypt-based merchant store' })
   createStore(
     @CurrentUser() user: AuthenticatedUser,
     @Body() dto: CreateMerchantStoreDto,
@@ -27,11 +31,13 @@ export class MerchantStoresController {
   }
 
   @Get('mine')
+  @ApiOperation({ summary: 'List stores owned by the authenticated merchant' })
   listMyStores(@CurrentUser() user: AuthenticatedUser): Promise<MerchantStore[]> {
     return this.merchantStoresService.listMyStores(user);
   }
 
   @Get(':storeId')
+  @ApiOperation({ summary: 'Get one owned store, localized by Accept-Language' })
   getMyStore(
     @Param('storeId') storeId: string,
     @CurrentUser() user: AuthenticatedUser,
@@ -41,6 +47,7 @@ export class MerchantStoresController {
   }
 
   @Patch(':storeId')
+  @ApiOperation({ summary: 'Update an owned merchant store' })
   updateStore(
     @Param('storeId') storeId: string,
     @CurrentUser() user: AuthenticatedUser,
@@ -53,6 +60,7 @@ export class MerchantStoresController {
   }
 
   @Delete(':storeId')
+  @ApiOperation({ summary: 'Delete an owned merchant store before it has orders' })
   deleteStore(
     @Param('storeId') storeId: string,
     @CurrentUser() user: AuthenticatedUser,

@@ -5,6 +5,7 @@ export enum Permission {
   USERS_MANAGE = 'users:manage',
   STORES_MANAGE = 'stores:manage',
   ORDERS_MANAGE = 'orders:manage',
+  PAYMENTS_MANAGE = 'payments:manage',
   REVIEWS_CREATE = 'reviews:create',
 }
 

@@ -1,4 +1,5 @@
 import { Body, Controller, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Language } from '../../common/decorators/language.decorator';
 import { SupportedLanguage } from '../../common/i18n/i18n.service';
@@ -12,12 +13,15 @@ import { CreateOrderDto } from './dto/create-order.dto';
 import { Order } from './entities/order.entity';
 import { OrdersService } from './orders.service';
 
+@ApiTags('orders')
+@ApiBearerAuth()
 @Controller('orders')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
 
   @Post()
+  @ApiOperation({ summary: 'Consumer reserves a surprise bag and receives a pending payment' })
   @Roles(UserRole.CONSUMER)
   createOrder(
     @CurrentUser() user: AuthenticatedUser,
@@ -28,12 +32,14 @@ export class OrdersController {
   }
 
   @Get('mine')
+  @ApiOperation({ summary: 'List authenticated consumer orders' })
   @Roles(UserRole.CONSUMER)
   listMyOrders(@CurrentUser() user: AuthenticatedUser): Promise<Order[]> {
     return this.ordersService.listMyOrders(user);
   }
 
   @Patch(':orderId/claim')
+  @ApiOperation({ summary: 'Merchant claims a paid order using the QR secret' })
   @Roles(UserRole.MERCHANT, UserRole.ADMIN)
   claimOrder(
     @CurrentUser() user: AuthenticatedUser,

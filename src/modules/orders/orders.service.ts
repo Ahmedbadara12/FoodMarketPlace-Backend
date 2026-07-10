@@ -15,6 +15,9 @@ import { UserRole } from '../users/entities/user.entity';
 import { ClaimOrderDto } from './dto/claim-order.dto';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { Order, OrderStatus } from './entities/order.entity';
+import { Payment, PaymentProvider, PaymentStatus } from '../payments/entities/payment.entity';
+
+const ORDER_RESERVATION_MINUTES = 15;
 
 @Injectable()
 export class OrdersService {
@@ -63,11 +66,25 @@ export class OrdersService {
         storeId: bag.storeId,
         quantity: dto.quantity,
         totalAmount: this.calculateTotalAmount(bag.discountedPrice, dto.quantity),
-        status: OrderStatus.PAID,
+        status: OrderStatus.PENDING,
         qrCodeSecret: randomUUID(),
+        expiresAt: this.calculateExpiresAt(now),
       });
 
-      return manager.save(order);
+      const savedOrder = await manager.save(order);
+      const payment = manager.create(Payment, {
+        orderId: savedOrder.id,
+        consumerId: user.id,
+        provider: PaymentProvider.MANUAL,
+        status: PaymentStatus.PENDING,
+        amount: savedOrder.totalAmount,
+        currency: 'EGP',
+        metadata: null,
+      });
+
+      savedOrder.payment = await manager.save(payment);
+
+      return savedOrder;
     });
   }
 
@@ -125,5 +142,9 @@ export class OrdersService {
 
   private calculateTotalAmount(unitPrice: string, quantity: number): string {
     return (Number(unitPrice) * quantity).toFixed(2);
+  }
+
+  private calculateExpiresAt(now: Date): Date {
+    return new Date(now.getTime() + ORDER_RESERVATION_MINUTES * 60 * 1000);
   }
 }

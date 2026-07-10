@@ -1,8 +1,16 @@
 import { CallHandler, ExecutionContext, NotFoundException } from '@nestjs/common';
+import { DECORATORS } from '@nestjs/swagger/dist/constants';
 import { of } from 'rxjs';
 import { ApiExceptionFilter } from '../src/common/http/api-exception.filter';
 import { ApiResponseInterceptor } from '../src/common/http/api-response.interceptor';
 import { buildCorsOptions } from '../src/config/cors.config';
+import { AdminController } from '../src/modules/admin/admin.controller';
+import { AuthController } from '../src/modules/auth/auth.controller';
+import { CartsController } from '../src/modules/carts/carts.controller';
+import { MerchantStoresController } from '../src/modules/merchant-stores/merchant-stores.controller';
+import { OrdersController } from '../src/modules/orders/orders.controller';
+import { PaymentsController } from '../src/modules/payments/payments.controller';
+import { SurpriseBagsController } from '../src/modules/surprise-bags/surprise-bags.controller';
 
 describe('frontend API contract', () => {
   function httpContext(path = '/auth/me', language = 'en'): ExecutionContext {
@@ -77,5 +85,21 @@ describe('frontend API contract', () => {
     });
 
     expect(options.origin).toEqual(['https://admin.foodrescue.eg', 'https://app.foodrescue.eg']);
+  });
+
+  it('groups real API controllers by module in Swagger', () => {
+    const expectedTags = new Map<Function, string[]>([
+      [AuthController, ['auth']],
+      [CartsController, ['cart']],
+      [MerchantStoresController, ['merchant stores']],
+      [SurpriseBagsController, ['surprise bags']],
+      [OrdersController, ['orders']],
+      [PaymentsController, ['payments']],
+      [AdminController, ['admin']],
+    ]);
+
+    for (const [controller, tags] of expectedTags) {
+      expect(Reflect.getMetadata(DECORATORS.API_TAGS, controller)).toEqual(tags);
+    }
   });
 });

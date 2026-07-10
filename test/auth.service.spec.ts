@@ -3,6 +3,7 @@ import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { AuthService } from '../src/modules/auth/auth.service';
 import { RegisterDto } from '../src/modules/auth/dto/register.dto';
+import { NotificationsService } from '../src/modules/notifications/notifications.service';
 import { User, UserRole } from '../src/modules/users/entities/user.entity';
 import { UsersService } from '../src/modules/users/users.service';
 
@@ -20,8 +21,12 @@ describe('AuthService', () => {
     role: UserRole.MERCHANT,
     phoneNumber: '+201000000000',
     refreshTokenHash: null,
+    passwordResetTokenHash: null,
+    passwordResetExpiresAt: null,
     merchantStores: [],
+    carts: [],
     orders: [],
+    payments: [],
     reviews: [],
     createdAt: new Date('2026-07-10T10:00:00.000Z'),
     updatedAt: new Date('2026-07-10T10:00:00.000Z'),
@@ -43,6 +48,7 @@ describe('AuthService', () => {
     authService = new AuthService(
       usersService as unknown as UsersService,
       jwtService as unknown as JwtService,
+      {} as NotificationsService,
     );
     jest.resetAllMocks();
   });
