@@ -1,0 +1,91 @@
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { User, UserRole } from './entities/user.entity';
+
+export interface CreateUserInput {
+  name: string;
+  email: string;
+  password: string;
+  role: UserRole;
+  phoneNumber?: string | null;
+}
+
+export interface UpdateUserInput {
+  name?: string;
+  email?: string;
+  role?: UserRole;
+  phoneNumber?: string | null;
+}
+
+@Injectable()
+export class UsersService {
+  constructor(
+    @InjectRepository(User)
+    private readonly usersRepository: Repository<User>,
+  ) {}
+
+  async create(input: CreateUserInput): Promise<User> {
+    const user = this.usersRepository.create({
+      ...input,
+      email: input.email.toLowerCase(),
+      phoneNumber: input.phoneNumber ?? null,
+    });
+
+    return this.usersRepository.save(user);
+  }
+
+  async findByEmail(email: string): Promise<User | null> {
+    return this.usersRepository
+      .createQueryBuilder('user')
+      .addSelect('user.password')
+      .where('LOWER(user.email) = LOWER(:email)', { email })
+      .getOne();
+  }
+
+  async findById(id: string): Promise<User | null> {
+    return this.usersRepository.findOne({ where: { id } });
+  }
+
+  async findByIdWithRefreshToken(id: string): Promise<User | null> {
+    return this.usersRepository
+      .createQueryBuilder('user')
+      .addSelect('user.refreshTokenHash')
+      .where('user.id = :id', { id })
+      .getOne();
+  }
+
+  async setRefreshTokenHash(id: string, refreshTokenHash: string | null): Promise<void> {
+    await this.usersRepository.update(id, { refreshTokenHash });
+  }
+
+  async listUsers(): Promise<User[]> {
+    return this.usersRepository.find({ order: { createdAt: 'DESC' } });
+  }
+
+  async updateUser(id: string, input: UpdateUserInput): Promise<User> {
+    const user = await this.findById(id);
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    if (input.email && input.email.toLowerCase() !== user.email.toLowerCase()) {
+      const existingUser = await this.findByEmail(input.email);
+
+      if (existingUser && existingUser.id !== id) {
+        throw new ConflictException('Email is already registered');
+      }
+
+      user.email = input.email.toLowerCase();
+    }
+
+    Object.assign(user, {
+      name: input.name ?? user.name,
+      role: input.role ?? user.role,
+      phoneNumber: input.phoneNumber === undefined ? user.phoneNumber : input.phoneNumber,
+    });
+
+    return this.usersRepository.save(user);
+  }
+}

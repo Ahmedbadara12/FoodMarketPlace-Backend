@@ -19,6 +19,7 @@ describe('AuthService', () => {
     password: 'hashed-password',
     role: UserRole.MERCHANT,
     phoneNumber: '+201000000000',
+    refreshTokenHash: null,
     merchantStores: [],
     orders: [],
     reviews: [],
@@ -26,7 +27,7 @@ describe('AuthService', () => {
     updatedAt: new Date('2026-07-10T10:00:00.000Z'),
   };
 
-  let usersService: jest.Mocked<Pick<UsersService, 'create' | 'findByEmail'>>;
+  let usersService: jest.Mocked<Pick<UsersService, 'create' | 'findByEmail' | 'setRefreshTokenHash'>>;
   let jwtService: jest.Mocked<Pick<JwtService, 'signAsync'>>;
   let authService: AuthService;
 
@@ -34,12 +35,13 @@ describe('AuthService', () => {
     usersService = {
       create: jest.fn(),
       findByEmail: jest.fn(),
+      setRefreshTokenHash: jest.fn(),
     };
     jwtService = {
       signAsync: jest.fn(),
     };
     authService = new AuthService(
-      usersService as UsersService,
+      usersService as unknown as UsersService,
       jwtService as unknown as JwtService,
     );
     jest.resetAllMocks();
@@ -55,8 +57,11 @@ describe('AuthService', () => {
     };
     usersService.findByEmail.mockResolvedValue(null);
     usersService.create.mockResolvedValue(user);
-    jwtService.signAsync.mockResolvedValue('jwt-token');
-    jest.mocked(bcrypt.hash).mockResolvedValue('hashed-password' as never);
+    jwtService.signAsync.mockResolvedValueOnce('access-token').mockResolvedValueOnce('refresh-token');
+    jest
+      .mocked(bcrypt.hash)
+      .mockResolvedValueOnce('hashed-password' as never)
+      .mockResolvedValueOnce('hashed-refresh-token' as never);
 
     const result = await authService.register(dto);
 
@@ -73,8 +78,10 @@ describe('AuthService', () => {
       email: 'mona@example.com',
       role: UserRole.MERCHANT,
     });
+    expect(usersService.setRefreshTokenHash).toHaveBeenCalledWith('user-1', 'hashed-refresh-token');
     expect(result).toEqual({
-      accessToken: 'jwt-token',
+      accessToken: 'access-token',
+      refreshToken: 'refresh-token',
       user: {
         id: 'user-1',
         name: 'Mona Merchant',
@@ -100,12 +107,13 @@ describe('AuthService', () => {
 
   it('logs in with valid credentials and rejects invalid passwords', async () => {
     usersService.findByEmail.mockResolvedValue(user);
-    jwtService.signAsync.mockResolvedValue('jwt-token');
+    jwtService.signAsync.mockResolvedValueOnce('access-token').mockResolvedValueOnce('refresh-token');
+    jest.mocked(bcrypt.hash).mockResolvedValue('hashed-refresh-token' as never);
     jest.mocked(bcrypt.compare).mockResolvedValueOnce(true as never).mockResolvedValueOnce(false as never);
 
     await expect(
       authService.login({ email: 'mona@example.com', password: 'StrongPass123!' }),
-    ).resolves.toMatchObject({ accessToken: 'jwt-token' });
+    ).resolves.toMatchObject({ accessToken: 'access-token', refreshToken: 'refresh-token' });
 
     await expect(
       authService.login({ email: 'mona@example.com', password: 'wrong-password' }),

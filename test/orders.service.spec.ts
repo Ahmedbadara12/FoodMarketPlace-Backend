@@ -1,0 +1,172 @@
+import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
+import { DataSource, EntityManager, Repository } from 'typeorm';
+import { I18nService } from '../src/common/i18n/i18n.service';
+import { AuthenticatedUser } from '../src/modules/auth/interfaces/authenticated-user.interface';
+import { MerchantStore } from '../src/modules/merchant-stores/entities/merchant-store.entity';
+import { Order, OrderStatus } from '../src/modules/orders/entities/order.entity';
+import { OrdersService } from '../src/modules/orders/orders.service';
+import {
+  SurpriseBag,
+  SurpriseBagCategory,
+  SurpriseBagStatus,
+} from '../src/modules/surprise-bags/entities/surprise-bag.entity';
+import { UserRole } from '../src/modules/users/entities/user.entity';
+
+jest.mock('crypto', () => ({
+  randomUUID: jest.fn(() => 'qr-secret-1'),
+}));
+
+describe('OrdersService', () => {
+  const consumer: AuthenticatedUser = {
+    id: 'consumer-1',
+    email: 'consumer@example.com',
+    role: UserRole.CONSUMER,
+  };
+  const merchant: AuthenticatedUser = {
+    id: 'merchant-1',
+    email: 'merchant@example.com',
+    role: UserRole.MERCHANT,
+  };
+
+  let ordersRepository: {
+    find: jest.Mock;
+    findOne: jest.Mock;
+    save: jest.Mock;
+  };
+  let dataSource: {
+    transaction: jest.Mock;
+  };
+  let manager: {
+    findOne: jest.Mock;
+    create: jest.Mock;
+    save: jest.Mock;
+  };
+  let service: OrdersService;
+
+  beforeEach(() => {
+    ordersRepository = {
+      find: jest.fn(),
+      findOne: jest.fn(),
+      save: jest.fn(),
+    };
+    manager = {
+      findOne: jest.fn(),
+      create: jest.fn((entity, input) => ({ ...input })),
+      save: jest.fn(async (entity) => entity),
+    };
+    dataSource = {
+      transaction: jest.fn((callback) => callback(manager as unknown as EntityManager)),
+    };
+    service = new OrdersService(
+      ordersRepository as unknown as Repository<Order>,
+      dataSource as unknown as DataSource,
+      new I18nService(),
+    );
+  });
+
+  function activeBag(quantity = 3): SurpriseBag {
+    return {
+      id: 'bag-1',
+      storeId: 'store-1',
+      title: 'Lunch rescue box',
+      description: null,
+      category: SurpriseBagCategory.MEALS,
+      originalPrice: '200.00',
+      discountedPrice: '75.00',
+      availableQuantity: quantity,
+      status: SurpriseBagStatus.ACTIVE,
+      expirationTime: new Date('2026-07-10T21:00:00.000Z'),
+      createdAt: new Date('2026-07-10T10:00:00.000Z'),
+      orders: [],
+      store: {} as MerchantStore,
+    };
+  }
+
+  it('creates a paid order, decrements quantity, and generates a QR secret', async () => {
+    manager.findOne.mockResolvedValue(activeBag(3));
+
+    const order = await service.createOrder(
+      consumer,
+      { bagId: 'bag-1', quantity: 2 },
+      'en',
+      new Date('2026-07-10T12:00:00.000Z'),
+    );
+
+    expect(order).toMatchObject({
+      consumerId: 'consumer-1',
+      bagId: 'bag-1',
+      storeId: 'store-1',
+      quantity: 2,
+      totalAmount: '150.00',
+      status: OrderStatus.PAID,
+      qrCodeSecret: 'qr-secret-1',
+    });
+    expect(manager.save).toHaveBeenCalledWith(expect.objectContaining({ availableQuantity: 1 }));
+  });
+
+  it('marks a bag sold out when the last quantity is ordered', async () => {
+    manager.findOne.mockResolvedValue(activeBag(2));
+
+    await service.createOrder(
+      consumer,
+      { bagId: 'bag-1', quantity: 2 },
+      'en',
+      new Date('2026-07-10T12:00:00.000Z'),
+    );
+
+    expect(manager.save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        availableQuantity: 0,
+        status: SurpriseBagStatus.SOLD_OUT,
+      }),
+    );
+  });
+
+  it('returns Arabic errors for insufficient quantity', async () => {
+    manager.findOne.mockResolvedValue(activeBag(1));
+
+    await expect(
+      service.createOrder(
+        consumer,
+        { bagId: 'bag-1', quantity: 2 },
+        'ar',
+        new Date('2026-07-10T12:00:00.000Z'),
+      ),
+    ).rejects.toThrow(new BadRequestException('الكمية المطلوبة غير متاحة'));
+  });
+
+  it('claims a paid order when the merchant owns the store and QR secret matches', async () => {
+    ordersRepository.findOne.mockResolvedValue({
+      id: 'order-1',
+      status: OrderStatus.PAID,
+      qrCodeSecret: 'secret',
+      store: { userId: merchant.id },
+    });
+    ordersRepository.save.mockImplementation(async (order) => order as Order);
+
+    await expect(service.claimOrder(merchant, 'order-1', { qrCodeSecret: 'secret' }, 'en')).resolves.toMatchObject({
+      status: OrderStatus.CLAIMED,
+    });
+  });
+
+  it('rejects claiming another merchant order', async () => {
+    ordersRepository.findOne.mockResolvedValue({
+      id: 'order-1',
+      status: OrderStatus.PAID,
+      qrCodeSecret: 'secret',
+      store: { userId: 'other-merchant' },
+    });
+
+    await expect(
+      service.claimOrder(merchant, 'order-1', { qrCodeSecret: 'secret' }, 'en'),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+  });
+
+  it('returns not found for missing orders', async () => {
+    ordersRepository.findOne.mockResolvedValue(null);
+
+    await expect(
+      service.claimOrder(merchant, 'missing-order', { qrCodeSecret: 'secret' }, 'en'),
+    ).rejects.toBeInstanceOf(NotFoundException);
+  });
+});

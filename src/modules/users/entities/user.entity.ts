@@ -42,6 +42,9 @@ export class User {
   @Column({ type: 'varchar', length: 32, nullable: true })
   phoneNumber!: string | null;
 
+  @Column({ type: 'varchar', length: 255, nullable: true, select: false })
+  refreshTokenHash!: string | null;
+
   @OneToMany(() => MerchantStore, (store) => store.user)
   merchantStores!: MerchantStore[];
 

@@ -1,0 +1,839 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "operationId": "AuthDocsController_register",
+        "summary": "Register a consumer, merchant, or admin user",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthDocsController_login",
+        "summary": "Login and receive a JWT access token",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "operationId": "AuthDocsController_me",
+        "summary": "Return the authenticated user profile for frontend routing",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/merchant-stores": {
+      "post": {
+        "operationId": "MerchantStoresDocsController_createStore",
+        "summary": "Create an Egypt-based merchant store",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMerchantStoreDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "merchant stores"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/merchant-stores/mine": {
+      "get": {
+        "operationId": "MerchantStoresDocsController_listMyStores",
+        "summary": "List stores owned by the authenticated merchant",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "merchant stores"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/merchant-stores/{storeId}": {
+      "get": {
+        "operationId": "MerchantStoresDocsController_getMyStore",
+        "summary": "Get one owned store, localized by Accept-Language",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "merchant stores"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/merchant-stores/{storeId}/surprise-bags": {
+      "post": {
+        "operationId": "SurpriseBagsDocsController_createForStore",
+        "summary": "Create a surprise bag for an owned merchant store",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSurpriseBagDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "surprise bags"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "SurpriseBagsDocsController_listActiveForStore",
+        "summary": "List active surprise bags for a store",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "surprise bags"
+        ]
+      }
+    },
+    "/orders": {
+      "post": {
+        "operationId": "OrdersDocsController_createOrder",
+        "summary": "Consumer reserves a surprise bag and receives a QR secret",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "orders"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/orders/mine": {
+      "get": {
+        "operationId": "OrdersDocsController_listMyOrders",
+        "summary": "List authenticated consumer orders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "orders"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/orders/{orderId}/claim": {
+      "patch": {
+        "operationId": "OrdersDocsController_claimOrder",
+        "summary": "Merchant claims a paid order using the QR secret",
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClaimOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "orders"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/orders/{orderId}/review": {
+      "post": {
+        "operationId": "ReviewsDocsController_createReview",
+        "summary": "Consumer reviews a claimed order once",
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReviewDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "reviews"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/merchant-stores/{storeId}/reviews": {
+      "get": {
+        "operationId": "ReviewsDocsController_listForStore",
+        "summary": "List reviews for a merchant store",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "reviews"
+        ]
+      }
+    },
+    "/admin/dashboard": {
+      "get": {
+        "operationId": "AdminDocsController_getDashboard",
+        "summary": "Admin dashboard metrics for users, stores, bags, and orders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/stores": {
+      "get": {
+        "operationId": "AdminDocsController_listStores",
+        "summary": "Admin list of all merchant stores",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/stores/{storeId}": {
+      "patch": {
+        "operationId": "AdminDocsController_updateStore",
+        "summary": "Admin update a merchant store",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMerchantStoreDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "AdminDocsController_deleteStore",
+        "summary": "Admin delete a merchant store before it has orders",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/stores/{storeId}/verify": {
+      "patch": {
+        "operationId": "AdminDocsController_verifyStore",
+        "summary": "Admin verify a merchant store",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/discovery/bags": {
+      "get": {
+        "operationId": "DiscoveryDocsController_findNearbyBags",
+        "summary": "Find nearby active bags from verified stores for the mobile app",
+        "parameters": [
+          {
+            "name": "lat",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 22,
+              "maximum": 31.8,
+              "example": 30.0444,
+              "type": "number"
+            }
+          },
+          {
+            "name": "lng",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 24.7,
+              "maximum": 37,
+              "example": 31.2357,
+              "type": "number"
+            }
+          },
+          {
+            "name": "radiusKm",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 5,
+              "example": 5,
+              "type": "number"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "bakery",
+              "enum": [
+                "bakery",
+                "meals",
+                "vegetarian",
+                "desserts"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxPrice",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "pattern": "^\\d{1,8}(\\.\\d{2})$",
+              "example": "100.00",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "discovery"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Food Rescue Marketplace API",
+    "description": "Egypt-first surplus food marketplace backend APIs with Arabic and English support.",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Mona Merchant"
+          },
+          "email": {
+            "type": "string",
+            "example": "mona@example.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "StrongPass123!"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "consumer",
+              "merchant",
+              "admin"
+            ],
+            "example": "merchant"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "example": "+201000000000"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "password",
+          "role"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "mona@example.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "StrongPass123!"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "CreateMerchantStoreDto": {
+        "type": "object",
+        "properties": {
+          "storeName": {
+            "type": "string",
+            "example": "Zamalek Bakery"
+          },
+          "logoUrl": {
+            "type": "string",
+            "example": "https://cdn.example.com/stores/zamalek-bakery.png"
+          },
+          "latitude": {
+            "type": "number",
+            "example": 30.0444,
+            "minimum": 22,
+            "maximum": 31.8
+          },
+          "longitude": {
+            "type": "number",
+            "example": 31.2357,
+            "minimum": 24.7,
+            "maximum": 37
+          },
+          "address": {
+            "type": "string",
+            "example": "26 July Corridor, Zamalek, Cairo"
+          },
+          "pickupStart": {
+            "type": "string",
+            "example": "18:00",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "pickupEnd": {
+            "type": "string",
+            "example": "21:00",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          }
+        },
+        "required": [
+          "storeName",
+          "latitude",
+          "longitude",
+          "address",
+          "pickupStart",
+          "pickupEnd"
+        ]
+      },
+      "CreateSurpriseBagDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Evening bakery box"
+          },
+          "description": {
+            "type": "string",
+            "example": "A mixed box of fresh pastries and bread from today."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "bakery",
+              "meals",
+              "vegetarian",
+              "desserts"
+            ],
+            "example": "bakery"
+          },
+          "originalPrice": {
+            "type": "string",
+            "example": "180.00",
+            "pattern": "^\\d{1,8}(\\.\\d{2})$"
+          },
+          "discountedPrice": {
+            "type": "string",
+            "example": "75.00",
+            "pattern": "^\\d{1,8}(\\.\\d{2})$"
+          },
+          "availableQuantity": {
+            "type": "number",
+            "example": 4,
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "expirationTime": {
+            "type": "string",
+            "example": "2026-07-10T21:00:00.000Z"
+          }
+        },
+        "required": [
+          "title",
+          "category",
+          "originalPrice",
+          "discountedPrice",
+          "availableQuantity",
+          "expirationTime"
+        ]
+      },
+      "CreateOrderDto": {
+        "type": "object",
+        "properties": {
+          "bagId": {
+            "type": "string",
+            "example": "9b8f7fd4-1d8b-4f44-a870-7b3a096a6a5d"
+          },
+          "quantity": {
+            "type": "number",
+            "example": 2,
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "bagId",
+          "quantity"
+        ]
+      },
+      "ClaimOrderDto": {
+        "type": "object",
+        "properties": {
+          "qrCodeSecret": {
+            "type": "string",
+            "example": "qr-secret-from-order-response"
+          }
+        },
+        "required": [
+          "qrCodeSecret"
+        ]
+      },
+      "CreateReviewDto": {
+        "type": "object",
+        "properties": {
+          "rating": {
+            "type": "number",
+            "example": 5,
+            "minimum": 1,
+            "maximum": 5
+          },
+          "comment": {
+            "type": "string",
+            "example": "Great value and smooth pickup."
+          }
+        },
+        "required": [
+          "rating"
+        ]
+      },
+      "UpdateMerchantStoreDto": {
+        "type": "object",
+        "properties": {
+          "storeName": {
+            "type": "string",
+            "example": "Zamalek Bakery"
+          },
+          "logoUrl": {
+            "type": "object",
+            "example": "https://cdn.example.com/stores/zamalek-bakery.png"
+          },
+          "latitude": {
+            "type": "number",
+            "example": 30.0444,
+            "minimum": 22,
+            "maximum": 31.8
+          },
+          "longitude": {
+            "type": "number",
+            "example": 31.2357,
+            "minimum": 24.7,
+            "maximum": 37
+          },
+          "address": {
+            "type": "string",
+            "example": "26 July Corridor, Zamalek, Cairo"
+          },
+          "pickupStart": {
+            "type": "string",
+            "example": "18:00",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "pickupEnd": {
+            "type": "string",
+            "example": "21:00",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "isVerified": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      }
+    }
+  }
+}
