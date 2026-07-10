@@ -5,10 +5,14 @@ import {
   HttpException,
   HttpStatus,
 } from '@nestjs/common';
+import { SupportedLanguage } from '../i18n/i18n.service';
+import { resolveRequestLanguage } from '../i18n/language.resolver';
 
 interface HttpRequestLike {
   path?: string;
   url?: string;
+  query?: Record<string, unknown>;
+  headers?: Record<string, string | string[] | undefined>;
 }
 
 interface HttpResponseLike {
@@ -25,6 +29,7 @@ interface ErrorEnvelope {
   };
   meta: {
     path: string;
+    language: SupportedLanguage;
     timestamp: string;
   };
 }
@@ -39,15 +44,16 @@ export class ApiExceptionFilter implements ExceptionFilter {
       ? exception.getStatus()
       : HttpStatus.INTERNAL_SERVER_ERROR;
 
-    response.status(status).json(this.toEnvelope(exception, status, request.path ?? request.url ?? ''));
+    response.status(status).json(this.toEnvelope(exception, status, request));
   }
 
-  private toEnvelope(exception: unknown, status: number, path: string): ErrorEnvelope {
+  private toEnvelope(exception: unknown, status: number, request: HttpRequestLike): ErrorEnvelope {
     const exceptionResponse = exception instanceof HttpException
       ? exception.getResponse()
       : 'Internal server error';
     const message = this.resolveMessage(exceptionResponse);
     const details = this.resolveDetails(exceptionResponse);
+    const path = request.path ?? request.url ?? '';
 
     return {
       success: false,
@@ -58,6 +64,7 @@ export class ApiExceptionFilter implements ExceptionFilter {
       },
       meta: {
         path,
+        language: resolveRequestLanguage(request),
         timestamp: new Date().toISOString(),
       },
     };

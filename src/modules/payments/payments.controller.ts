@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Language } from '../../common/decorators/language.decorator';
 import { SupportedLanguage } from '../../common/i18n/i18n.service';
+import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { Permissions } from '../auth/decorators/permissions.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -14,17 +15,20 @@ import { UserRole } from '../users/entities/user.entity';
 import { ConfirmPaymentDto } from './dto/confirm-payment.dto';
 import { CreatePaymentDto } from './dto/create-payment.dto';
 import { Payment } from './entities/payment.entity';
+import { PaymobSession } from './paymob/interfaces/paymob-session.interface';
+import { PaymobWebhookPayload } from './paymob/interfaces/paymob-webhook-payload.interface';
 import { PaymentsService } from './payments.service';
 
 @ApiTags('payments')
-@ApiBearerAuth()
 @Controller('payments')
-@UseGuards(JwtAuthGuard, RolesGuard, PermissionsGuard)
 export class PaymentsController {
   constructor(private readonly paymentsService: PaymentsService) {}
 
   @Post()
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Consumer creates a provider payment for a pending order' })
+  @ApiEnvelopeCreated()
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.CONSUMER)
   createPayment(
     @CurrentUser() user: AuthenticatedUser,
@@ -35,14 +39,41 @@ export class PaymentsController {
   }
 
   @Get('mine')
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'List authenticated consumer payments' })
+  @ApiEnvelopeOk()
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.CONSUMER)
   listMyPayments(@CurrentUser() user: AuthenticatedUser): Promise<Payment[]> {
     return this.paymentsService.listMyPayments(user);
   }
 
+  @Post(':paymentId/paymob/session')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Create a Paymob checkout session for a pending payment' })
+  @ApiEnvelopeCreated()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.CONSUMER)
+  createPaymobSession(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('paymentId') paymentId: string,
+    @Language() language: SupportedLanguage,
+  ): Promise<PaymobSession> {
+    return this.paymentsService.createPaymobSession(user, paymentId, language);
+  }
+
+  @Post('webhooks/paymob')
+  @ApiOperation({ summary: 'Receive and verify Paymob transaction webhook' })
+  @ApiEnvelopeCreated()
+  handlePaymobWebhook(@Body() payload: PaymobWebhookPayload): Promise<{ success: true }> {
+    return this.paymentsService.handlePaymobWebhook(payload);
+  }
+
   @Patch(':paymentId/confirm')
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Admin confirms successful payment and marks the order paid' })
+  @ApiEnvelopeOk()
+  @UseGuards(JwtAuthGuard, RolesGuard, PermissionsGuard)
   @Roles(UserRole.ADMIN)
   @Permissions(Permission.PAYMENTS_MANAGE)
   confirmPayment(

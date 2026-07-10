@@ -1,9 +1,12 @@
 import { CallHandler, ExecutionContext, NotFoundException } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
 import { DECORATORS } from '@nestjs/swagger/dist/constants';
 import { of } from 'rxjs';
 import { ApiExceptionFilter } from '../src/common/http/api-exception.filter';
 import { ApiResponseInterceptor } from '../src/common/http/api-response.interceptor';
 import { buildCorsOptions } from '../src/config/cors.config';
+import { createSwaggerDocument } from '../src/config/swagger.config';
+import { DocsOnlyModule } from '../src/docs/docs-only.module';
 import { AdminController } from '../src/modules/admin/admin.controller';
 import { AuthController } from '../src/modules/auth/auth.controller';
 import { CartsController } from '../src/modules/carts/carts.controller';
@@ -13,7 +16,7 @@ import { PaymentsController } from '../src/modules/payments/payments.controller'
 import { SurpriseBagsController } from '../src/modules/surprise-bags/surprise-bags.controller';
 
 describe('frontend API contract', () => {
-  function httpContext(path = '/auth/me', language = 'en'): ExecutionContext {
+  function httpContext(path = '/auth/me', language = 'en', query: Record<string, string> = {}): ExecutionContext {
     const response = {
       status: jest.fn().mockReturnThis(),
       json: jest.fn(),
@@ -23,6 +26,7 @@ describe('frontend API contract', () => {
       switchToHttp: () => ({
         getRequest: () => ({
           path,
+          query,
           headers: {
             'accept-language': language,
           },
@@ -44,6 +48,7 @@ describe('frontend API contract', () => {
         data: { id: 'user-1' },
         meta: {
           path: '/auth/me',
+          language: 'en',
           timestamp: expect.any(String),
         },
       });
@@ -53,7 +58,7 @@ describe('frontend API contract', () => {
 
   it('wraps errors in a stable localized envelope', () => {
     const filter = new ApiExceptionFilter();
-    const context = httpContext('/merchant-stores/missing', 'ar');
+    const context = httpContext('/merchant-stores/missing', 'en', { lang: 'ar' });
     const response = context.switchToHttp().getResponse();
 
     filter.catch(new NotFoundException('المتجر غير موجود'), context);
@@ -67,9 +72,40 @@ describe('frontend API contract', () => {
       },
       meta: {
         path: '/merchant-stores/missing',
+        language: 'ar',
         timestamp: expect.any(String),
       },
     });
+  });
+
+  it('documents success responses with the same API envelope used at runtime', async () => {
+    const app = await NestFactory.create(DocsOnlyModule, { logger: false });
+    const document = createSwaggerDocument(app);
+
+    const loginCreatedResponse = document.paths['/auth/login']?.post?.responses?.['201'];
+    const schema = loginCreatedResponse && 'content' in loginCreatedResponse
+      ? loginCreatedResponse.content?.['application/json']?.schema
+      : undefined;
+
+    expect(schema).toMatchObject({
+      type: 'object',
+      required: ['success', 'data', 'meta'],
+      properties: {
+        success: { type: 'boolean', example: true },
+        data: { type: 'object' },
+        meta: {
+          type: 'object',
+          required: ['path', 'language', 'timestamp'],
+          properties: {
+            path: { type: 'string' },
+            language: { type: 'string', enum: ['en', 'ar'] },
+            timestamp: { type: 'string', format: 'date-time' },
+          },
+        },
+      },
+    });
+
+    await app.close();
   });
 
   it('allows Angular admin and Ionic mobile dev origins by default', () => {
@@ -101,5 +137,21 @@ describe('frontend API contract', () => {
     for (const [controller, tags] of expectedTags) {
       expect(Reflect.getMetadata(DECORATORS.API_TAGS, controller)).toEqual(tags);
     }
+  });
+
+  it('documents real API controller responses with the runtime envelope', () => {
+    const responses = Reflect.getMetadata(DECORATORS.API_RESPONSE, AuthController.prototype.login);
+
+    expect(responses?.['201']?.schema).toMatchObject({
+      required: ['success', 'data', 'meta'],
+      properties: {
+        meta: {
+          required: ['path', 'language', 'timestamp'],
+          properties: {
+            language: { enum: ['en', 'ar'] },
+          },
+        },
+      },
+    });
   });
 });

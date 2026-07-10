@@ -2,6 +2,7 @@ import { Body, Controller, Get, Post, Req, Res, UseGuards } from '@nestjs/common
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Request, Response } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { AuthService } from './auth.service';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { LoginDto } from './dto/login.dto';
@@ -26,12 +27,14 @@ export class AuthController {
 
   @Post('register')
   @ApiOperation({ summary: 'Register a consumer, merchant, or admin user' })
+  @ApiEnvelopeCreated()
   async register(@Body() dto: RegisterDto, @Res({ passthrough: true }) response: Response): Promise<AuthClientResponse> {
     return this.toClientResponse(await this.authService.register(dto), response);
   }
 
   @Post('login')
   @ApiOperation({ summary: 'Login and receive a JWT access token' })
+  @ApiEnvelopeCreated()
   async login(@Body() dto: LoginDto, @Res({ passthrough: true }) response: Response): Promise<AuthClientResponse> {
     return this.toClientResponse(await this.authService.login(dto), response);
   }
@@ -39,6 +42,7 @@ export class AuthController {
   @Post('refresh')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Rotate refresh cookie and return a new access token' })
+  @ApiEnvelopeCreated()
   @UseGuards(JwtAuthGuard)
   async refresh(
     @CurrentUser() user: AuthenticatedUser,
@@ -54,6 +58,7 @@ export class AuthController {
   @Post('logout')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Clear refresh token cookie and revoke stored refresh token' })
+  @ApiEnvelopeCreated()
   @UseGuards(JwtAuthGuard)
   async logout(
     @CurrentUser() user: AuthenticatedUser,
@@ -67,12 +72,14 @@ export class AuthController {
 
   @Post('forgot-password')
   @ApiOperation({ summary: 'Request a password reset notification without revealing account existence' })
+  @ApiEnvelopeCreated()
   forgotPassword(@Body() dto: ForgotPasswordDto): Promise<{ success: true }> {
     return this.authService.requestPasswordReset(dto);
   }
 
   @Post('reset-password')
   @ApiOperation({ summary: 'Reset password using a secure single-use reset token' })
+  @ApiEnvelopeCreated()
   resetPassword(@Body() dto: ResetPasswordDto): Promise<{ success: true }> {
     return this.authService.resetPassword(dto);
   }
@@ -80,6 +87,7 @@ export class AuthController {
   @Get('me')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Return the authenticated user profile for frontend routing' })
+  @ApiEnvelopeOk()
   @UseGuards(JwtAuthGuard)
   me(@CurrentUser() user: AuthenticatedUser): ReturnType<AuthService['me']> {
     return this.authService.me(user);

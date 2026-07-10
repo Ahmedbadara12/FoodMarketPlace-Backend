@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { resolveLanguage } from './language.resolver';
 
 export type SupportedLanguage = 'en' | 'ar';
 
@@ -86,13 +87,7 @@ const translations: Record<SupportedLanguage, Record<TranslationKey, string>> = 
 @Injectable()
 export class I18nService {
   resolveLanguage(acceptLanguageHeader: string | undefined): SupportedLanguage {
-    if (!acceptLanguageHeader) {
-      return 'en';
-    }
-
-    const preferredLanguage = acceptLanguageHeader.toLowerCase().split(',')[0]?.trim();
-
-    return preferredLanguage?.startsWith('ar') ? 'ar' : 'en';
+    return resolveLanguage(acceptLanguageHeader);
   }
 
   translate(key: TranslationKey, language: SupportedLanguage = 'en'): string {

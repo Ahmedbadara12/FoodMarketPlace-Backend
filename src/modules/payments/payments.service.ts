@@ -3,6 +3,8 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -11,7 +13,10 @@ import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interfa
 import { Order, OrderStatus } from '../orders/entities/order.entity';
 import { ConfirmPaymentDto } from './dto/confirm-payment.dto';
 import { CreatePaymentDto } from './dto/create-payment.dto';
-import { Payment, PaymentStatus } from './entities/payment.entity';
+import { Payment, PaymentProvider, PaymentStatus } from './entities/payment.entity';
+import { PaymobSession } from './paymob/interfaces/paymob-session.interface';
+import { PaymobWebhookPayload } from './paymob/interfaces/paymob-webhook-payload.interface';
+import { PaymobService } from './paymob/paymob.service';
 
 @Injectable()
 export class PaymentsService {
@@ -21,6 +26,8 @@ export class PaymentsService {
     @InjectRepository(Order)
     private readonly ordersRepository: Repository<Order>,
     private readonly i18n: I18nService,
+    @Optional()
+    private readonly paymobService?: PaymobService,
   ) {}
 
   async createPayment(
@@ -96,5 +103,94 @@ export class PaymentsService {
     await this.ordersRepository.save(payment.order);
 
     return this.paymentsRepository.save(payment);
+  }
+
+  async createPaymobSession(
+    user: AuthenticatedUser,
+    paymentId: string,
+    language: SupportedLanguage = 'en',
+  ): Promise<PaymobSession> {
+    const payment = await this.paymentsRepository.findOne({
+      where: { id: paymentId },
+      relations: { order: true },
+    });
+
+    if (!payment) {
+      throw new NotFoundException(this.i18n.translate('payment.notFound', language));
+    }
+
+    if (payment.consumerId !== user.id && payment.order.consumerId !== user.id) {
+      throw new ForbiddenException(this.i18n.translate('payment.forbidden', language));
+    }
+
+    if (payment.status !== PaymentStatus.PENDING || payment.order.status !== OrderStatus.PENDING) {
+      throw new BadRequestException(this.i18n.translate('payment.notConfirmable', language));
+    }
+
+    const session = await this.getPaymobService().createCheckoutSession(payment, payment.order);
+    payment.provider = PaymentProvider.PAYMOB;
+    payment.providerReference = String(session.paymobOrderId);
+    payment.metadata = {
+      ...(payment.metadata ?? {}),
+      paymobOrderId: session.paymobOrderId,
+      paymobIframeId: this.getPaymobIframeIdFromCheckoutUrl(session.checkoutUrl),
+    };
+
+    await this.paymentsRepository.save(payment);
+
+    return session;
+  }
+
+  async handlePaymobWebhook(payload: PaymobWebhookPayload): Promise<{ success: true }> {
+    const obj = payload.obj;
+
+    if (!obj || !this.getPaymobService().verifyWebhookHmac(obj, payload.hmac)) {
+      throw new UnauthorizedException('Invalid Paymob webhook signature');
+    }
+
+    const paymobOrderId = obj.order?.id;
+    if (!paymobOrderId) {
+      throw new BadRequestException('Missing Paymob order id');
+    }
+
+    const payment = await this.paymentsRepository.findOne({
+      where: { providerReference: String(paymobOrderId) },
+      relations: { order: true },
+    });
+
+    if (!payment) {
+      throw new NotFoundException(this.i18n.translate('payment.notFound', 'en'));
+    }
+
+    if (obj.success === true || obj.success === 'true') {
+      payment.status = PaymentStatus.PAID;
+      payment.providerReference = String(obj.id ?? paymobOrderId);
+      payment.order.status = OrderStatus.PAID;
+      payment.order.expiresAt = null;
+      await this.ordersRepository.save(payment.order);
+    } else if (obj.pending === false || obj.pending === 'false') {
+      payment.status = PaymentStatus.FAILED;
+    }
+
+    payment.metadata = {
+      ...(payment.metadata ?? {}),
+      paymobTransactionId: obj.id,
+      paymobWebhook: obj,
+    };
+    await this.paymentsRepository.save(payment);
+
+    return { success: true };
+  }
+
+  private getPaymobService(): PaymobService {
+    if (!this.paymobService) {
+      throw new BadRequestException('Paymob service is not available');
+    }
+
+    return this.paymobService;
+  }
+
+  private getPaymobIframeIdFromCheckoutUrl(checkoutUrl: string): string {
+    return checkoutUrl.split('/iframes/')[1]?.split('?')[0] ?? '';
   }
 }

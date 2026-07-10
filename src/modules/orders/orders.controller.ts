@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Language } from '../../common/decorators/language.decorator';
 import { SupportedLanguage } from '../../common/i18n/i18n.service';
+import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -22,6 +23,7 @@ export class OrdersController {
 
   @Post()
   @ApiOperation({ summary: 'Consumer reserves a surprise bag and receives a pending payment' })
+  @ApiEnvelopeCreated()
   @Roles(UserRole.CONSUMER)
   createOrder(
     @CurrentUser() user: AuthenticatedUser,
@@ -33,6 +35,7 @@ export class OrdersController {
 
   @Get('mine')
   @ApiOperation({ summary: 'List authenticated consumer orders' })
+  @ApiEnvelopeOk()
   @Roles(UserRole.CONSUMER)
   listMyOrders(@CurrentUser() user: AuthenticatedUser): Promise<Order[]> {
     return this.ordersService.listMyOrders(user);
@@ -40,6 +43,7 @@ export class OrdersController {
 
   @Patch(':orderId/claim')
   @ApiOperation({ summary: 'Merchant claims a paid order using the QR secret' })
+  @ApiEnvelopeOk()
   @Roles(UserRole.MERCHANT, UserRole.ADMIN)
   claimOrder(
     @CurrentUser() user: AuthenticatedUser,

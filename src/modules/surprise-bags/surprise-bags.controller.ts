@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Language } from '../../common/decorators/language.decorator';
 import { SupportedLanguage } from '../../common/i18n/i18n.service';
+import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -20,6 +21,7 @@ export class SurpriseBagsController {
   @Post()
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create a surprise bag for an owned merchant store' })
+  @ApiEnvelopeCreated()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.MERCHANT, UserRole.ADMIN)
   createForStore(
@@ -33,6 +35,7 @@ export class SurpriseBagsController {
 
   @Get()
   @ApiOperation({ summary: 'List active surprise bags for a store' })
+  @ApiEnvelopeOk()
   listActiveForStore(@Param('storeId') storeId: string): Promise<SurpriseBag[]> {
     return this.surpriseBagsService.listActiveForStore(storeId);
   }

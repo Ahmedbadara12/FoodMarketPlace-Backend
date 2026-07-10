@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Language } from '../../common/decorators/language.decorator';
 import { SupportedLanguage } from '../../common/i18n/i18n.service';
+import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -20,6 +21,7 @@ export class ReviewsController {
   @Post('orders/:orderId/review')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Consumer reviews a claimed order once' })
+  @ApiEnvelopeCreated()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.CONSUMER)
   createReview(
@@ -33,6 +35,7 @@ export class ReviewsController {
 
   @Get('merchant-stores/:storeId/reviews')
   @ApiOperation({ summary: 'List reviews for a merchant store' })
+  @ApiEnvelopeOk()
   listForStore(@Param('storeId') storeId: string): Promise<Review[]> {
     return this.reviewsService.listForStore(storeId);
   }

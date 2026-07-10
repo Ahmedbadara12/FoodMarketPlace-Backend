@@ -1,5 +1,6 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../common/swagger/api-envelope.decorator';
 import { LoginDto } from '../modules/auth/dto/login.dto';
 import { RegisterDto } from '../modules/auth/dto/register.dto';
 import { ForgotPasswordDto } from '../modules/auth/dto/forgot-password.dto';
@@ -22,33 +23,40 @@ import { CreateSurpriseBagDto } from '../modules/surprise-bags/dto/create-surpri
 export class AuthDocsController {
   @Post('register')
   @ApiOperation({ summary: 'Register a consumer, merchant, or admin user' })
+  @ApiEnvelopeCreated()
   register(@Body() _dto: RegisterDto): void {}
 
   @Post('login')
   @ApiOperation({ summary: 'Login and receive a JWT access token' })
+  @ApiEnvelopeCreated()
   login(@Body() _dto: LoginDto): void {}
 
   @Get('me')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Return the authenticated user profile for frontend routing' })
+  @ApiEnvelopeOk()
   me(): void {}
 
   @Post('refresh')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Rotate refresh cookie and return a new access token' })
+  @ApiEnvelopeCreated()
   refresh(): void {}
 
   @Post('logout')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Clear refresh token cookie and revoke stored refresh token' })
+  @ApiEnvelopeCreated()
   logout(): void {}
 
   @Post('forgot-password')
   @ApiOperation({ summary: 'Request a password reset notification without revealing account existence' })
+  @ApiEnvelopeCreated()
   forgotPassword(@Body() _dto: ForgotPasswordDto): void {}
 
   @Post('reset-password')
   @ApiOperation({ summary: 'Reset password using a secure single-use reset token' })
+  @ApiEnvelopeCreated()
   resetPassword(@Body() _dto: ResetPasswordDto): void {}
 }
 
@@ -58,26 +66,32 @@ export class AuthDocsController {
 export class CartsDocsController {
   @Get()
   @ApiOperation({ summary: 'Get or create the authenticated consumer cart' })
+  @ApiEnvelopeOk()
   getCart(): void {}
 
   @Post('items')
   @ApiOperation({ summary: 'Add a surprise bag to the single-store cart' })
+  @ApiEnvelopeCreated()
   addItem(@Body() _dto: AddCartItemDto): void {}
 
   @Patch('items/:itemId')
   @ApiOperation({ summary: 'Update cart item quantity' })
+  @ApiEnvelopeOk()
   updateItem(@Param('itemId') _itemId: string, @Body() _dto: UpdateCartItemDto): void {}
 
   @Delete('items/:itemId')
   @ApiOperation({ summary: 'Remove a cart item' })
+  @ApiEnvelopeOk()
   removeItem(@Param('itemId') _itemId: string): void {}
 
   @Delete()
   @ApiOperation({ summary: 'Clear the authenticated consumer cart' })
+  @ApiEnvelopeOk()
   clearCart(): void {}
 
   @Post('checkout')
   @ApiOperation({ summary: 'Checkout cart into pending orders and payments' })
+  @ApiEnvelopeCreated()
   checkout(): void {}
 }
 
@@ -87,14 +101,17 @@ export class CartsDocsController {
 export class MerchantStoresDocsController {
   @Post()
   @ApiOperation({ summary: 'Create an Egypt-based merchant store' })
+  @ApiEnvelopeCreated()
   createStore(@Body() _dto: CreateMerchantStoreDto): void {}
 
   @Get('mine')
   @ApiOperation({ summary: 'List stores owned by the authenticated merchant' })
+  @ApiEnvelopeOk()
   listMyStores(): void {}
 
   @Get(':storeId')
   @ApiOperation({ summary: 'Get one owned store, localized by Accept-Language' })
+  @ApiEnvelopeOk()
   getMyStore(@Param('storeId') _storeId: string): void {}
 }
 
@@ -104,6 +121,7 @@ export class SurpriseBagsDocsController {
   @Post()
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create a surprise bag for an owned merchant store' })
+  @ApiEnvelopeCreated()
   createForStore(
     @Param('storeId') _storeId: string,
     @Body() _dto: CreateSurpriseBagDto,
@@ -111,6 +129,7 @@ export class SurpriseBagsDocsController {
 
   @Get()
   @ApiOperation({ summary: 'List active surprise bags for a store' })
+  @ApiEnvelopeOk()
   listActiveForStore(@Param('storeId') _storeId: string): void {}
 }
 
@@ -119,6 +138,7 @@ export class SurpriseBagsDocsController {
 export class DiscoveryDocsController {
   @Get('bags')
   @ApiOperation({ summary: 'Find nearby active bags from verified stores for the mobile app' })
+  @ApiEnvelopeOk()
   findNearbyBags(@Query() _query: DiscoverBagsQueryDto): void {}
 }
 
@@ -128,14 +148,17 @@ export class DiscoveryDocsController {
 export class OrdersDocsController {
   @Post()
   @ApiOperation({ summary: 'Consumer reserves a surprise bag and receives a pending payment' })
+  @ApiEnvelopeCreated()
   createOrder(@Body() _dto: CreateOrderDto): void {}
 
   @Get('mine')
   @ApiOperation({ summary: 'List authenticated consumer orders' })
+  @ApiEnvelopeOk()
   listMyOrders(): void {}
 
   @Patch(':orderId/claim')
   @ApiOperation({ summary: 'Merchant claims a paid order using the QR secret' })
+  @ApiEnvelopeOk()
   claimOrder(@Param('orderId') _orderId: string, @Body() _dto: ClaimOrderDto): void {}
 }
 
@@ -145,18 +168,31 @@ export class OrdersDocsController {
 export class PaymentsDocsController {
   @Post()
   @ApiOperation({ summary: 'Consumer creates a provider payment for a pending order' })
+  @ApiEnvelopeCreated()
   createPayment(@Body() _dto: CreatePaymentDto): void {}
 
   @Get('mine')
   @ApiOperation({ summary: 'List authenticated consumer payments' })
+  @ApiEnvelopeOk()
   listMyPayments(): void {}
 
   @Patch(':paymentId/confirm')
   @ApiOperation({ summary: 'Admin confirms successful payment and marks the order paid' })
+  @ApiEnvelopeOk()
   confirmPayment(
     @Param('paymentId') _paymentId: string,
     @Body() _dto: ConfirmPaymentDto,
   ): void {}
+
+  @Post(':paymentId/paymob/session')
+  @ApiOperation({ summary: 'Create a Paymob checkout session for a pending payment' })
+  @ApiEnvelopeCreated()
+  createPaymobSession(@Param('paymentId') _paymentId: string): void {}
+
+  @Post('webhooks/paymob')
+  @ApiOperation({ summary: 'Receive and verify Paymob transaction webhook' })
+  @ApiEnvelopeCreated()
+  handlePaymobWebhook(@Body() _payload: unknown): void {}
 }
 
 @ApiTags('reviews')
@@ -165,10 +201,12 @@ export class ReviewsDocsController {
   @Post('orders/:orderId/review')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Consumer reviews a claimed order once' })
+  @ApiEnvelopeCreated()
   createReview(@Param('orderId') _orderId: string, @Body() _dto: CreateReviewDto): void {}
 
   @Get('merchant-stores/:storeId/reviews')
   @ApiOperation({ summary: 'List reviews for a merchant store' })
+  @ApiEnvelopeOk()
   listForStore(@Param('storeId') _storeId: string): void {}
 }
 
@@ -178,22 +216,27 @@ export class ReviewsDocsController {
 export class AdminDocsController {
   @Get('dashboard')
   @ApiOperation({ summary: 'Admin dashboard metrics for users, stores, bags, and orders' })
+  @ApiEnvelopeOk()
   getDashboard(): void {}
 
   @Get('stores')
   @ApiOperation({ summary: 'Admin list of all merchant stores' })
+  @ApiEnvelopeOk()
   listStores(): void {}
 
   @Patch('stores/:storeId')
   @ApiOperation({ summary: 'Admin update a merchant store' })
+  @ApiEnvelopeOk()
   updateStore(@Param('storeId') _storeId: string, @Body() _dto: UpdateMerchantStoreDto): void {}
 
   @Patch('stores/:storeId/verify')
   @ApiOperation({ summary: 'Admin verify a merchant store' })
+  @ApiEnvelopeOk()
   verifyStore(@Param('storeId') _storeId: string): void {}
 
   @Delete('stores/:storeId')
   @ApiOperation({ summary: 'Admin delete a merchant store before it has orders' })
+  @ApiEnvelopeOk()
   deleteStore(@Param('storeId') _storeId: string): void {}
 }
 
@@ -203,9 +246,11 @@ export class AdminDocsController {
 export class UsersDocsController {
   @Get()
   @ApiOperation({ summary: 'Admin list users' })
+  @ApiEnvelopeOk()
   listUsers(): void {}
 
   @Patch(':userId')
   @ApiOperation({ summary: 'Admin update user profile, role, or phone number' })
+  @ApiEnvelopeOk()
   updateUser(@Param('userId') _userId: string, @Body() _dto: UpdateUserDto): void {}
 }

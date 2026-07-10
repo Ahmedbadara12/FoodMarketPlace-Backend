@@ -1,5 +1,6 @@
 import { Body, Controller, Get, Param, Patch, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { Permissions } from '../auth/decorators/permissions.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { PermissionsGuard } from '../auth/guards/permissions.guard';
@@ -18,6 +19,7 @@ export class UsersController {
   @Get()
   @Permissions(Permission.USERS_READ)
   @ApiOperation({ summary: 'Admin list users' })
+  @ApiEnvelopeOk()
   listUsers(): Promise<User[]> {
     return this.usersService.listUsers();
   }
@@ -25,6 +27,7 @@ export class UsersController {
   @Patch(':userId')
   @Permissions(Permission.USERS_MANAGE)
   @ApiOperation({ summary: 'Admin update user profile, role, or phone number' })
+  @ApiEnvelopeOk()
   updateUser(@Param('userId') userId: string, @Body() dto: UpdateUserDto): Promise<User> {
     return this.usersService.updateUser(userId, dto);
   }

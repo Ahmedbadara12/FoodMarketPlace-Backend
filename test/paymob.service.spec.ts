@@ -25,7 +25,9 @@ describe('Paymob payment flow', () => {
     findOne: jest.Mock;
     save: jest.Mock;
   };
-  let configService: jest.Mocked<Pick<ConfigService, 'get'>>;
+  let configService: {
+    get: jest.Mock;
+  };
   let fetchMock: jest.Mock;
   let paymobService: PaymobService;
   let paymentsService: PaymentsService;

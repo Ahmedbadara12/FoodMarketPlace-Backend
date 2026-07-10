@@ -2,6 +2,7 @@ import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@n
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Language } from '../../common/decorators/language.decorator';
+import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -23,6 +24,7 @@ export class MerchantStoresController {
 
   @Post()
   @ApiOperation({ summary: 'Create an Egypt-based merchant store' })
+  @ApiEnvelopeCreated()
   createStore(
     @CurrentUser() user: AuthenticatedUser,
     @Body() dto: CreateMerchantStoreDto,
@@ -32,12 +34,14 @@ export class MerchantStoresController {
 
   @Get('mine')
   @ApiOperation({ summary: 'List stores owned by the authenticated merchant' })
+  @ApiEnvelopeOk()
   listMyStores(@CurrentUser() user: AuthenticatedUser): Promise<MerchantStore[]> {
     return this.merchantStoresService.listMyStores(user);
   }
 
   @Get(':storeId')
   @ApiOperation({ summary: 'Get one owned store, localized by Accept-Language' })
+  @ApiEnvelopeOk()
   getMyStore(
     @Param('storeId') storeId: string,
     @CurrentUser() user: AuthenticatedUser,
@@ -48,6 +52,7 @@ export class MerchantStoresController {
 
   @Patch(':storeId')
   @ApiOperation({ summary: 'Update an owned merchant store' })
+  @ApiEnvelopeOk()
   updateStore(
     @Param('storeId') storeId: string,
     @CurrentUser() user: AuthenticatedUser,
@@ -61,6 +66,7 @@ export class MerchantStoresController {
 
   @Delete(':storeId')
   @ApiOperation({ summary: 'Delete an owned merchant store before it has orders' })
+  @ApiEnvelopeOk()
   deleteStore(
     @Param('storeId') storeId: string,
     @CurrentUser() user: AuthenticatedUser,

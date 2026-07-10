@@ -2,6 +2,7 @@ import { Body, Controller, Delete, Get, Param, Patch, UseGuards } from '@nestjs/
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Language } from '../../common/decorators/language.decorator';
 import { SupportedLanguage } from '../../common/i18n/i18n.service';
+import { ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -25,18 +26,21 @@ export class AdminController {
 
   @Get('dashboard')
   @ApiOperation({ summary: 'Admin dashboard metrics for users, stores, bags, and orders' })
+  @ApiEnvelopeOk()
   getDashboard(): Promise<AdminDashboardSummary> {
     return this.dashboardService.getSummary();
   }
 
   @Get('stores')
   @ApiOperation({ summary: 'Admin list of all merchant stores' })
+  @ApiEnvelopeOk()
   listStores(): Promise<MerchantStore[]> {
     return this.merchantStoresService.listAllStores();
   }
 
   @Patch('stores/:storeId')
   @ApiOperation({ summary: 'Admin update a merchant store' })
+  @ApiEnvelopeOk()
   updateStore(
     @Param('storeId') storeId: string,
     @Body() dto: UpdateMerchantStoreDto,
@@ -47,6 +51,7 @@ export class AdminController {
 
   @Patch('stores/:storeId/verify')
   @ApiOperation({ summary: 'Admin verify a merchant store' })
+  @ApiEnvelopeOk()
   verifyStore(
     @Param('storeId') storeId: string,
     @Language() language: SupportedLanguage,
@@ -56,6 +61,7 @@ export class AdminController {
 
   @Delete('stores/:storeId')
   @ApiOperation({ summary: 'Admin delete a merchant store before it has orders' })
+  @ApiEnvelopeOk()
   deleteStore(
     @Param('storeId') storeId: string,
     @Language() language: SupportedLanguage,
