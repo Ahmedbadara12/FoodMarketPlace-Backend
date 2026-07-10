@@ -17,6 +17,9 @@ type TranslationKey =
   | 'category.notFound'
   | 'category.forbidden'
   | 'category.deleteBlocked'
+  | 'category.itemDeleteBlocked'
+  | 'item.notFound'
+  | 'item.forbidden'
   | 'order.notFound'
   | 'order.quantityUnavailable'
   | 'order.notClaimable'
@@ -47,6 +50,9 @@ const translations: Record<SupportedLanguage, Record<TranslationKey, string>> = 
     'category.notFound': 'Category not found',
     'category.forbidden': 'You cannot manage categories for this store',
     'category.deleteBlocked': 'Category has active surprise bags. Reassign or expire them first',
+    'category.itemDeleteBlocked': 'Category has active items. Reassign or deactivate them first',
+    'item.notFound': 'Item not found',
+    'item.forbidden': 'You cannot manage items for this store',
     'order.notFound': 'Order not found',
     'order.quantityUnavailable': 'Requested quantity is not available',
     'order.notClaimable': 'Order cannot be claimed',
@@ -76,6 +82,9 @@ const translations: Record<SupportedLanguage, Record<TranslationKey, string>> = 
     'category.notFound': 'الفئة غير موجودة',
     'category.forbidden': 'لا يمكنك إدارة فئات هذا المتجر',
     'category.deleteBlocked': 'تحتوي الفئة على حقائب مفاجآت نشطة. أعد تعيينها أو أنهها أولاً',
+    'category.itemDeleteBlocked': 'تحتوي الفئة على عناصر نشطة. أعد تعيينها أو عطّلها أولاً',
+    'item.notFound': 'العنصر غير موجود',
+    'item.forbidden': 'لا يمكنك إدارة عناصر هذا المتجر',
     'order.notFound': 'الطلب غير موجود',
     'order.quantityUnavailable': 'الكمية المطلوبة غير متاحة',
     'order.notClaimable': 'لا يمكن استلام هذا الطلب',

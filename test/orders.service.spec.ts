@@ -87,6 +87,7 @@ describe('OrdersService', () => {
       description: null,
       imageUrl: null,
       categoryId: 'category-1',
+      itemId: null,
       originalPrice: '200.00',
       discountedPrice: '75.00',
       availableQuantity: quantity,
@@ -96,6 +97,7 @@ describe('OrdersService', () => {
       orders: [],
       store: {} as MerchantStore,
       category: undefined as never,
+      item: null,
     };
   }
 

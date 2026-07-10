@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { I18nService, SupportedLanguage } from '../../common/i18n/i18n.service';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
 import { Category } from '../categories/entities/category.entity';
+import { FoodItem } from '../food-items/entities/food-item.entity';
 import { MerchantStore } from '../merchant-stores/entities/merchant-store.entity';
 import { UserRole } from '../users/entities/user.entity';
 import { CreateSurpriseBagDto } from './dto/create-surprise-bag.dto';
@@ -18,6 +19,8 @@ export class SurpriseBagsService {
     private readonly storesRepository: Repository<MerchantStore>,
     @InjectRepository(Category)
     private readonly categoriesRepository: Repository<Category>,
+    @InjectRepository(FoodItem)
+    private readonly itemsRepository: Repository<FoodItem>,
     private readonly i18n: I18nService,
   ) {}
 
@@ -45,9 +48,25 @@ export class SurpriseBagsService {
       throw new NotFoundException(this.i18n.translate('category.notFound', language));
     }
 
+    if (dto.itemId) {
+      const item = await this.itemsRepository.findOne({
+        where: {
+          id: dto.itemId,
+          storeId,
+          categoryId: dto.categoryId,
+          isActive: true,
+        },
+      });
+
+      if (!item) {
+        throw new NotFoundException(this.i18n.translate('item.notFound', language));
+      }
+    }
+
     const bag = this.bagsRepository.create({
       storeId,
       categoryId: dto.categoryId,
+      itemId: dto.itemId ?? null,
       title: dto.title,
       description: dto.description ?? null,
       imageUrl: dto.imageUrl ?? null,
@@ -67,7 +86,7 @@ export class SurpriseBagsService {
         storeId,
         status: SurpriseBagStatus.ACTIVE,
       },
-      relations: { category: true },
+      relations: { category: true, item: true },
       order: {
         expirationTime: 'ASC',
       },

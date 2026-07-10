@@ -2290,6 +2290,8 @@
                                   "imageUrl",
                                   "categoryId",
                                   "category",
+                                  "itemId",
+                                  "item",
                                   "originalPrice",
                                   "discountedPrice",
                                   "availableQuantity",
@@ -2346,6 +2348,98 @@
                                       "createdAt": {
                                         "type": "string",
                                         "example": "2026-07-10T09:30:00.000Z",
+                                        "format": "date-time"
+                                      }
+                                    }
+                                  },
+                                  "itemId": {
+                                    "type": "string",
+                                    "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                                  },
+                                  "item": {
+                                    "type": "object",
+                                    "required": [
+                                      "id",
+                                      "storeId",
+                                      "categoryId",
+                                      "name",
+                                      "description",
+                                      "imageUrl",
+                                      "basePrice",
+                                      "isActive",
+                                      "category",
+                                      "createdAt",
+                                      "updatedAt"
+                                    ],
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                                      },
+                                      "storeId": {
+                                        "type": "string",
+                                        "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                      },
+                                      "categoryId": {
+                                        "type": "string",
+                                        "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                      },
+                                      "name": {
+                                        "type": "string",
+                                        "example": "Croissant box"
+                                      },
+                                      "description": {
+                                        "type": "string",
+                                        "example": "Fresh croissants and danish pastries from today."
+                                      },
+                                      "imageUrl": {
+                                        "type": "string",
+                                        "example": "/uploads/croissant-box.webp"
+                                      },
+                                      "basePrice": {
+                                        "type": "string",
+                                        "example": "120.00"
+                                      },
+                                      "isActive": {
+                                        "type": "boolean",
+                                        "example": true
+                                      },
+                                      "category": {
+                                        "type": "object",
+                                        "required": [
+                                          "id",
+                                          "storeId",
+                                          "name",
+                                          "createdAt"
+                                        ],
+                                        "properties": {
+                                          "id": {
+                                            "type": "string",
+                                            "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                          },
+                                          "storeId": {
+                                            "type": "string",
+                                            "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                          },
+                                          "name": {
+                                            "type": "string",
+                                            "example": "Bakery & Pastries"
+                                          },
+                                          "createdAt": {
+                                            "type": "string",
+                                            "example": "2026-07-10T09:30:00.000Z",
+                                            "format": "date-time"
+                                          }
+                                        }
+                                      },
+                                      "createdAt": {
+                                        "type": "string",
+                                        "example": "2026-07-10T10:00:00.000Z",
+                                        "format": "date-time"
+                                      },
+                                      "updatedAt": {
+                                        "type": "string",
+                                        "example": "2026-07-10T10:00:00.000Z",
                                         "format": "date-time"
                                       }
                                     }
@@ -2436,6 +2530,25 @@
                             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
                             "name": "Bakery & Pastries",
                             "createdAt": "2026-07-10T09:30:00.000Z"
+                          },
+                          "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                          "item": {
+                            "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                            "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                            "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                            "name": "Croissant box",
+                            "description": "Fresh croissants and danish pastries from today.",
+                            "imageUrl": "/uploads/croissant-box.webp",
+                            "basePrice": "120.00",
+                            "isActive": true,
+                            "category": {
+                              "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                              "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                              "name": "Bakery & Pastries",
+                              "createdAt": "2026-07-10T09:30:00.000Z"
+                            },
+                            "createdAt": "2026-07-10T10:00:00.000Z",
+                            "updatedAt": "2026-07-10T10:00:00.000Z"
                           },
                           "originalPrice": "180.00",
                           "discountedPrice": "75.00",
@@ -2700,6 +2813,8 @@
                                   "imageUrl",
                                   "categoryId",
                                   "category",
+                                  "itemId",
+                                  "item",
                                   "originalPrice",
                                   "discountedPrice",
                                   "availableQuantity",
@@ -2756,6 +2871,98 @@
                                       "createdAt": {
                                         "type": "string",
                                         "example": "2026-07-10T09:30:00.000Z",
+                                        "format": "date-time"
+                                      }
+                                    }
+                                  },
+                                  "itemId": {
+                                    "type": "string",
+                                    "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                                  },
+                                  "item": {
+                                    "type": "object",
+                                    "required": [
+                                      "id",
+                                      "storeId",
+                                      "categoryId",
+                                      "name",
+                                      "description",
+                                      "imageUrl",
+                                      "basePrice",
+                                      "isActive",
+                                      "category",
+                                      "createdAt",
+                                      "updatedAt"
+                                    ],
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                                      },
+                                      "storeId": {
+                                        "type": "string",
+                                        "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                      },
+                                      "categoryId": {
+                                        "type": "string",
+                                        "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                      },
+                                      "name": {
+                                        "type": "string",
+                                        "example": "Croissant box"
+                                      },
+                                      "description": {
+                                        "type": "string",
+                                        "example": "Fresh croissants and danish pastries from today."
+                                      },
+                                      "imageUrl": {
+                                        "type": "string",
+                                        "example": "/uploads/croissant-box.webp"
+                                      },
+                                      "basePrice": {
+                                        "type": "string",
+                                        "example": "120.00"
+                                      },
+                                      "isActive": {
+                                        "type": "boolean",
+                                        "example": true
+                                      },
+                                      "category": {
+                                        "type": "object",
+                                        "required": [
+                                          "id",
+                                          "storeId",
+                                          "name",
+                                          "createdAt"
+                                        ],
+                                        "properties": {
+                                          "id": {
+                                            "type": "string",
+                                            "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                          },
+                                          "storeId": {
+                                            "type": "string",
+                                            "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                          },
+                                          "name": {
+                                            "type": "string",
+                                            "example": "Bakery & Pastries"
+                                          },
+                                          "createdAt": {
+                                            "type": "string",
+                                            "example": "2026-07-10T09:30:00.000Z",
+                                            "format": "date-time"
+                                          }
+                                        }
+                                      },
+                                      "createdAt": {
+                                        "type": "string",
+                                        "example": "2026-07-10T10:00:00.000Z",
+                                        "format": "date-time"
+                                      },
+                                      "updatedAt": {
+                                        "type": "string",
+                                        "example": "2026-07-10T10:00:00.000Z",
                                         "format": "date-time"
                                       }
                                     }
@@ -2846,6 +3053,25 @@
                             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
                             "name": "Bakery & Pastries",
                             "createdAt": "2026-07-10T09:30:00.000Z"
+                          },
+                          "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                          "item": {
+                            "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                            "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                            "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                            "name": "Croissant box",
+                            "description": "Fresh croissants and danish pastries from today.",
+                            "imageUrl": "/uploads/croissant-box.webp",
+                            "basePrice": "120.00",
+                            "isActive": true,
+                            "category": {
+                              "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                              "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                              "name": "Bakery & Pastries",
+                              "createdAt": "2026-07-10T09:30:00.000Z"
+                            },
+                            "createdAt": "2026-07-10T10:00:00.000Z",
+                            "updatedAt": "2026-07-10T10:00:00.000Z"
                           },
                           "originalPrice": "180.00",
                           "discountedPrice": "75.00",
@@ -2995,6 +3221,8 @@
                                   "imageUrl",
                                   "categoryId",
                                   "category",
+                                  "itemId",
+                                  "item",
                                   "originalPrice",
                                   "discountedPrice",
                                   "availableQuantity",
@@ -3051,6 +3279,98 @@
                                       "createdAt": {
                                         "type": "string",
                                         "example": "2026-07-10T09:30:00.000Z",
+                                        "format": "date-time"
+                                      }
+                                    }
+                                  },
+                                  "itemId": {
+                                    "type": "string",
+                                    "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                                  },
+                                  "item": {
+                                    "type": "object",
+                                    "required": [
+                                      "id",
+                                      "storeId",
+                                      "categoryId",
+                                      "name",
+                                      "description",
+                                      "imageUrl",
+                                      "basePrice",
+                                      "isActive",
+                                      "category",
+                                      "createdAt",
+                                      "updatedAt"
+                                    ],
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                                      },
+                                      "storeId": {
+                                        "type": "string",
+                                        "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                      },
+                                      "categoryId": {
+                                        "type": "string",
+                                        "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                      },
+                                      "name": {
+                                        "type": "string",
+                                        "example": "Croissant box"
+                                      },
+                                      "description": {
+                                        "type": "string",
+                                        "example": "Fresh croissants and danish pastries from today."
+                                      },
+                                      "imageUrl": {
+                                        "type": "string",
+                                        "example": "/uploads/croissant-box.webp"
+                                      },
+                                      "basePrice": {
+                                        "type": "string",
+                                        "example": "120.00"
+                                      },
+                                      "isActive": {
+                                        "type": "boolean",
+                                        "example": true
+                                      },
+                                      "category": {
+                                        "type": "object",
+                                        "required": [
+                                          "id",
+                                          "storeId",
+                                          "name",
+                                          "createdAt"
+                                        ],
+                                        "properties": {
+                                          "id": {
+                                            "type": "string",
+                                            "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                          },
+                                          "storeId": {
+                                            "type": "string",
+                                            "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                          },
+                                          "name": {
+                                            "type": "string",
+                                            "example": "Bakery & Pastries"
+                                          },
+                                          "createdAt": {
+                                            "type": "string",
+                                            "example": "2026-07-10T09:30:00.000Z",
+                                            "format": "date-time"
+                                          }
+                                        }
+                                      },
+                                      "createdAt": {
+                                        "type": "string",
+                                        "example": "2026-07-10T10:00:00.000Z",
+                                        "format": "date-time"
+                                      },
+                                      "updatedAt": {
+                                        "type": "string",
+                                        "example": "2026-07-10T10:00:00.000Z",
                                         "format": "date-time"
                                       }
                                     }
@@ -3141,6 +3461,25 @@
                             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
                             "name": "Bakery & Pastries",
                             "createdAt": "2026-07-10T09:30:00.000Z"
+                          },
+                          "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                          "item": {
+                            "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                            "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                            "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                            "name": "Croissant box",
+                            "description": "Fresh croissants and danish pastries from today.",
+                            "imageUrl": "/uploads/croissant-box.webp",
+                            "basePrice": "120.00",
+                            "isActive": true,
+                            "category": {
+                              "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                              "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                              "name": "Bakery & Pastries",
+                              "createdAt": "2026-07-10T09:30:00.000Z"
+                            },
+                            "createdAt": "2026-07-10T10:00:00.000Z",
+                            "updatedAt": "2026-07-10T10:00:00.000Z"
                           },
                           "originalPrice": "180.00",
                           "discountedPrice": "75.00",
@@ -4126,6 +4465,958 @@
         ]
       }
     },
+    "/merchant-stores/{storeId}/items": {
+      "post": {
+        "operationId": "FoodItemsDocsController_createItem",
+        "summary": "Create a categorized merchant catalog item",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFoodItemDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "storeId",
+                        "categoryId",
+                        "name",
+                        "description",
+                        "imageUrl",
+                        "basePrice",
+                        "isActive",
+                        "category",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "categoryId": {
+                          "type": "string",
+                          "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Croissant box"
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "Fresh croissants and danish pastries from today."
+                        },
+                        "imageUrl": {
+                          "type": "string",
+                          "example": "/uploads/croissant-box.webp"
+                        },
+                        "basePrice": {
+                          "type": "string",
+                          "example": "120.00"
+                        },
+                        "isActive": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "category": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "storeId",
+                            "name",
+                            "createdAt"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                            },
+                            "storeId": {
+                              "type": "string",
+                              "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "Bakery & Pastries"
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "example": "2026-07-10T09:30:00.000Z",
+                              "format": "date-time"
+                            }
+                          }
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                    "name": "Croissant box",
+                    "description": "Fresh croissants and danish pastries from today.",
+                    "imageUrl": "/uploads/croissant-box.webp",
+                    "basePrice": "120.00",
+                    "isActive": true,
+                    "category": {
+                      "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "name": "Bakery & Pastries",
+                      "createdAt": "2026-07-10T09:30:00.000Z"
+                    },
+                    "createdAt": "2026-07-10T10:00:00.000Z",
+                    "updatedAt": "2026-07-10T10:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "items"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "FoodItemsDocsController_listItems",
+        "summary": "List merchant catalog items for a store",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "storeId",
+                          "categoryId",
+                          "name",
+                          "description",
+                          "imageUrl",
+                          "basePrice",
+                          "isActive",
+                          "category",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                          },
+                          "storeId": {
+                            "type": "string",
+                            "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                          },
+                          "categoryId": {
+                            "type": "string",
+                            "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Croissant box"
+                          },
+                          "description": {
+                            "type": "string",
+                            "example": "Fresh croissants and danish pastries from today."
+                          },
+                          "imageUrl": {
+                            "type": "string",
+                            "example": "/uploads/croissant-box.webp"
+                          },
+                          "basePrice": {
+                            "type": "string",
+                            "example": "120.00"
+                          },
+                          "isActive": {
+                            "type": "boolean",
+                            "example": true
+                          },
+                          "category": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "storeId",
+                              "name",
+                              "createdAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                              },
+                              "storeId": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Bakery & Pastries"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T09:30:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2026-07-10T10:00:00.000Z",
+                            "format": "date-time"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "example": "2026-07-10T10:00:00.000Z",
+                            "format": "date-time"
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                      "name": "Croissant box",
+                      "description": "Fresh croissants and danish pastries from today.",
+                      "imageUrl": "/uploads/croissant-box.webp",
+                      "basePrice": "120.00",
+                      "isActive": true,
+                      "category": {
+                        "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                        "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "name": "Bakery & Pastries",
+                        "createdAt": "2026-07-10T09:30:00.000Z"
+                      },
+                      "createdAt": "2026-07-10T10:00:00.000Z",
+                      "updatedAt": "2026-07-10T10:00:00.000Z"
+                    }
+                  ],
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "items"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/merchant-stores/{storeId}/items/{itemId}": {
+      "get": {
+        "operationId": "FoodItemsDocsController_getItem",
+        "summary": "Get one merchant catalog item",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "itemId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "storeId",
+                        "categoryId",
+                        "name",
+                        "description",
+                        "imageUrl",
+                        "basePrice",
+                        "isActive",
+                        "category",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "categoryId": {
+                          "type": "string",
+                          "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Croissant box"
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "Fresh croissants and danish pastries from today."
+                        },
+                        "imageUrl": {
+                          "type": "string",
+                          "example": "/uploads/croissant-box.webp"
+                        },
+                        "basePrice": {
+                          "type": "string",
+                          "example": "120.00"
+                        },
+                        "isActive": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "category": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "storeId",
+                            "name",
+                            "createdAt"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                            },
+                            "storeId": {
+                              "type": "string",
+                              "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "Bakery & Pastries"
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "example": "2026-07-10T09:30:00.000Z",
+                              "format": "date-time"
+                            }
+                          }
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                    "name": "Croissant box",
+                    "description": "Fresh croissants and danish pastries from today.",
+                    "imageUrl": "/uploads/croissant-box.webp",
+                    "basePrice": "120.00",
+                    "isActive": true,
+                    "category": {
+                      "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "name": "Bakery & Pastries",
+                      "createdAt": "2026-07-10T09:30:00.000Z"
+                    },
+                    "createdAt": "2026-07-10T10:00:00.000Z",
+                    "updatedAt": "2026-07-10T10:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items/9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "items"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "FoodItemsDocsController_updateItem",
+        "summary": "Update a merchant catalog item",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "itemId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateFoodItemDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "storeId",
+                        "categoryId",
+                        "name",
+                        "description",
+                        "imageUrl",
+                        "basePrice",
+                        "isActive",
+                        "category",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "categoryId": {
+                          "type": "string",
+                          "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Updated croissant box"
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "Fresh croissants and danish pastries from today."
+                        },
+                        "imageUrl": {
+                          "type": "string",
+                          "example": "/uploads/croissant-box.webp"
+                        },
+                        "basePrice": {
+                          "type": "string",
+                          "example": "120.00"
+                        },
+                        "isActive": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "category": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "storeId",
+                            "name",
+                            "createdAt"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                            },
+                            "storeId": {
+                              "type": "string",
+                              "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "Bakery & Pastries"
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "example": "2026-07-10T09:30:00.000Z",
+                              "format": "date-time"
+                            }
+                          }
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                    "name": "Updated croissant box",
+                    "description": "Fresh croissants and danish pastries from today.",
+                    "imageUrl": "/uploads/croissant-box.webp",
+                    "basePrice": "120.00",
+                    "isActive": true,
+                    "category": {
+                      "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "name": "Bakery & Pastries",
+                      "createdAt": "2026-07-10T09:30:00.000Z"
+                    },
+                    "createdAt": "2026-07-10T10:00:00.000Z",
+                    "updatedAt": "2026-07-10T10:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items/9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "items"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "FoodItemsDocsController_deleteItem",
+        "summary": "Deactivate a merchant catalog item",
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "itemId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
+                  },
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items/9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "items"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/merchant-stores": {
       "post": {
         "operationId": "MerchantStoresDocsController_createStore",
@@ -4699,6 +5990,8 @@
                         "imageUrl",
                         "categoryId",
                         "category",
+                        "itemId",
+                        "item",
                         "originalPrice",
                         "discountedPrice",
                         "availableQuantity",
@@ -4755,6 +6048,98 @@
                             "createdAt": {
                               "type": "string",
                               "example": "2026-07-10T09:30:00.000Z",
+                              "format": "date-time"
+                            }
+                          }
+                        },
+                        "itemId": {
+                          "type": "string",
+                          "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                        },
+                        "item": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "storeId",
+                            "categoryId",
+                            "name",
+                            "description",
+                            "imageUrl",
+                            "basePrice",
+                            "isActive",
+                            "category",
+                            "createdAt",
+                            "updatedAt"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                            },
+                            "storeId": {
+                              "type": "string",
+                              "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                            },
+                            "categoryId": {
+                              "type": "string",
+                              "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "Croissant box"
+                            },
+                            "description": {
+                              "type": "string",
+                              "example": "Fresh croissants and danish pastries from today."
+                            },
+                            "imageUrl": {
+                              "type": "string",
+                              "example": "/uploads/croissant-box.webp"
+                            },
+                            "basePrice": {
+                              "type": "string",
+                              "example": "120.00"
+                            },
+                            "isActive": {
+                              "type": "boolean",
+                              "example": true
+                            },
+                            "category": {
+                              "type": "object",
+                              "required": [
+                                "id",
+                                "storeId",
+                                "name",
+                                "createdAt"
+                              ],
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                },
+                                "storeId": {
+                                  "type": "string",
+                                  "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "example": "Bakery & Pastries"
+                                },
+                                "createdAt": {
+                                  "type": "string",
+                                  "example": "2026-07-10T09:30:00.000Z",
+                                  "format": "date-time"
+                                }
+                              }
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "example": "2026-07-10T10:00:00.000Z",
+                              "format": "date-time"
+                            },
+                            "updatedAt": {
+                              "type": "string",
+                              "example": "2026-07-10T10:00:00.000Z",
                               "format": "date-time"
                             }
                           }
@@ -4829,6 +6214,25 @@
                       "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
                       "name": "Bakery & Pastries",
                       "createdAt": "2026-07-10T09:30:00.000Z"
+                    },
+                    "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                    "item": {
+                      "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                      "name": "Croissant box",
+                      "description": "Fresh croissants and danish pastries from today.",
+                      "imageUrl": "/uploads/croissant-box.webp",
+                      "basePrice": "120.00",
+                      "isActive": true,
+                      "category": {
+                        "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                        "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "name": "Bakery & Pastries",
+                        "createdAt": "2026-07-10T09:30:00.000Z"
+                      },
+                      "createdAt": "2026-07-10T10:00:00.000Z",
+                      "updatedAt": "2026-07-10T10:00:00.000Z"
                     },
                     "originalPrice": "180.00",
                     "discountedPrice": "75.00",
@@ -4911,6 +6315,8 @@
                           "imageUrl",
                           "categoryId",
                           "category",
+                          "itemId",
+                          "item",
                           "originalPrice",
                           "discountedPrice",
                           "availableQuantity",
@@ -4967,6 +6373,98 @@
                               "createdAt": {
                                 "type": "string",
                                 "example": "2026-07-10T09:30:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          },
+                          "itemId": {
+                            "type": "string",
+                            "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                          },
+                          "item": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "storeId",
+                              "categoryId",
+                              "name",
+                              "description",
+                              "imageUrl",
+                              "basePrice",
+                              "isActive",
+                              "category",
+                              "createdAt",
+                              "updatedAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                              },
+                              "storeId": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "categoryId": {
+                                "type": "string",
+                                "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Croissant box"
+                              },
+                              "description": {
+                                "type": "string",
+                                "example": "Fresh croissants and danish pastries from today."
+                              },
+                              "imageUrl": {
+                                "type": "string",
+                                "example": "/uploads/croissant-box.webp"
+                              },
+                              "basePrice": {
+                                "type": "string",
+                                "example": "120.00"
+                              },
+                              "isActive": {
+                                "type": "boolean",
+                                "example": true
+                              },
+                              "category": {
+                                "type": "object",
+                                "required": [
+                                  "id",
+                                  "storeId",
+                                  "name",
+                                  "createdAt"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                  },
+                                  "storeId": {
+                                    "type": "string",
+                                    "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "example": "Bakery & Pastries"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "example": "2026-07-10T09:30:00.000Z",
+                                    "format": "date-time"
+                                  }
+                                }
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T10:00:00.000Z",
+                                "format": "date-time"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "example": "2026-07-10T10:00:00.000Z",
                                 "format": "date-time"
                               }
                             }
@@ -5043,6 +6541,25 @@
                         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
                         "name": "Bakery & Pastries",
                         "createdAt": "2026-07-10T09:30:00.000Z"
+                      },
+                      "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                      "item": {
+                        "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                        "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                        "name": "Croissant box",
+                        "description": "Fresh croissants and danish pastries from today.",
+                        "imageUrl": "/uploads/croissant-box.webp",
+                        "basePrice": "120.00",
+                        "isActive": true,
+                        "category": {
+                          "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                          "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                          "name": "Bakery & Pastries",
+                          "createdAt": "2026-07-10T09:30:00.000Z"
+                        },
+                        "createdAt": "2026-07-10T10:00:00.000Z",
+                        "updatedAt": "2026-07-10T10:00:00.000Z"
                       },
                       "originalPrice": "180.00",
                       "discountedPrice": "75.00",
@@ -5341,6 +6858,8 @@
                               "imageUrl",
                               "categoryId",
                               "category",
+                              "itemId",
+                              "item",
                               "originalPrice",
                               "discountedPrice",
                               "availableQuantity",
@@ -5397,6 +6916,98 @@
                                   "createdAt": {
                                     "type": "string",
                                     "example": "2026-07-10T09:30:00.000Z",
+                                    "format": "date-time"
+                                  }
+                                }
+                              },
+                              "itemId": {
+                                "type": "string",
+                                "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                              },
+                              "item": {
+                                "type": "object",
+                                "required": [
+                                  "id",
+                                  "storeId",
+                                  "categoryId",
+                                  "name",
+                                  "description",
+                                  "imageUrl",
+                                  "basePrice",
+                                  "isActive",
+                                  "category",
+                                  "createdAt",
+                                  "updatedAt"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                                  },
+                                  "storeId": {
+                                    "type": "string",
+                                    "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                  },
+                                  "categoryId": {
+                                    "type": "string",
+                                    "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "example": "Croissant box"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "example": "Fresh croissants and danish pastries from today."
+                                  },
+                                  "imageUrl": {
+                                    "type": "string",
+                                    "example": "/uploads/croissant-box.webp"
+                                  },
+                                  "basePrice": {
+                                    "type": "string",
+                                    "example": "120.00"
+                                  },
+                                  "isActive": {
+                                    "type": "boolean",
+                                    "example": true
+                                  },
+                                  "category": {
+                                    "type": "object",
+                                    "required": [
+                                      "id",
+                                      "storeId",
+                                      "name",
+                                      "createdAt"
+                                    ],
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                      },
+                                      "storeId": {
+                                        "type": "string",
+                                        "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                      },
+                                      "name": {
+                                        "type": "string",
+                                        "example": "Bakery & Pastries"
+                                      },
+                                      "createdAt": {
+                                        "type": "string",
+                                        "example": "2026-07-10T09:30:00.000Z",
+                                        "format": "date-time"
+                                      }
+                                    }
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "example": "2026-07-10T10:00:00.000Z",
+                                    "format": "date-time"
+                                  },
+                                  "updatedAt": {
+                                    "type": "string",
+                                    "example": "2026-07-10T10:00:00.000Z",
                                     "format": "date-time"
                                   }
                                 }
@@ -5549,6 +7160,25 @@
                           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
                           "name": "Bakery & Pastries",
                           "createdAt": "2026-07-10T09:30:00.000Z"
+                        },
+                        "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                        "item": {
+                          "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                          "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                          "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                          "name": "Croissant box",
+                          "description": "Fresh croissants and danish pastries from today.",
+                          "imageUrl": "/uploads/croissant-box.webp",
+                          "basePrice": "120.00",
+                          "isActive": true,
+                          "category": {
+                            "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                            "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                            "name": "Bakery & Pastries",
+                            "createdAt": "2026-07-10T09:30:00.000Z"
+                          },
+                          "createdAt": "2026-07-10T10:00:00.000Z",
+                          "updatedAt": "2026-07-10T10:00:00.000Z"
                         },
                         "originalPrice": "180.00",
                         "discountedPrice": "75.00",
@@ -8245,6 +9875,8 @@
                           "imageUrl",
                           "categoryId",
                           "category",
+                          "itemId",
+                          "item",
                           "originalPrice",
                           "discountedPrice",
                           "availableQuantity",
@@ -8303,6 +9935,98 @@
                               "createdAt": {
                                 "type": "string",
                                 "example": "2026-07-10T09:30:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          },
+                          "itemId": {
+                            "type": "string",
+                            "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                          },
+                          "item": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "storeId",
+                              "categoryId",
+                              "name",
+                              "description",
+                              "imageUrl",
+                              "basePrice",
+                              "isActive",
+                              "category",
+                              "createdAt",
+                              "updatedAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
+                              },
+                              "storeId": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "categoryId": {
+                                "type": "string",
+                                "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Croissant box"
+                              },
+                              "description": {
+                                "type": "string",
+                                "example": "Fresh croissants and danish pastries from today."
+                              },
+                              "imageUrl": {
+                                "type": "string",
+                                "example": "/uploads/croissant-box.webp"
+                              },
+                              "basePrice": {
+                                "type": "string",
+                                "example": "120.00"
+                              },
+                              "isActive": {
+                                "type": "boolean",
+                                "example": true
+                              },
+                              "category": {
+                                "type": "object",
+                                "required": [
+                                  "id",
+                                  "storeId",
+                                  "name",
+                                  "createdAt"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+                                  },
+                                  "storeId": {
+                                    "type": "string",
+                                    "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "example": "Bakery & Pastries"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "example": "2026-07-10T09:30:00.000Z",
+                                    "format": "date-time"
+                                  }
+                                }
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T10:00:00.000Z",
+                                "format": "date-time"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "example": "2026-07-10T10:00:00.000Z",
                                 "format": "date-time"
                               }
                             }
@@ -8446,6 +10170,25 @@
                         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
                         "name": "Bakery & Pastries",
                         "createdAt": "2026-07-10T09:30:00.000Z"
+                      },
+                      "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                      "item": {
+                        "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                        "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                        "name": "Croissant box",
+                        "description": "Fresh croissants and danish pastries from today.",
+                        "imageUrl": "/uploads/croissant-box.webp",
+                        "basePrice": "120.00",
+                        "isActive": true,
+                        "category": {
+                          "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                          "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                          "name": "Bakery & Pastries",
+                          "createdAt": "2026-07-10T09:30:00.000Z"
+                        },
+                        "createdAt": "2026-07-10T10:00:00.000Z",
+                        "updatedAt": "2026-07-10T10:00:00.000Z"
                       },
                       "originalPrice": "180.00",
                       "discountedPrice": "75.00",
@@ -8659,6 +10402,67 @@
           "name"
         ]
       },
+      "CreateFoodItemDto": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string",
+            "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+          },
+          "name": {
+            "type": "string",
+            "example": "Croissant box"
+          },
+          "description": {
+            "type": "string",
+            "example": "Fresh croissants and danish pastries from today."
+          },
+          "imageUrl": {
+            "type": "string",
+            "example": "/uploads/croissant-box.webp"
+          },
+          "basePrice": {
+            "type": "string",
+            "example": "120.00",
+            "pattern": "^\\d{1,8}(\\.\\d{2})$"
+          }
+        },
+        "required": [
+          "categoryId",
+          "name",
+          "basePrice"
+        ]
+      },
+      "UpdateFoodItemDto": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string",
+            "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+          },
+          "name": {
+            "type": "string",
+            "example": "Croissant box"
+          },
+          "description": {
+            "type": "string",
+            "example": "Fresh croissants and danish pastries from today."
+          },
+          "imageUrl": {
+            "type": "string",
+            "example": "/uploads/croissant-box.webp"
+          },
+          "basePrice": {
+            "type": "string",
+            "example": "120.00",
+            "pattern": "^\\d{1,8}(\\.\\d{2})$"
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
       "CreateMerchantStoreDto": {
         "type": "object",
         "properties": {
@@ -8724,6 +10528,10 @@
           "categoryId": {
             "type": "string",
             "example": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8"
+          },
+          "itemId": {
+            "type": "string",
+            "example": "9fe8e803-e116-48b2-a66f-6e1f199fa111"
           },
           "originalPrice": {
             "type": "string",

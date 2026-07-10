@@ -41,4 +41,21 @@ describe('egyptSeedData', () => {
       ]),
     );
   });
+
+  it('includes categorized merchant catalog items for demo dashboards', () => {
+    expect(egyptSeedData.foodItems).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          storeName: 'Zamalek Bakery',
+          categoryName: 'Bakery & Pastries',
+          name: 'Evening bakery box',
+        }),
+        expect.objectContaining({
+          storeName: 'Dokki Meals',
+          categoryName: 'Ready Meals',
+          name: 'Lunch rescue meal',
+        }),
+      ]),
+    );
+  });
 });

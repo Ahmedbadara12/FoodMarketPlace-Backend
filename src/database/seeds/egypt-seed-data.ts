@@ -79,6 +79,32 @@ export const egyptSeedData = {
       name: 'Groceries & Dairy',
     },
   ],
+  foodItems: [
+    {
+      storeName: 'Zamalek Bakery',
+      categoryName: 'Bakery & Pastries',
+      name: 'Evening bakery box',
+      description: 'Mixed pastries, baladi bread, and sweet bakes from today.',
+      imageUrl: null,
+      basePrice: '180.00',
+    },
+    {
+      storeName: 'Dokki Meals',
+      categoryName: 'Ready Meals',
+      name: 'Lunch rescue meal',
+      description: 'Fresh cooked meal box with rice, vegetables, and protein.',
+      imageUrl: null,
+      basePrice: '220.00',
+    },
+    {
+      storeName: 'Dokki Meals',
+      categoryName: 'Ready Meals',
+      name: 'Vegetarian dinner box',
+      description: 'Vegetarian Egyptian comfort food packed for pickup.',
+      imageUrl: null,
+      basePrice: '160.00',
+    },
+  ],
   surpriseBags: [
     {
       storeName: 'Zamalek Bakery',

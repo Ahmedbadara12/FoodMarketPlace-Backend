@@ -107,6 +107,20 @@ const category = {
   createdAt: '2026-07-10T09:30:00.000Z',
 };
 
+const item = {
+  id: '9fe8e803-e116-48b2-a66f-6e1f199fa111',
+  storeId: store.id,
+  categoryId: category.id,
+  name: 'Croissant box',
+  description: 'Fresh croissants and danish pastries from today.',
+  imageUrl: '/uploads/croissant-box.webp',
+  basePrice: '120.00',
+  isActive: true,
+  category,
+  createdAt: '2026-07-10T10:00:00.000Z',
+  updatedAt: '2026-07-10T10:00:00.000Z',
+};
+
 const bag = {
   id: 'bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10',
   storeId: store.id,
@@ -115,6 +129,8 @@ const bag = {
   imageUrl: '/uploads/evening-bakery-box.webp',
   categoryId: category.id,
   category,
+  itemId: item.id,
+  item,
   originalPrice: '180.00',
   discountedPrice: '75.00',
   availableQuantity: 4,
@@ -300,6 +316,16 @@ const responseExamples: Record<string, Record<string, unknown>> = {
     name: 'Desserts & Drinks',
   }),
   'DELETE /merchant-stores/{storeId}/categories/{categoryId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/categories/6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8', {
+    success: true,
+  }),
+  'POST /merchant-stores/{storeId}/items': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items', item),
+  'GET /merchant-stores/{storeId}/items': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items', [item]),
+  'GET /merchant-stores/{storeId}/items/{itemId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items/9fe8e803-e116-48b2-a66f-6e1f199fa111', item),
+  'PATCH /merchant-stores/{storeId}/items/{itemId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items/9fe8e803-e116-48b2-a66f-6e1f199fa111', {
+    ...item,
+    name: 'Updated croissant box',
+  }),
+  'DELETE /merchant-stores/{storeId}/items/{itemId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items/9fe8e803-e116-48b2-a66f-6e1f199fa111', {
     success: true,
   }),
   'PATCH /merchant-stores/{storeId}': envelope('/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777', {

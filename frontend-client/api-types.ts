@@ -348,6 +348,43 @@ export interface paths {
         patch: operations["CategoriesDocsController_updateCategory"];
         trace?: never;
     };
+    "/merchant-stores/{storeId}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List merchant catalog items for a store */
+        get: operations["FoodItemsDocsController_listItems"];
+        put?: never;
+        /** Create a categorized merchant catalog item */
+        post: operations["FoodItemsDocsController_createItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/merchant-stores/{storeId}/items/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get one merchant catalog item */
+        get: operations["FoodItemsDocsController_getItem"];
+        put?: never;
+        post?: never;
+        /** Deactivate a merchant catalog item */
+        delete: operations["FoodItemsDocsController_deleteItem"];
+        options?: never;
+        head?: never;
+        /** Update a merchant catalog item */
+        patch: operations["FoodItemsDocsController_updateItem"];
+        trace?: never;
+    };
     "/merchant-stores": {
         parameters: {
             query?: never;
@@ -764,6 +801,32 @@ export interface components {
             /** @example Desserts & Drinks */
             name: string;
         };
+        CreateFoodItemDto: {
+            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+            categoryId: string;
+            /** @example Croissant box */
+            name: string;
+            /** @example Fresh croissants and danish pastries from today. */
+            description?: string;
+            /** @example /uploads/croissant-box.webp */
+            imageUrl?: string;
+            /** @example 120.00 */
+            basePrice: string;
+        };
+        UpdateFoodItemDto: {
+            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+            categoryId?: string;
+            /** @example Croissant box */
+            name?: string;
+            /** @example Fresh croissants and danish pastries from today. */
+            description?: string;
+            /** @example /uploads/croissant-box.webp */
+            imageUrl?: string;
+            /** @example 120.00 */
+            basePrice?: string;
+            /** @example true */
+            isActive?: boolean;
+        };
         CreateMerchantStoreDto: {
             /** @example Zamalek Bakery */
             storeName: string;
@@ -789,6 +852,8 @@ export interface components {
             imageUrl?: string;
             /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
             categoryId: string;
+            /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+            itemId?: string;
             /** @example 180.00 */
             originalPrice: string;
             /** @example 75.00 */
@@ -2029,6 +2094,25 @@ export interface operations {
                      *                 "name": "Bakery & Pastries",
                      *                 "createdAt": "2026-07-10T09:30:00.000Z"
                      *               },
+                     *               "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *               "item": {
+                     *                 "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *                 "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *                 "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *                 "name": "Croissant box",
+                     *                 "description": "Fresh croissants and danish pastries from today.",
+                     *                 "imageUrl": "/uploads/croissant-box.webp",
+                     *                 "basePrice": "120.00",
+                     *                 "isActive": true,
+                     *                 "category": {
+                     *                   "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *                   "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *                   "name": "Bakery & Pastries",
+                     *                   "createdAt": "2026-07-10T09:30:00.000Z"
+                     *                 },
+                     *                 "createdAt": "2026-07-10T10:00:00.000Z",
+                     *                 "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *               },
                      *               "originalPrice": "180.00",
                      *               "discountedPrice": "75.00",
                      *               "availableQuantity": 4,
@@ -2092,6 +2176,49 @@ export interface operations {
                                          * @example 2026-07-10T09:30:00.000Z
                                          */
                                         createdAt: string;
+                                    };
+                                    /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                    itemId: string;
+                                    item: {
+                                        /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                        id: string;
+                                        /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                        storeId: string;
+                                        /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                        categoryId: string;
+                                        /** @example Croissant box */
+                                        name: string;
+                                        /** @example Fresh croissants and danish pastries from today. */
+                                        description: string;
+                                        /** @example /uploads/croissant-box.webp */
+                                        imageUrl: string;
+                                        /** @example 120.00 */
+                                        basePrice: string;
+                                        /** @example true */
+                                        isActive: boolean;
+                                        category: {
+                                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                            id: string;
+                                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                            storeId: string;
+                                            /** @example Bakery & Pastries */
+                                            name: string;
+                                            /**
+                                             * Format: date-time
+                                             * @example 2026-07-10T09:30:00.000Z
+                                             */
+                                            createdAt: string;
+                                        };
+                                        /**
+                                         * Format: date-time
+                                         * @example 2026-07-10T10:00:00.000Z
+                                         */
+                                        createdAt: string;
+                                        /**
+                                         * Format: date-time
+                                         * @example 2026-07-10T10:00:00.000Z
+                                         */
+                                        updatedAt: string;
                                     };
                                     /** @example 180.00 */
                                     originalPrice: string;
@@ -2242,6 +2369,25 @@ export interface operations {
                      *                 "name": "Bakery & Pastries",
                      *                 "createdAt": "2026-07-10T09:30:00.000Z"
                      *               },
+                     *               "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *               "item": {
+                     *                 "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *                 "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *                 "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *                 "name": "Croissant box",
+                     *                 "description": "Fresh croissants and danish pastries from today.",
+                     *                 "imageUrl": "/uploads/croissant-box.webp",
+                     *                 "basePrice": "120.00",
+                     *                 "isActive": true,
+                     *                 "category": {
+                     *                   "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *                   "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *                   "name": "Bakery & Pastries",
+                     *                   "createdAt": "2026-07-10T09:30:00.000Z"
+                     *                 },
+                     *                 "createdAt": "2026-07-10T10:00:00.000Z",
+                     *                 "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *               },
                      *               "originalPrice": "180.00",
                      *               "discountedPrice": "75.00",
                      *               "availableQuantity": 4,
@@ -2305,6 +2451,49 @@ export interface operations {
                                          * @example 2026-07-10T09:30:00.000Z
                                          */
                                         createdAt: string;
+                                    };
+                                    /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                    itemId: string;
+                                    item: {
+                                        /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                        id: string;
+                                        /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                        storeId: string;
+                                        /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                        categoryId: string;
+                                        /** @example Croissant box */
+                                        name: string;
+                                        /** @example Fresh croissants and danish pastries from today. */
+                                        description: string;
+                                        /** @example /uploads/croissant-box.webp */
+                                        imageUrl: string;
+                                        /** @example 120.00 */
+                                        basePrice: string;
+                                        /** @example true */
+                                        isActive: boolean;
+                                        category: {
+                                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                            id: string;
+                                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                            storeId: string;
+                                            /** @example Bakery & Pastries */
+                                            name: string;
+                                            /**
+                                             * Format: date-time
+                                             * @example 2026-07-10T09:30:00.000Z
+                                             */
+                                            createdAt: string;
+                                        };
+                                        /**
+                                         * Format: date-time
+                                         * @example 2026-07-10T10:00:00.000Z
+                                         */
+                                        createdAt: string;
+                                        /**
+                                         * Format: date-time
+                                         * @example 2026-07-10T10:00:00.000Z
+                                         */
+                                        updatedAt: string;
                                     };
                                     /** @example 180.00 */
                                     originalPrice: string;
@@ -2459,6 +2648,25 @@ export interface operations {
                      *                 "name": "Bakery & Pastries",
                      *                 "createdAt": "2026-07-10T09:30:00.000Z"
                      *               },
+                     *               "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *               "item": {
+                     *                 "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *                 "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *                 "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *                 "name": "Croissant box",
+                     *                 "description": "Fresh croissants and danish pastries from today.",
+                     *                 "imageUrl": "/uploads/croissant-box.webp",
+                     *                 "basePrice": "120.00",
+                     *                 "isActive": true,
+                     *                 "category": {
+                     *                   "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *                   "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *                   "name": "Bakery & Pastries",
+                     *                   "createdAt": "2026-07-10T09:30:00.000Z"
+                     *                 },
+                     *                 "createdAt": "2026-07-10T10:00:00.000Z",
+                     *                 "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *               },
                      *               "originalPrice": "180.00",
                      *               "discountedPrice": "75.00",
                      *               "availableQuantity": 4,
@@ -2522,6 +2730,49 @@ export interface operations {
                                          * @example 2026-07-10T09:30:00.000Z
                                          */
                                         createdAt: string;
+                                    };
+                                    /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                    itemId: string;
+                                    item: {
+                                        /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                        id: string;
+                                        /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                        storeId: string;
+                                        /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                        categoryId: string;
+                                        /** @example Croissant box */
+                                        name: string;
+                                        /** @example Fresh croissants and danish pastries from today. */
+                                        description: string;
+                                        /** @example /uploads/croissant-box.webp */
+                                        imageUrl: string;
+                                        /** @example 120.00 */
+                                        basePrice: string;
+                                        /** @example true */
+                                        isActive: boolean;
+                                        category: {
+                                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                            id: string;
+                                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                            storeId: string;
+                                            /** @example Bakery & Pastries */
+                                            name: string;
+                                            /**
+                                             * Format: date-time
+                                             * @example 2026-07-10T09:30:00.000Z
+                                             */
+                                            createdAt: string;
+                                        };
+                                        /**
+                                         * Format: date-time
+                                         * @example 2026-07-10T10:00:00.000Z
+                                         */
+                                        createdAt: string;
+                                        /**
+                                         * Format: date-time
+                                         * @example 2026-07-10T10:00:00.000Z
+                                         */
+                                        updatedAt: string;
                                     };
                                     /** @example 180.00 */
                                     originalPrice: string;
@@ -2981,6 +3232,502 @@ export interface operations {
             };
         };
     };
+    FoodItemsDocsController_listItems: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *           "name": "Croissant box",
+                     *           "description": "Fresh croissants and danish pastries from today.",
+                     *           "imageUrl": "/uploads/croissant-box.webp",
+                     *           "basePrice": "120.00",
+                     *           "isActive": true,
+                     *           "category": {
+                     *             "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "name": "Bakery & Pastries",
+                     *             "createdAt": "2026-07-10T09:30:00.000Z"
+                     *           },
+                     *           "createdAt": "2026-07-10T10:00:00.000Z",
+                     *           "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                            categoryId: string;
+                            /** @example Croissant box */
+                            name: string;
+                            /** @example Fresh croissants and danish pastries from today. */
+                            description: string;
+                            /** @example /uploads/croissant-box.webp */
+                            imageUrl: string;
+                            /** @example 120.00 */
+                            basePrice: string;
+                            /** @example true */
+                            isActive: boolean;
+                            category: {
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example Bakery & Pastries */
+                                name: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T09:30:00.000Z
+                                 */
+                                createdAt: string;
+                            };
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:00:00.000Z
+                             */
+                            updatedAt: string;
+                        }[];
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    FoodItemsDocsController_createItem: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateFoodItemDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *         "name": "Croissant box",
+                     *         "description": "Fresh croissants and danish pastries from today.",
+                     *         "imageUrl": "/uploads/croissant-box.webp",
+                     *         "basePrice": "120.00",
+                     *         "isActive": true,
+                     *         "category": {
+                     *           "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "name": "Bakery & Pastries",
+                     *           "createdAt": "2026-07-10T09:30:00.000Z"
+                     *         },
+                     *         "createdAt": "2026-07-10T10:00:00.000Z",
+                     *         "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                            categoryId: string;
+                            /** @example Croissant box */
+                            name: string;
+                            /** @example Fresh croissants and danish pastries from today. */
+                            description: string;
+                            /** @example /uploads/croissant-box.webp */
+                            imageUrl: string;
+                            /** @example 120.00 */
+                            basePrice: string;
+                            /** @example true */
+                            isActive: boolean;
+                            category: {
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example Bakery & Pastries */
+                                name: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T09:30:00.000Z
+                                 */
+                                createdAt: string;
+                            };
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:00:00.000Z
+                             */
+                            updatedAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    FoodItemsDocsController_getItem: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *         "name": "Croissant box",
+                     *         "description": "Fresh croissants and danish pastries from today.",
+                     *         "imageUrl": "/uploads/croissant-box.webp",
+                     *         "basePrice": "120.00",
+                     *         "isActive": true,
+                     *         "category": {
+                     *           "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "name": "Bakery & Pastries",
+                     *           "createdAt": "2026-07-10T09:30:00.000Z"
+                     *         },
+                     *         "createdAt": "2026-07-10T10:00:00.000Z",
+                     *         "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items/9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                            categoryId: string;
+                            /** @example Croissant box */
+                            name: string;
+                            /** @example Fresh croissants and danish pastries from today. */
+                            description: string;
+                            /** @example /uploads/croissant-box.webp */
+                            imageUrl: string;
+                            /** @example 120.00 */
+                            basePrice: string;
+                            /** @example true */
+                            isActive: boolean;
+                            category: {
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example Bakery & Pastries */
+                                name: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T09:30:00.000Z
+                                 */
+                                createdAt: string;
+                            };
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:00:00.000Z
+                             */
+                            updatedAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    FoodItemsDocsController_deleteItem: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items/9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    FoodItemsDocsController_updateItem: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                storeId: string;
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateFoodItemDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *         "name": "Updated croissant box",
+                     *         "description": "Fresh croissants and danish pastries from today.",
+                     *         "imageUrl": "/uploads/croissant-box.webp",
+                     *         "basePrice": "120.00",
+                     *         "isActive": true,
+                     *         "category": {
+                     *           "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "name": "Bakery & Pastries",
+                     *           "createdAt": "2026-07-10T09:30:00.000Z"
+                     *         },
+                     *         "createdAt": "2026-07-10T10:00:00.000Z",
+                     *         "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/items/9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                            categoryId: string;
+                            /** @example Updated croissant box */
+                            name: string;
+                            /** @example Fresh croissants and danish pastries from today. */
+                            description: string;
+                            /** @example /uploads/croissant-box.webp */
+                            imageUrl: string;
+                            /** @example 120.00 */
+                            basePrice: string;
+                            /** @example true */
+                            isActive: boolean;
+                            category: {
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example Bakery & Pastries */
+                                name: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T09:30:00.000Z
+                                 */
+                                createdAt: string;
+                            };
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:00:00.000Z
+                             */
+                            updatedAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     MerchantStoresDocsController_createStore: {
         parameters: {
             query?: {
@@ -3283,6 +4030,25 @@ export interface operations {
                      *             "name": "Bakery & Pastries",
                      *             "createdAt": "2026-07-10T09:30:00.000Z"
                      *           },
+                     *           "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *           "item": {
+                     *             "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *             "name": "Croissant box",
+                     *             "description": "Fresh croissants and danish pastries from today.",
+                     *             "imageUrl": "/uploads/croissant-box.webp",
+                     *             "basePrice": "120.00",
+                     *             "isActive": true,
+                     *             "category": {
+                     *               "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *               "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *               "name": "Bakery & Pastries",
+                     *               "createdAt": "2026-07-10T09:30:00.000Z"
+                     *             },
+                     *             "createdAt": "2026-07-10T10:00:00.000Z",
+                     *             "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *           },
                      *           "originalPrice": "180.00",
                      *           "discountedPrice": "75.00",
                      *           "availableQuantity": 4,
@@ -3326,6 +4092,49 @@ export interface operations {
                                  * @example 2026-07-10T09:30:00.000Z
                                  */
                                 createdAt: string;
+                            };
+                            /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                            itemId: string;
+                            item: {
+                                /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                categoryId: string;
+                                /** @example Croissant box */
+                                name: string;
+                                /** @example Fresh croissants and danish pastries from today. */
+                                description: string;
+                                /** @example /uploads/croissant-box.webp */
+                                imageUrl: string;
+                                /** @example 120.00 */
+                                basePrice: string;
+                                /** @example true */
+                                isActive: boolean;
+                                category: {
+                                    /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                    id: string;
+                                    /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                    storeId: string;
+                                    /** @example Bakery & Pastries */
+                                    name: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T09:30:00.000Z
+                                     */
+                                    createdAt: string;
+                                };
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                updatedAt: string;
                             };
                             /** @example 180.00 */
                             originalPrice: string;
@@ -3401,6 +4210,25 @@ export interface operations {
                      *           "name": "Bakery & Pastries",
                      *           "createdAt": "2026-07-10T09:30:00.000Z"
                      *         },
+                     *         "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *         "item": {
+                     *           "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *           "name": "Croissant box",
+                     *           "description": "Fresh croissants and danish pastries from today.",
+                     *           "imageUrl": "/uploads/croissant-box.webp",
+                     *           "basePrice": "120.00",
+                     *           "isActive": true,
+                     *           "category": {
+                     *             "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "name": "Bakery & Pastries",
+                     *             "createdAt": "2026-07-10T09:30:00.000Z"
+                     *           },
+                     *           "createdAt": "2026-07-10T10:00:00.000Z",
+                     *           "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *         },
                      *         "originalPrice": "180.00",
                      *         "discountedPrice": "75.00",
                      *         "availableQuantity": 4,
@@ -3443,6 +4271,49 @@ export interface operations {
                                  * @example 2026-07-10T09:30:00.000Z
                                  */
                                 createdAt: string;
+                            };
+                            /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                            itemId: string;
+                            item: {
+                                /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                categoryId: string;
+                                /** @example Croissant box */
+                                name: string;
+                                /** @example Fresh croissants and danish pastries from today. */
+                                description: string;
+                                /** @example /uploads/croissant-box.webp */
+                                imageUrl: string;
+                                /** @example 120.00 */
+                                basePrice: string;
+                                /** @example true */
+                                isActive: boolean;
+                                category: {
+                                    /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                    id: string;
+                                    /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                    storeId: string;
+                                    /** @example Bakery & Pastries */
+                                    name: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T09:30:00.000Z
+                                     */
+                                    createdAt: string;
+                                };
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                updatedAt: string;
                             };
                             /** @example 180.00 */
                             originalPrice: string;
@@ -3614,6 +4485,25 @@ export interface operations {
                      *               "name": "Bakery & Pastries",
                      *               "createdAt": "2026-07-10T09:30:00.000Z"
                      *             },
+                     *             "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *             "item": {
+                     *               "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *               "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *               "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *               "name": "Croissant box",
+                     *               "description": "Fresh croissants and danish pastries from today.",
+                     *               "imageUrl": "/uploads/croissant-box.webp",
+                     *               "basePrice": "120.00",
+                     *               "isActive": true,
+                     *               "category": {
+                     *                 "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *                 "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *                 "name": "Bakery & Pastries",
+                     *                 "createdAt": "2026-07-10T09:30:00.000Z"
+                     *               },
+                     *               "createdAt": "2026-07-10T10:00:00.000Z",
+                     *               "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *             },
                      *             "originalPrice": "180.00",
                      *             "discountedPrice": "75.00",
                      *             "availableQuantity": 4,
@@ -3698,6 +4588,49 @@ export interface operations {
                                      * @example 2026-07-10T09:30:00.000Z
                                      */
                                     createdAt: string;
+                                };
+                                /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                itemId: string;
+                                item: {
+                                    /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                    id: string;
+                                    /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                    storeId: string;
+                                    /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                    categoryId: string;
+                                    /** @example Croissant box */
+                                    name: string;
+                                    /** @example Fresh croissants and danish pastries from today. */
+                                    description: string;
+                                    /** @example /uploads/croissant-box.webp */
+                                    imageUrl: string;
+                                    /** @example 120.00 */
+                                    basePrice: string;
+                                    /** @example true */
+                                    isActive: boolean;
+                                    category: {
+                                        /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                        id: string;
+                                        /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                        storeId: string;
+                                        /** @example Bakery & Pastries */
+                                        name: string;
+                                        /**
+                                         * Format: date-time
+                                         * @example 2026-07-10T09:30:00.000Z
+                                         */
+                                        createdAt: string;
+                                    };
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T10:00:00.000Z
+                                     */
+                                    createdAt: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T10:00:00.000Z
+                                     */
+                                    updatedAt: string;
                                 };
                                 /** @example 180.00 */
                                 originalPrice: string;
@@ -5093,6 +6026,25 @@ export interface operations {
                      *             "name": "Bakery & Pastries",
                      *             "createdAt": "2026-07-10T09:30:00.000Z"
                      *           },
+                     *           "itemId": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *           "item": {
+                     *             "id": "9fe8e803-e116-48b2-a66f-6e1f199fa111",
+                     *             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "categoryId": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *             "name": "Croissant box",
+                     *             "description": "Fresh croissants and danish pastries from today.",
+                     *             "imageUrl": "/uploads/croissant-box.webp",
+                     *             "basePrice": "120.00",
+                     *             "isActive": true,
+                     *             "category": {
+                     *               "id": "6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8",
+                     *               "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *               "name": "Bakery & Pastries",
+                     *               "createdAt": "2026-07-10T09:30:00.000Z"
+                     *             },
+                     *             "createdAt": "2026-07-10T10:00:00.000Z",
+                     *             "updatedAt": "2026-07-10T10:00:00.000Z"
+                     *           },
                      *           "originalPrice": "180.00",
                      *           "discountedPrice": "75.00",
                      *           "availableQuantity": 4,
@@ -5150,6 +6102,49 @@ export interface operations {
                                  * @example 2026-07-10T09:30:00.000Z
                                  */
                                 createdAt: string;
+                            };
+                            /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                            itemId: string;
+                            item: {
+                                /** @example 9fe8e803-e116-48b2-a66f-6e1f199fa111 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                categoryId: string;
+                                /** @example Croissant box */
+                                name: string;
+                                /** @example Fresh croissants and danish pastries from today. */
+                                description: string;
+                                /** @example /uploads/croissant-box.webp */
+                                imageUrl: string;
+                                /** @example 120.00 */
+                                basePrice: string;
+                                /** @example true */
+                                isActive: boolean;
+                                category: {
+                                    /** @example 6f13c4e8-8d2b-4ac4-80cc-c6f73fddf4b8 */
+                                    id: string;
+                                    /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                    storeId: string;
+                                    /** @example Bakery & Pastries */
+                                    name: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T09:30:00.000Z
+                                     */
+                                    createdAt: string;
+                                };
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                updatedAt: string;
                             };
                             /** @example 180.00 */
                             originalPrice: string;

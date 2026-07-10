@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import * as bcrypt from 'bcrypt';
 import dataSource from '../data-source';
 import { Category } from '../../modules/categories/entities/category.entity';
+import { FoodItem } from '../../modules/food-items/entities/food-item.entity';
 import { MerchantStore } from '../../modules/merchant-stores/entities/merchant-store.entity';
 import { SurpriseBag, SurpriseBagStatus } from '../../modules/surprise-bags/entities/surprise-bag.entity';
 import { User } from '../../modules/users/entities/user.entity';
@@ -13,6 +14,7 @@ async function seed(): Promise<void> {
   const usersRepository = dataSource.getRepository(User);
   const storesRepository = dataSource.getRepository(MerchantStore);
   const categoriesRepository = dataSource.getRepository(Category);
+  const itemsRepository = dataSource.getRepository(FoodItem);
   const bagsRepository = dataSource.getRepository(SurpriseBag);
   const userByEmail = new Map<string, User>();
 
@@ -80,6 +82,40 @@ async function seed(): Promise<void> {
     }
   }
 
+  for (const seedItem of egyptSeedData.foodItems) {
+    const store = await storesRepository.findOne({ where: { storeName: seedItem.storeName } });
+
+    if (!store) {
+      throw new Error(`Missing seed store: ${seedItem.storeName}`);
+    }
+
+    const category = await categoriesRepository.findOne({
+      where: { storeId: store.id, name: seedItem.categoryName },
+    });
+
+    if (!category) {
+      throw new Error(`Missing seed category: ${seedItem.categoryName}`);
+    }
+
+    const existingItem = await itemsRepository.findOne({
+      where: { storeId: store.id, name: seedItem.name },
+    });
+
+    if (!existingItem) {
+      await itemsRepository.save(
+        itemsRepository.create({
+          storeId: store.id,
+          categoryId: category.id,
+          name: seedItem.name,
+          description: seedItem.description,
+          imageUrl: seedItem.imageUrl,
+          basePrice: seedItem.basePrice,
+          isActive: true,
+        }),
+      );
+    }
+  }
+
   for (const seedBag of egyptSeedData.surpriseBags) {
     const store = await storesRepository.findOne({ where: { storeName: seedBag.storeName } });
 
@@ -95,6 +131,10 @@ async function seed(): Promise<void> {
       throw new Error(`Missing seed category: ${seedBag.categoryName}`);
     }
 
+    const item = await itemsRepository.findOne({
+      where: { storeId: store.id, name: seedBag.title },
+    });
+
     const existingBag = await bagsRepository.findOne({
       where: { storeId: store.id, title: seedBag.title },
     });
@@ -107,6 +147,7 @@ async function seed(): Promise<void> {
         bagsRepository.create({
           storeId: store.id,
           categoryId: category.id,
+          itemId: item?.id ?? null,
           title: seedBag.title,
           description: seedBag.description,
           originalPrice: seedBag.originalPrice,

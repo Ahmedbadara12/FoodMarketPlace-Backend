@@ -14,6 +14,8 @@ import { UpdateCategoryDto } from '../modules/categories/dto/update-category.dto
 import { ListUsersQueryDto } from '../modules/users/dto/list-users-query.dto';
 import { UpdateUserDto } from '../modules/users/dto/update-user.dto';
 import { DiscoverBagsQueryDto } from '../modules/discovery/dto/discover-bags-query.dto';
+import { CreateFoodItemDto } from '../modules/food-items/dto/create-food-item.dto';
+import { UpdateFoodItemDto } from '../modules/food-items/dto/update-food-item.dto';
 import { CreateMerchantStoreDto } from '../modules/merchant-stores/dto/create-merchant-store.dto';
 import { ListMerchantStoresQueryDto } from '../modules/merchant-stores/dto/list-merchant-stores-query.dto';
 import { UpdateMerchantStoreDto } from '../modules/merchant-stores/dto/update-merchant-store.dto';
@@ -191,6 +193,40 @@ export class CategoriesDocsController {
   @ApiOperation({ summary: 'Delete an empty category after active bags are reassigned or expired' })
   @ApiEnvelopeOk()
   deleteCategory(@Param('storeId') _storeId: string, @Param('categoryId') _categoryId: string): void {}
+}
+
+@ApiTags('items')
+@ApiBearerAuth()
+@Controller('merchant-stores/:storeId/items')
+export class FoodItemsDocsController {
+  @Post()
+  @ApiOperation({ summary: 'Create a categorized merchant catalog item' })
+  @ApiEnvelopeCreated()
+  createItem(@Param('storeId') _storeId: string, @Body() _dto: CreateFoodItemDto): void {}
+
+  @Get()
+  @ApiOperation({ summary: 'List merchant catalog items for a store' })
+  @ApiEnvelopeOk()
+  listItems(@Param('storeId') _storeId: string): void {}
+
+  @Get(':itemId')
+  @ApiOperation({ summary: 'Get one merchant catalog item' })
+  @ApiEnvelopeOk()
+  getItem(@Param('storeId') _storeId: string, @Param('itemId') _itemId: string): void {}
+
+  @Patch(':itemId')
+  @ApiOperation({ summary: 'Update a merchant catalog item' })
+  @ApiEnvelopeOk()
+  updateItem(
+    @Param('storeId') _storeId: string,
+    @Param('itemId') _itemId: string,
+    @Body() _dto: UpdateFoodItemDto,
+  ): void {}
+
+  @Delete(':itemId')
+  @ApiOperation({ summary: 'Deactivate a merchant catalog item' })
+  @ApiEnvelopeOk()
+  deleteItem(@Param('storeId') _storeId: string, @Param('itemId') _itemId: string): void {}
 }
 
 @ApiTags('merchant stores')

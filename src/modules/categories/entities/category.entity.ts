@@ -8,6 +8,7 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import { FoodItem } from '../../food-items/entities/food-item.entity';
 import { MerchantStore } from '../../merchant-stores/entities/merchant-store.entity';
 import { SurpriseBag } from '../../surprise-bags/entities/surprise-bag.entity';
 
@@ -33,6 +34,9 @@ export class Category {
 
   @OneToMany(() => SurpriseBag, (bag) => bag.category)
   surpriseBags!: SurpriseBag[];
+
+  @OneToMany(() => FoodItem, (item) => item.category)
+  foodItems!: FoodItem[];
 
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt!: Date;

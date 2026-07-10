@@ -23,6 +23,11 @@ export class CreateSurpriseBagDto {
   @IsUUID()
   categoryId!: string;
 
+  @ApiPropertyOptional({ example: '9fe8e803-e116-48b2-a66f-6e1f199fa111' })
+  @IsOptional()
+  @IsUUID()
+  itemId?: string;
+
   @ApiProperty({ example: '180.00', pattern: '^\\d{1,8}(\\.\\d{2})$' })
   @IsString()
   @Matches(/^\d{1,8}(\.\d{2})$/)

@@ -3,6 +3,7 @@ import { Repository } from 'typeorm';
 import { I18nService } from '../src/common/i18n/i18n.service';
 import { AuthenticatedUser } from '../src/modules/auth/interfaces/authenticated-user.interface';
 import { Category } from '../src/modules/categories/entities/category.entity';
+import { FoodItem } from '../src/modules/food-items/entities/food-item.entity';
 import { MerchantStore } from '../src/modules/merchant-stores/entities/merchant-store.entity';
 import { SurpriseBag, SurpriseBagStatus } from '../src/modules/surprise-bags/entities/surprise-bag.entity';
 import { SurpriseBagsService } from '../src/modules/surprise-bags/surprise-bags.service';
@@ -26,6 +27,9 @@ describe('SurpriseBagsService', () => {
   let categoriesRepository: {
     findOne: jest.Mock;
   };
+  let itemsRepository: {
+    findOne: jest.Mock;
+  };
   let service: SurpriseBagsService;
 
   beforeEach(() => {
@@ -40,10 +44,14 @@ describe('SurpriseBagsService', () => {
     categoriesRepository = {
       findOne: jest.fn(),
     };
+    itemsRepository = {
+      findOne: jest.fn(),
+    };
     service = new SurpriseBagsService(
       bagsRepository as unknown as Repository<SurpriseBag>,
       storesRepository as unknown as Repository<MerchantStore>,
       categoriesRepository as unknown as Repository<Category>,
+      itemsRepository as unknown as Repository<FoodItem>,
       new I18nService(),
     );
   });
@@ -164,5 +172,51 @@ describe('SurpriseBagsService', () => {
         'en',
       ),
     ).rejects.toBeInstanceOf(NotFoundException);
+  });
+
+  it('creates a surprise bag linked to an active item from the same category', async () => {
+    storesRepository.findOne.mockResolvedValue({
+      id: 'store-1',
+      userId: merchant.id,
+    } as MerchantStore);
+    categoriesRepository.findOne.mockResolvedValue({
+      id: 'category-1',
+      storeId: 'store-1',
+    } as Category);
+    itemsRepository.findOne.mockResolvedValue({
+      id: 'item-1',
+      storeId: 'store-1',
+      categoryId: 'category-1',
+      isActive: true,
+    } as FoodItem);
+    bagsRepository.save.mockImplementation(async (bag) => bag);
+
+    await expect(
+      service.createForStore(
+        merchant,
+        'store-1',
+        {
+          title: 'Croissant rescue box',
+          categoryId: 'category-1',
+          itemId: 'item-1',
+          originalPrice: '180.00',
+          discountedPrice: '75.00',
+          availableQuantity: 4,
+          expirationTime: '2026-07-10T21:00:00.000Z',
+        },
+        'en',
+      ),
+    ).resolves.toMatchObject({
+      itemId: 'item-1',
+      categoryId: 'category-1',
+    });
+    expect(itemsRepository.findOne).toHaveBeenCalledWith({
+      where: {
+        id: 'item-1',
+        storeId: 'store-1',
+        categoryId: 'category-1',
+        isActive: true,
+      },
+    });
   });
 });

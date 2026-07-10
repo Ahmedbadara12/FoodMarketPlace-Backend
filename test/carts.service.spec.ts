@@ -88,6 +88,7 @@ describe('CartsService', () => {
       description: null,
       imageUrl: null,
       categoryId: 'category-1',
+      itemId: null,
       originalPrice: '180.00',
       discountedPrice: '75.00',
       availableQuantity: quantity,
@@ -96,6 +97,7 @@ describe('CartsService', () => {
       expirationTime: new Date('2026-07-10T22:00:00.000Z'),
       store: undefined as never,
       category: undefined as never,
+      item: null,
       orders: [],
     };
   }

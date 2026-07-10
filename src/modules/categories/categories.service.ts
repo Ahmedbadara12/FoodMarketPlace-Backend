@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { I18nService, SupportedLanguage } from '../../common/i18n/i18n.service';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
+import { FoodItem } from '../food-items/entities/food-item.entity';
 import { MerchantStore } from '../merchant-stores/entities/merchant-store.entity';
 import { SurpriseBag, SurpriseBagStatus } from '../surprise-bags/entities/surprise-bag.entity';
 import { UserRole } from '../users/entities/user.entity';
@@ -19,6 +20,8 @@ export class CategoriesService {
     private readonly storesRepository: Repository<MerchantStore>,
     @InjectRepository(SurpriseBag)
     private readonly bagsRepository: Repository<SurpriseBag>,
+    @InjectRepository(FoodItem)
+    private readonly itemsRepository: Repository<FoodItem>,
     private readonly i18n: I18nService,
   ) {}
 
@@ -99,6 +102,18 @@ export class CategoriesService {
 
     if (activeItemsCount > 0) {
       throw new BadRequestException(this.i18n.translate('category.deleteBlocked', language));
+    }
+
+    const activeFoodItemsCount = await this.itemsRepository.count({
+      where: {
+        storeId,
+        categoryId,
+        isActive: true,
+      },
+    });
+
+    if (activeFoodItemsCount > 0) {
+      throw new BadRequestException(this.i18n.translate('category.itemDeleteBlocked', language));
     }
 
     await this.categoriesRepository.delete({ id: categoryId, storeId });

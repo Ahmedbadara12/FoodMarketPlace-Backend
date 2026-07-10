@@ -9,6 +9,7 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Category } from '../../categories/entities/category.entity';
+import { FoodItem } from '../../food-items/entities/food-item.entity';
 import { MerchantStore } from '../../merchant-stores/entities/merchant-store.entity';
 import { Order } from '../../orders/entities/order.entity';
 
@@ -21,6 +22,7 @@ export enum SurpriseBagStatus {
 @Entity({ name: 'surprise_bags' })
 @Index('idx_surprise_bags_store_id', ['storeId'])
 @Index('idx_surprise_bags_category_id', ['categoryId'])
+@Index('idx_surprise_bags_item_id', ['itemId'])
 @Index('idx_surprise_bags_status_expiration', ['status', 'expirationTime'])
 export class SurpriseBag {
   @PrimaryGeneratedColumn('uuid')
@@ -54,6 +56,16 @@ export class SurpriseBag {
   })
   @JoinColumn({ name: 'categoryId' })
   category!: Category;
+
+  @Column({ type: 'uuid', nullable: true })
+  itemId!: string | null;
+
+  @ManyToOne(() => FoodItem, (item) => item.surpriseBags, {
+    nullable: true,
+    onDelete: 'SET NULL',
+  })
+  @JoinColumn({ name: 'itemId' })
+  item!: FoodItem | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 2 })
   originalPrice!: string;

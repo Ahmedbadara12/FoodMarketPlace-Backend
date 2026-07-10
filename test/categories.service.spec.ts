@@ -4,6 +4,7 @@ import { I18nService } from '../src/common/i18n/i18n.service';
 import { AuthenticatedUser } from '../src/modules/auth/interfaces/authenticated-user.interface';
 import { Category } from '../src/modules/categories/entities/category.entity';
 import { CategoriesService } from '../src/modules/categories/categories.service';
+import { FoodItem } from '../src/modules/food-items/entities/food-item.entity';
 import { MerchantStore } from '../src/modules/merchant-stores/entities/merchant-store.entity';
 import { SurpriseBagStatus } from '../src/modules/surprise-bags/entities/surprise-bag.entity';
 import { UserRole } from '../src/modules/users/entities/user.entity';
@@ -33,6 +34,9 @@ describe('CategoriesService', () => {
   let bagsRepository: {
     count: jest.Mock;
   };
+  let itemsRepository: {
+    count: jest.Mock;
+  };
   let service: CategoriesService;
 
   beforeEach(() => {
@@ -49,10 +53,14 @@ describe('CategoriesService', () => {
     bagsRepository = {
       count: jest.fn(),
     };
+    itemsRepository = {
+      count: jest.fn(),
+    };
     service = new CategoriesService(
       categoriesRepository as unknown as Repository<Category>,
       storesRepository as unknown as Repository<MerchantStore>,
       bagsRepository as never,
+      itemsRepository as unknown as Repository<FoodItem>,
       new I18nService(),
     );
   });
@@ -138,6 +146,7 @@ describe('CategoriesService', () => {
     storesRepository.findOne.mockResolvedValue({ id: 'store-1', userId: merchant.id });
     categoriesRepository.findOne.mockResolvedValue({ id: 'category-1', storeId: 'store-1' });
     bagsRepository.count.mockResolvedValue(2);
+    itemsRepository.count.mockResolvedValue(0);
 
     await expect(service.deleteCategory(merchant, 'store-1', 'category-1', 'en')).rejects.toThrow(
       new BadRequestException('Category has active surprise bags. Reassign or expire them first'),
@@ -147,6 +156,25 @@ describe('CategoriesService', () => {
         storeId: 'store-1',
         categoryId: 'category-1',
         status: SurpriseBagStatus.ACTIVE,
+      },
+    });
+    expect(categoriesRepository.delete).not.toHaveBeenCalled();
+  });
+
+  it('blocks deleting categories with active items', async () => {
+    storesRepository.findOne.mockResolvedValue({ id: 'store-1', userId: merchant.id });
+    categoriesRepository.findOne.mockResolvedValue({ id: 'category-1', storeId: 'store-1' });
+    bagsRepository.count.mockResolvedValue(0);
+    itemsRepository.count.mockResolvedValue(1);
+
+    await expect(service.deleteCategory(merchant, 'store-1', 'category-1', 'en')).rejects.toThrow(
+      new BadRequestException('Category has active items. Reassign or deactivate them first'),
+    );
+    expect(itemsRepository.count).toHaveBeenCalledWith({
+      where: {
+        storeId: 'store-1',
+        categoryId: 'category-1',
+        isActive: true,
       },
     });
     expect(categoriesRepository.delete).not.toHaveBeenCalled();
@@ -176,6 +204,7 @@ describe('CategoriesService', () => {
     storesRepository.findOne.mockResolvedValue({ id: 'store-1', userId: merchant.id });
     categoriesRepository.findOne.mockResolvedValue({ id: 'category-1', storeId: 'store-1' });
     bagsRepository.count.mockResolvedValue(0);
+    itemsRepository.count.mockResolvedValue(0);
 
     await expect(service.deleteCategory(merchant, 'store-1', 'category-1', 'en')).resolves.toEqual({
       success: true,

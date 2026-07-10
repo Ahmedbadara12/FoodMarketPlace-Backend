@@ -9,6 +9,7 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Category } from '../../categories/entities/category.entity';
+import { FoodItem } from '../../food-items/entities/food-item.entity';
 import { Order } from '../../orders/entities/order.entity';
 import { SurpriseBag } from '../../surprise-bags/entities/surprise-bag.entity';
 import { User } from '../../users/entities/user.entity';
@@ -60,6 +61,9 @@ export class MerchantStore {
 
   @OneToMany(() => Category, (category) => category.store)
   categories!: Category[];
+
+  @OneToMany(() => FoodItem, (item) => item.store)
+  foodItems!: FoodItem[];
 
   @OneToMany(() => Order, (order) => order.store)
   orders!: Order[];
