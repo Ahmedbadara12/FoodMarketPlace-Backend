@@ -16,6 +16,7 @@ import { FoodItemsController } from '../src/modules/food-items/food-items.contro
 import { MerchantStoresController } from '../src/modules/merchant-stores/merchant-stores.controller';
 import { OrdersController } from '../src/modules/orders/orders.controller';
 import { PaymentsController } from '../src/modules/payments/payments.controller';
+import { RbacController } from '../src/modules/rbac/rbac.controller';
 import { SurpriseBagsController } from '../src/modules/surprise-bags/surprise-bags.controller';
 import { HealthController } from '../src/modules/health/health.controller';
 import { UploadsController } from '../src/modules/uploads/uploads.controller';
@@ -141,6 +142,7 @@ describe('frontend API contract', () => {
       [SurpriseBagsController, ['surprise bags']],
       [OrdersController, ['orders']],
       [PaymentsController, ['payments']],
+      [RbacController, ['rbac']],
       [AdminController, ['admin']],
     ]);
 
@@ -208,7 +210,7 @@ describe('frontend API contract', () => {
     const missingExamples: string[] = [];
 
     for (const [path, pathItem] of Object.entries(document.paths)) {
-      for (const method of ['get', 'post', 'patch', 'delete'] as const) {
+      for (const method of ['get', 'post', 'patch', 'put', 'delete'] as const) {
         const operation = pathItem?.[method];
         const responses = operation?.responses;
 
@@ -249,7 +251,7 @@ describe('frontend API contract', () => {
     const genericDataSchemas: string[] = [];
 
     for (const [path, pathItem] of Object.entries(document.paths)) {
-      for (const method of ['get', 'post', 'patch', 'delete'] as const) {
+      for (const method of ['get', 'post', 'patch', 'put', 'delete'] as const) {
         const operation = pathItem?.[method];
 
         if (!operation?.responses) {

@@ -590,6 +590,113 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Superadmin list dynamic roles */
+        get: operations["RbacDocsController_listRoles"];
+        put?: never;
+        /** Superadmin create a dynamic role */
+        post: operations["RbacDocsController_createRole"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/roles/{roleId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Superadmin get a dynamic role */
+        get: operations["RbacDocsController_getRole"];
+        put?: never;
+        post?: never;
+        /** Superadmin delete a non-system dynamic role */
+        delete: operations["RbacDocsController_deleteRole"];
+        options?: never;
+        head?: never;
+        /** Superadmin update a dynamic role */
+        patch: operations["RbacDocsController_updateRole"];
+        trace?: never;
+    };
+    "/admin/roles/{roleId}/permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Superadmin replace permissions assigned to a role */
+        put: operations["RbacDocsController_setRolePermissions"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Superadmin list dynamic permissions */
+        get: operations["RbacDocsController_listPermissions"];
+        put?: never;
+        /** Superadmin create a dynamic permission */
+        post: operations["RbacDocsController_createPermission"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/permissions/{permissionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Superadmin delete a non-system dynamic permission */
+        delete: operations["RbacDocsController_deletePermission"];
+        options?: never;
+        head?: never;
+        /** Superadmin update a dynamic permission */
+        patch: operations["RbacDocsController_updatePermission"];
+        trace?: never;
+    };
+    "/admin/users/{userId}/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Superadmin replace dynamic roles assigned to a user */
+        put: operations["RbacDocsController_setUserRoles"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/orders/{orderId}/review": {
         parameters: {
             query?: never;
@@ -634,7 +741,8 @@ export interface paths {
         /** Admin list users */
         get: operations["UsersDocsController_listUsers"];
         put?: never;
-        post?: never;
+        /** Admin create a user */
+        post: operations["UsersDocsController_createUser"];
         delete?: never;
         options?: never;
         head?: never;
@@ -648,10 +756,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Admin get a user by id */
+        get: operations["UsersDocsController_getUser"];
         put?: never;
         post?: never;
-        delete?: never;
+        /** Admin delete a user */
+        delete: operations["UsersDocsController_deleteUser"];
         options?: never;
         head?: never;
         /** Admin update user profile, role, or phone number */
@@ -886,11 +996,70 @@ export interface components {
             /** @example paymob-transaction-12345 */
             providerReference?: string;
         };
+        CreateRbacRoleDto: {
+            /** @example support_manager */
+            key: string;
+            /** @example Support Manager */
+            name: string;
+            /** @example Can support merchants and inspect orders. */
+            description?: string;
+        };
+        UpdateRbacRoleDto: {
+            /** @example Support Manager */
+            name?: string;
+            /** @example Can support merchants and inspect orders. */
+            description?: string;
+        };
+        SetRolePermissionsDto: {
+            /**
+             * @example [
+             *       "f21c6846-7487-4f7a-a771-c4b81ebcc111"
+             *     ]
+             */
+            permissionIds: string[];
+        };
+        CreateRbacPermissionDto: {
+            /** @example reports:read */
+            key: string;
+            /** @example Read Reports */
+            name: string;
+            /** @example Allows viewing reporting dashboards. */
+            description?: string;
+        };
+        UpdateRbacPermissionDto: {
+            /** @example Read Reports */
+            name?: string;
+            /** @example Allows viewing reporting dashboards. */
+            description?: string;
+        };
+        SetUserRolesDto: {
+            /**
+             * @example [
+             *       "0b4b9671-0454-4495-a771-0fded2360111"
+             *     ]
+             */
+            roleIds: string[];
+        };
         CreateReviewDto: {
             /** @example 5 */
             rating: number;
             /** @example Great value and smooth pickup. */
             comment?: string;
+        };
+        CreateManagedUserDto: {
+            /** @example Support Admin */
+            name: string;
+            /** @example support@example.com */
+            email: string;
+            /** @example StrongPass123! */
+            password: string;
+            /**
+             * @example admin
+             * @enum {string}
+             */
+            role: "consumer" | "merchant" | "admin" | "superadmin";
+            /** @example +201000000009 */
+            phoneNumber?: string;
         };
         UpdateUserDto: {
             /** @example Mona Merchant */
@@ -5175,6 +5344,868 @@ export interface operations {
             };
         };
     };
+    RbacDocsController_listRoles: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                     *           "key": "store_manager",
+                     *           "name": "Store Manager",
+                     *           "description": "Can manage assigned stores and operational orders.",
+                     *           "isSystem": false,
+                     *           "permissions": [
+                     *             {
+                     *               "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                     *               "key": "stores:manage",
+                     *               "description": "Create, update, verify, and delete merchant stores.",
+                     *               "isSystem": true,
+                     *               "createdAt": "2026-07-10T15:00:00.000Z"
+                     *             }
+                     *           ],
+                     *           "createdAt": "2026-07-10T15:00:00.000Z",
+                     *           "updatedAt": "2026-07-10T15:00:00.000Z"
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/admin/roles",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example e348a2b8-8658-4d2f-8fd2-d8ad9c820010 */
+                            id: string;
+                            /** @example store_manager */
+                            key: string;
+                            /** @example Store Manager */
+                            name: string;
+                            /** @example Can manage assigned stores and operational orders. */
+                            description: string;
+                            /** @example false */
+                            isSystem: boolean;
+                            permissions: {
+                                /** @example 2b5f7aa2-f450-44e4-a224-2f4d9b820010 */
+                                id: string;
+                                /** @example stores:manage */
+                                key: string;
+                                /** @example Create, update, verify, and delete merchant stores. */
+                                description: string;
+                                /** @example true */
+                                isSystem: boolean;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:00:00.000Z
+                                 */
+                                createdAt: string;
+                            }[];
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            updatedAt: string;
+                        }[];
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    RbacDocsController_createRole: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRbacRoleDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                     *         "key": "store_manager",
+                     *         "name": "Store Manager",
+                     *         "description": "Can manage assigned stores and operational orders.",
+                     *         "isSystem": false,
+                     *         "permissions": [
+                     *           {
+                     *             "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                     *             "key": "stores:manage",
+                     *             "description": "Create, update, verify, and delete merchant stores.",
+                     *             "isSystem": true,
+                     *             "createdAt": "2026-07-10T15:00:00.000Z"
+                     *           }
+                     *         ],
+                     *         "createdAt": "2026-07-10T15:00:00.000Z",
+                     *         "updatedAt": "2026-07-10T15:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/roles",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example e348a2b8-8658-4d2f-8fd2-d8ad9c820010 */
+                            id: string;
+                            /** @example store_manager */
+                            key: string;
+                            /** @example Store Manager */
+                            name: string;
+                            /** @example Can manage assigned stores and operational orders. */
+                            description: string;
+                            /** @example false */
+                            isSystem: boolean;
+                            permissions: {
+                                /** @example 2b5f7aa2-f450-44e4-a224-2f4d9b820010 */
+                                id: string;
+                                /** @example stores:manage */
+                                key: string;
+                                /** @example Create, update, verify, and delete merchant stores. */
+                                description: string;
+                                /** @example true */
+                                isSystem: boolean;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:00:00.000Z
+                                 */
+                                createdAt: string;
+                            }[];
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            updatedAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    RbacDocsController_getRole: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                roleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                     *         "key": "store_manager",
+                     *         "name": "Store Manager",
+                     *         "description": "Can manage assigned stores and operational orders.",
+                     *         "isSystem": false,
+                     *         "permissions": [
+                     *           {
+                     *             "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                     *             "key": "stores:manage",
+                     *             "description": "Create, update, verify, and delete merchant stores.",
+                     *             "isSystem": true,
+                     *             "createdAt": "2026-07-10T15:00:00.000Z"
+                     *           }
+                     *         ],
+                     *         "createdAt": "2026-07-10T15:00:00.000Z",
+                     *         "updatedAt": "2026-07-10T15:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example e348a2b8-8658-4d2f-8fd2-d8ad9c820010 */
+                            id: string;
+                            /** @example store_manager */
+                            key: string;
+                            /** @example Store Manager */
+                            name: string;
+                            /** @example Can manage assigned stores and operational orders. */
+                            description: string;
+                            /** @example false */
+                            isSystem: boolean;
+                            permissions: {
+                                /** @example 2b5f7aa2-f450-44e4-a224-2f4d9b820010 */
+                                id: string;
+                                /** @example stores:manage */
+                                key: string;
+                                /** @example Create, update, verify, and delete merchant stores. */
+                                description: string;
+                                /** @example true */
+                                isSystem: boolean;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:00:00.000Z
+                                 */
+                                createdAt: string;
+                            }[];
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            updatedAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    RbacDocsController_deleteRole: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                roleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    RbacDocsController_updateRole: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                roleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateRbacRoleDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                     *         "key": "store_manager",
+                     *         "name": "Senior Store Manager",
+                     *         "description": "Can manage assigned stores and operational orders.",
+                     *         "isSystem": false,
+                     *         "permissions": [
+                     *           {
+                     *             "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                     *             "key": "stores:manage",
+                     *             "description": "Create, update, verify, and delete merchant stores.",
+                     *             "isSystem": true,
+                     *             "createdAt": "2026-07-10T15:00:00.000Z"
+                     *           }
+                     *         ],
+                     *         "createdAt": "2026-07-10T15:00:00.000Z",
+                     *         "updatedAt": "2026-07-10T15:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example e348a2b8-8658-4d2f-8fd2-d8ad9c820010 */
+                            id: string;
+                            /** @example store_manager */
+                            key: string;
+                            /** @example Senior Store Manager */
+                            name: string;
+                            /** @example Can manage assigned stores and operational orders. */
+                            description: string;
+                            /** @example false */
+                            isSystem: boolean;
+                            permissions: {
+                                /** @example 2b5f7aa2-f450-44e4-a224-2f4d9b820010 */
+                                id: string;
+                                /** @example stores:manage */
+                                key: string;
+                                /** @example Create, update, verify, and delete merchant stores. */
+                                description: string;
+                                /** @example true */
+                                isSystem: boolean;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:00:00.000Z
+                                 */
+                                createdAt: string;
+                            }[];
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            updatedAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    RbacDocsController_setRolePermissions: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                roleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRolePermissionsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010/permissions",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    RbacDocsController_listPermissions: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                     *           "key": "stores:manage",
+                     *           "description": "Create, update, verify, and delete merchant stores.",
+                     *           "isSystem": true,
+                     *           "createdAt": "2026-07-10T15:00:00.000Z"
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/admin/permissions",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 2b5f7aa2-f450-44e4-a224-2f4d9b820010 */
+                            id: string;
+                            /** @example stores:manage */
+                            key: string;
+                            /** @example Create, update, verify, and delete merchant stores. */
+                            description: string;
+                            /** @example true */
+                            isSystem: boolean;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                        }[];
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    RbacDocsController_createPermission: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRbacPermissionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                     *         "key": "analytics:read",
+                     *         "description": "Read store analytics dashboards.",
+                     *         "isSystem": false,
+                     *         "createdAt": "2026-07-10T15:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/permissions",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 2b5f7aa2-f450-44e4-a224-2f4d9b820010 */
+                            id: string;
+                            /** @example analytics:read */
+                            key: string;
+                            /** @example Read store analytics dashboards. */
+                            description: string;
+                            /** @example false */
+                            isSystem: boolean;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    RbacDocsController_deletePermission: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                permissionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/permissions/2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    RbacDocsController_updatePermission: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                permissionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateRbacPermissionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                     *         "key": "stores:manage",
+                     *         "description": "Manage merchant store records and verification.",
+                     *         "isSystem": true,
+                     *         "createdAt": "2026-07-10T15:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/permissions/2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 2b5f7aa2-f450-44e4-a224-2f4d9b820010 */
+                            id: string;
+                            /** @example stores:manage */
+                            key: string;
+                            /** @example Manage merchant store records and verification. */
+                            description: string;
+                            /** @example true */
+                            isSystem: boolean;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    RbacDocsController_setUserRoles: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetUserRolesDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa/roles",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     ReviewsDocsController_createReview: {
         parameters: {
             query?: {
@@ -5430,6 +6461,221 @@ export interface operations {
                                 /** @example false */
                                 hasPreviousPage: boolean;
                             };
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    UsersDocsController_createUser: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateManagedUserDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "name": "Mona Hassan",
+                     *         "email": "operations.admin@foodrescue.eg",
+                     *         "role": "admin",
+                     *         "phoneNumber": "+201001234567",
+                     *         "createdAt": "2026-07-10T10:00:00.000Z",
+                     *         "updatedAt": "2026-07-10T10:30:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/users",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            id: string;
+                            /** @example Mona Hassan */
+                            name: string;
+                            /** @example operations.admin@foodrescue.eg */
+                            email: string;
+                            /** @example admin */
+                            role: string;
+                            /** @example +201001234567 */
+                            phoneNumber: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:30:00.000Z
+                             */
+                            updatedAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    UsersDocsController_getUser: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "name": "Mona Hassan",
+                     *         "email": "mona@example.com",
+                     *         "role": "consumer",
+                     *         "phoneNumber": "+201001234567",
+                     *         "createdAt": "2026-07-10T10:00:00.000Z",
+                     *         "updatedAt": "2026-07-10T10:30:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            id: string;
+                            /** @example Mona Hassan */
+                            name: string;
+                            /** @example mona@example.com */
+                            email: string;
+                            /** @example consumer */
+                            role: string;
+                            /** @example +201001234567 */
+                            phoneNumber: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:30:00.000Z
+                             */
+                            updatedAt: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    UsersDocsController_deleteUser: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example true */
+                            success: boolean;
                         };
                         meta: {
                             /** @example /auth/login */

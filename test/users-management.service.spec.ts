@@ -1,7 +1,12 @@
 import { ConflictException, NotFoundException } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
 import { Repository } from 'typeorm';
 import { User, UserRole } from '../src/modules/users/entities/user.entity';
 import { UsersService } from '../src/modules/users/users.service';
+
+jest.mock('bcrypt', () => ({
+  hash: jest.fn(),
+}));
 
 describe('UsersService management', () => {
   let repository: {
@@ -11,6 +16,7 @@ describe('UsersService management', () => {
     findAndCount: jest.Mock;
     findOne: jest.Mock;
     update: jest.Mock;
+    delete: jest.Mock;
   };
   let service: UsersService;
 
@@ -22,8 +28,10 @@ describe('UsersService management', () => {
       findAndCount: jest.fn(),
       findOne: jest.fn(),
       update: jest.fn(),
+      delete: jest.fn(),
     };
     service = new UsersService(repository as unknown as Repository<User>);
+    jest.clearAllMocks();
   });
 
   it('paginates and filters users for admin management', async () => {
@@ -74,5 +82,38 @@ describe('UsersService management', () => {
     await expect(service.updateUser('user-1', { email: 'taken@example.com' })).rejects.toBeInstanceOf(
       ConflictException,
     );
+  });
+
+  it('creates an admin-managed user with a hashed password', async () => {
+    repository.findOne.mockResolvedValue(null);
+    repository.save.mockImplementation(async (user) => ({ id: 'user-1', ...user }));
+    jest.mocked(bcrypt.hash).mockResolvedValue('hashed-password' as never);
+
+    await expect(
+      service.createManagedUser({
+        name: 'Support Admin',
+        email: 'SUPPORT@EXAMPLE.COM',
+        password: 'StrongPass123!',
+        role: UserRole.ADMIN,
+        phoneNumber: '+201000000009',
+      }),
+    ).resolves.toMatchObject({
+      id: 'user-1',
+      email: 'support@example.com',
+      password: 'hashed-password',
+      role: UserRole.ADMIN,
+    });
+    expect(bcrypt.hash).toHaveBeenCalledWith('StrongPass123!', 12);
+  });
+
+  it('gets and deletes users for admin management', async () => {
+    const user = { id: 'user-1', email: 'user@example.com' } as User;
+    repository.findOne.mockResolvedValueOnce(user);
+
+    await expect(service.getUser('user-1')).resolves.toEqual(user);
+
+    repository.findOne.mockResolvedValueOnce(user);
+    await expect(service.deleteUser('user-1')).resolves.toEqual({ success: true });
+    expect(repository.delete).toHaveBeenCalledWith('user-1');
   });
 });

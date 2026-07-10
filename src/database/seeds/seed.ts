@@ -4,6 +4,8 @@ import dataSource from '../data-source';
 import { Category } from '../../modules/categories/entities/category.entity';
 import { FoodItem } from '../../modules/food-items/entities/food-item.entity';
 import { MerchantStore } from '../../modules/merchant-stores/entities/merchant-store.entity';
+import { RbacRole } from '../../modules/rbac/entities/rbac-role.entity';
+import { UserRoleAssignment } from '../../modules/rbac/entities/user-role-assignment.entity';
 import { SurpriseBag, SurpriseBagStatus } from '../../modules/surprise-bags/entities/surprise-bag.entity';
 import { User } from '../../modules/users/entities/user.entity';
 import { egyptSeedData } from './egypt-seed-data';
@@ -16,6 +18,8 @@ async function seed(): Promise<void> {
   const categoriesRepository = dataSource.getRepository(Category);
   const itemsRepository = dataSource.getRepository(FoodItem);
   const bagsRepository = dataSource.getRepository(SurpriseBag);
+  const rolesRepository = dataSource.getRepository(RbacRole);
+  const userRolesRepository = dataSource.getRepository(UserRoleAssignment);
   const userByEmail = new Map<string, User>();
 
   for (const seedUser of egyptSeedData.users) {
@@ -31,6 +35,17 @@ async function seed(): Promise<void> {
     }
 
     userByEmail.set(seedUser.email, user);
+
+    const role = await rolesRepository.findOne({ where: { key: seedUser.role } });
+    if (role) {
+      const existingAssignment = await userRolesRepository.findOne({
+        where: { userId: user.id, roleId: role.id },
+      });
+
+      if (!existingAssignment) {
+        await userRolesRepository.save(userRolesRepository.create({ userId: user.id, roleId: role.id }));
+      }
+    }
   }
 
   for (const seedStore of egyptSeedData.stores) {

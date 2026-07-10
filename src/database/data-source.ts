@@ -9,6 +9,10 @@ import { FoodItem } from '../modules/food-items/entities/food-item.entity';
 import { MerchantStore } from '../modules/merchant-stores/entities/merchant-store.entity';
 import { Order } from '../modules/orders/entities/order.entity';
 import { Payment } from '../modules/payments/entities/payment.entity';
+import { RbacPermission } from '../modules/rbac/entities/rbac-permission.entity';
+import { RbacRole } from '../modules/rbac/entities/rbac-role.entity';
+import { RolePermission } from '../modules/rbac/entities/role-permission.entity';
+import { UserRoleAssignment } from '../modules/rbac/entities/user-role-assignment.entity';
 import { Review } from '../modules/reviews/entities/review.entity';
 import { SurpriseBag } from '../modules/surprise-bags/entities/surprise-bag.entity';
 import { User } from '../modules/users/entities/user.entity';
@@ -26,7 +30,23 @@ export const appDataSourceOptions: PostgresConnectionOptions = {
           rejectUnauthorized: false,
         }
       : false,
-  entities: [User, MerchantStore, Category, FoodItem, SurpriseBag, Cart, CartItem, Order, Payment, Review, AuditLog],
+  entities: [
+    User,
+    MerchantStore,
+    Category,
+    FoodItem,
+    SurpriseBag,
+    Cart,
+    CartItem,
+    Order,
+    Payment,
+    Review,
+    RbacRole,
+    RbacPermission,
+    RolePermission,
+    UserRoleAssignment,
+    AuditLog,
+  ],
   migrations: [`${__dirname}/migrations/*{.ts,.js}`],
   synchronize: false,
   logging: process.env.NODE_ENV !== 'production' && process.env.TYPEORM_LOGGING === 'true',

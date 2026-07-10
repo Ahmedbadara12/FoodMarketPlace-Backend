@@ -1,6 +1,6 @@
 import { OpenAPIObject } from '@nestjs/swagger';
 
-type HttpMethod = 'get' | 'post' | 'patch' | 'delete';
+type HttpMethod = 'get' | 'post' | 'patch' | 'put' | 'delete';
 type JsonSchema = Record<string, unknown>;
 
 const timestamp = '2026-07-10T15:00:00.000Z';
@@ -240,6 +240,25 @@ const auditLog = {
   createdAt: timestamp,
 };
 
+const rbacPermission = {
+  id: '2b5f7aa2-f450-44e4-a224-2f4d9b820010',
+  key: 'stores:manage',
+  description: 'Create, update, verify, and delete merchant stores.',
+  isSystem: true,
+  createdAt: timestamp,
+};
+
+const rbacRole = {
+  id: 'e348a2b8-8658-4d2f-8fd2-d8ad9c820010',
+  key: 'store_manager',
+  name: 'Store Manager',
+  description: 'Can manage assigned stores and operational orders.',
+  isSystem: false,
+  permissions: [rbacPermission],
+  createdAt: timestamp,
+  updatedAt: timestamp,
+};
+
 const responseExamples: Record<string, Record<string, unknown>> = {
   'GET /health': envelope('/health', {
     status: 'ok',
@@ -379,9 +398,48 @@ const responseExamples: Record<string, Record<string, unknown>> = {
     },
   ]),
   'GET /admin/users': envelope('/admin/users', paginatedUsers),
+  'POST /admin/users': envelope('/admin/users', {
+    ...user,
+    role: 'admin',
+    email: 'operations.admin@foodrescue.eg',
+  }),
+  'GET /admin/users/{userId}': envelope('/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa', user),
   'PATCH /admin/users/{userId}': envelope('/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa', {
     ...user,
     role: 'merchant',
+  }),
+  'DELETE /admin/users/{userId}': envelope('/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa', {
+    success: true,
+  }),
+  'POST /admin/roles': envelope('/admin/roles', rbacRole),
+  'GET /admin/roles': envelope('/admin/roles', [rbacRole]),
+  'GET /admin/roles/{roleId}': envelope('/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010', rbacRole),
+  'PATCH /admin/roles/{roleId}': envelope('/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010', {
+    ...rbacRole,
+    name: 'Senior Store Manager',
+  }),
+  'DELETE /admin/roles/{roleId}': envelope('/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010', {
+    success: true,
+  }),
+  'PUT /admin/roles/{roleId}/permissions': envelope('/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010/permissions', {
+    success: true,
+  }),
+  'POST /admin/permissions': envelope('/admin/permissions', {
+    ...rbacPermission,
+    key: 'analytics:read',
+    description: 'Read store analytics dashboards.',
+    isSystem: false,
+  }),
+  'GET /admin/permissions': envelope('/admin/permissions', [rbacPermission]),
+  'PATCH /admin/permissions/{permissionId}': envelope('/admin/permissions/2b5f7aa2-f450-44e4-a224-2f4d9b820010', {
+    ...rbacPermission,
+    description: 'Manage merchant store records and verification.',
+  }),
+  'DELETE /admin/permissions/{permissionId}': envelope('/admin/permissions/2b5f7aa2-f450-44e4-a224-2f4d9b820010', {
+    success: true,
+  }),
+  'PUT /admin/users/{userId}/roles': envelope('/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa/roles', {
+    success: true,
   }),
   'GET /admin/dashboard': envelope('/admin/dashboard', {
     users: { total: 128 },
@@ -403,7 +461,7 @@ const responseExamples: Record<string, Record<string, unknown>> = {
 
 export function applySwaggerResponseExamples(document: OpenAPIObject): OpenAPIObject {
   for (const [path, pathItem] of Object.entries(document.paths)) {
-    for (const method of ['get', 'post', 'patch', 'delete'] as HttpMethod[]) {
+    for (const method of ['get', 'post', 'patch', 'put', 'delete'] as HttpMethod[]) {
       const operation = pathItem?.[method];
 
       if (!operation?.responses) {

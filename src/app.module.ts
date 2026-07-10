@@ -18,6 +18,7 @@ import { MerchantStoresModule } from './modules/merchant-stores/merchant-stores.
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { OrdersModule } from './modules/orders/orders.module';
 import { PaymentsModule } from './modules/payments/payments.module';
+import { RbacModule } from './modules/rbac/rbac.module';
 import { ReviewsModule } from './modules/reviews/reviews.module';
 import { SurpriseBagsModule } from './modules/surprise-bags/surprise-bags.module';
 import { UploadsModule } from './modules/uploads/uploads.module';
@@ -54,6 +55,7 @@ import { UsersModule } from './modules/users/users.module';
     SurpriseBagsModule,
     OrdersModule,
     PaymentsModule,
+    RbacModule,
     ReviewsModule,
     AdminModule,
     DiscoveryModule,

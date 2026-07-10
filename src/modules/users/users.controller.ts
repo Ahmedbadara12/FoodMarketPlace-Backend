@@ -1,9 +1,9 @@
-import { Body, Controller, Get, Param, Patch, Query, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Request } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { PaginatedResult } from '../../common/pagination/paginated-result.interface';
-import { ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
+import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { AuditLogService } from '../audit/audit-log.service';
 import { auditContextFromRequest } from '../audit/audit-request-context';
 import { AuditLogAction, AuditLogResourceType } from '../audit/entities/audit-log.entity';
@@ -12,6 +12,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { PermissionsGuard } from '../auth/guards/permissions.guard';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
 import { Permission } from '../auth/permissions/permissions';
+import { CreateManagedUserDto } from './dto/create-managed-user.dto';
 import { ListUsersQueryDto } from './dto/list-users-query.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './entities/user.entity';
@@ -35,6 +36,22 @@ export class UsersController {
     return this.usersService.listUsers(query);
   }
 
+  @Post()
+  @Permissions(Permission.USERS_MANAGE)
+  @ApiOperation({ summary: 'Admin create a user' })
+  @ApiEnvelopeCreated()
+  createUser(@Body() dto: CreateManagedUserDto): Promise<User> {
+    return this.usersService.createManagedUser(dto);
+  }
+
+  @Get(':userId')
+  @Permissions(Permission.USERS_READ)
+  @ApiOperation({ summary: 'Admin get a user by id' })
+  @ApiEnvelopeOk()
+  getUser(@Param('userId') userId: string): Promise<User> {
+    return this.usersService.getUser(userId);
+  }
+
   @Patch(':userId')
   @Permissions(Permission.USERS_MANAGE)
   @ApiOperation({ summary: 'Admin update user profile, role, or phone number' })
@@ -56,5 +73,13 @@ export class UsersController {
     });
 
     return user;
+  }
+
+  @Delete(':userId')
+  @Permissions(Permission.USERS_MANAGE)
+  @ApiOperation({ summary: 'Admin delete a user' })
+  @ApiEnvelopeOk()
+  deleteUser(@Param('userId') userId: string): Promise<{ success: true }> {
+    return this.usersService.deleteUser(userId);
   }
 }

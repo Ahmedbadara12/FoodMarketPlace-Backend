@@ -12,6 +12,7 @@ import { Cart } from '../../carts/entities/cart.entity';
 import { Order } from '../../orders/entities/order.entity';
 import { Payment } from '../../payments/entities/payment.entity';
 import { Review } from '../../reviews/entities/review.entity';
+import { UserRoleAssignment } from '../../rbac/entities/user-role-assignment.entity';
 
 export enum UserRole {
   CONSUMER = 'consumer',
@@ -68,6 +69,9 @@ export class User {
 
   @OneToMany(() => Review, (review) => review.consumer)
   reviews!: Review[];
+
+  @OneToMany(() => UserRoleAssignment, (assignment) => assignment.user)
+  roleAssignments!: UserRoleAssignment[];
 
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt!: Date;

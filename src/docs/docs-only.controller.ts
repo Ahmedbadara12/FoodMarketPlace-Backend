@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Put, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../common/swagger/api-envelope.decorator';
 import { AssistantChatDto } from '../modules/ai/dto/assistant-chat.dto';
@@ -23,8 +23,15 @@ import { ClaimOrderDto } from '../modules/orders/dto/claim-order.dto';
 import { CreateOrderDto } from '../modules/orders/dto/create-order.dto';
 import { ConfirmPaymentDto } from '../modules/payments/dto/confirm-payment.dto';
 import { CreatePaymentDto } from '../modules/payments/dto/create-payment.dto';
+import { CreateRbacPermissionDto } from '../modules/rbac/dto/create-rbac-permission.dto';
+import { CreateRbacRoleDto } from '../modules/rbac/dto/create-rbac-role.dto';
+import { SetRolePermissionsDto } from '../modules/rbac/dto/set-role-permissions.dto';
+import { SetUserRolesDto } from '../modules/rbac/dto/set-user-roles.dto';
+import { UpdateRbacPermissionDto } from '../modules/rbac/dto/update-rbac-permission.dto';
+import { UpdateRbacRoleDto } from '../modules/rbac/dto/update-rbac-role.dto';
 import { CreateReviewDto } from '../modules/reviews/dto/create-review.dto';
 import { CreateSurpriseBagDto } from '../modules/surprise-bags/dto/create-surprise-bag.dto';
+import { CreateManagedUserDto } from '../modules/users/dto/create-managed-user.dto';
 
 @ApiTags('health')
 @Controller('health')
@@ -374,17 +381,95 @@ export class AdminDocsController {
   deleteStore(@Param('storeId') _storeId: string): void {}
 }
 
+@ApiTags('rbac')
+@ApiBearerAuth()
+@Controller('admin')
+export class RbacDocsController {
+  @Post('roles')
+  @ApiOperation({ summary: 'Superadmin create a dynamic role' })
+  @ApiEnvelopeCreated()
+  createRole(@Body() _dto: CreateRbacRoleDto): void {}
+
+  @Get('roles')
+  @ApiOperation({ summary: 'Superadmin list dynamic roles' })
+  @ApiEnvelopeOk()
+  listRoles(): void {}
+
+  @Get('roles/:roleId')
+  @ApiOperation({ summary: 'Superadmin get a dynamic role' })
+  @ApiEnvelopeOk()
+  getRole(@Param('roleId') _roleId: string): void {}
+
+  @Patch('roles/:roleId')
+  @ApiOperation({ summary: 'Superadmin update a dynamic role' })
+  @ApiEnvelopeOk()
+  updateRole(@Param('roleId') _roleId: string, @Body() _dto: UpdateRbacRoleDto): void {}
+
+  @Delete('roles/:roleId')
+  @ApiOperation({ summary: 'Superadmin delete a non-system dynamic role' })
+  @ApiEnvelopeOk()
+  deleteRole(@Param('roleId') _roleId: string): void {}
+
+  @Put('roles/:roleId/permissions')
+  @ApiOperation({ summary: 'Superadmin replace permissions assigned to a role' })
+  @ApiEnvelopeOk()
+  setRolePermissions(@Param('roleId') _roleId: string, @Body() _dto: SetRolePermissionsDto): void {}
+
+  @Post('permissions')
+  @ApiOperation({ summary: 'Superadmin create a dynamic permission' })
+  @ApiEnvelopeCreated()
+  createPermission(@Body() _dto: CreateRbacPermissionDto): void {}
+
+  @Get('permissions')
+  @ApiOperation({ summary: 'Superadmin list dynamic permissions' })
+  @ApiEnvelopeOk()
+  listPermissions(): void {}
+
+  @Patch('permissions/:permissionId')
+  @ApiOperation({ summary: 'Superadmin update a dynamic permission' })
+  @ApiEnvelopeOk()
+  updatePermission(
+    @Param('permissionId') _permissionId: string,
+    @Body() _dto: UpdateRbacPermissionDto,
+  ): void {}
+
+  @Delete('permissions/:permissionId')
+  @ApiOperation({ summary: 'Superadmin delete a non-system dynamic permission' })
+  @ApiEnvelopeOk()
+  deletePermission(@Param('permissionId') _permissionId: string): void {}
+
+  @Put('users/:userId/roles')
+  @ApiOperation({ summary: 'Superadmin replace dynamic roles assigned to a user' })
+  @ApiEnvelopeOk()
+  setUserRoles(@Param('userId') _userId: string, @Body() _dto: SetUserRolesDto): void {}
+}
+
 @ApiTags('users')
 @ApiBearerAuth()
 @Controller('admin/users')
 export class UsersDocsController {
+  @Post()
+  @ApiOperation({ summary: 'Admin create a user' })
+  @ApiEnvelopeCreated()
+  createUser(@Body() _dto: CreateManagedUserDto): void {}
+
   @Get()
   @ApiOperation({ summary: 'Admin list users' })
   @ApiEnvelopeOk()
   listUsers(@Query() _query: ListUsersQueryDto): void {}
 
+  @Get(':userId')
+  @ApiOperation({ summary: 'Admin get a user by id' })
+  @ApiEnvelopeOk()
+  getUser(@Param('userId') _userId: string): void {}
+
   @Patch(':userId')
   @ApiOperation({ summary: 'Admin update user profile, role, or phone number' })
   @ApiEnvelopeOk()
   updateUser(@Param('userId') _userId: string, @Body() _dto: UpdateUserDto): void {}
+
+  @Delete(':userId')
+  @ApiOperation({ summary: 'Admin delete a user' })
+  @ApiEnvelopeOk()
+  deleteUser(@Param('userId') _userId: string): void {}
 }

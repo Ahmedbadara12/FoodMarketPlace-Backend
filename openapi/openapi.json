@@ -8136,6 +8136,1644 @@
         ]
       }
     },
+    "/admin/roles": {
+      "post": {
+        "operationId": "RbacDocsController_createRole",
+        "summary": "Superadmin create a dynamic role",
+        "parameters": [
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRbacRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "key",
+                        "name",
+                        "description",
+                        "isSystem",
+                        "permissions",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "e348a2b8-8658-4d2f-8fd2-d8ad9c820010"
+                        },
+                        "key": {
+                          "type": "string",
+                          "example": "store_manager"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Store Manager"
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "Can manage assigned stores and operational orders."
+                        },
+                        "isSystem": {
+                          "type": "boolean",
+                          "example": false
+                        },
+                        "permissions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "key",
+                              "description",
+                              "isSystem",
+                              "createdAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "2b5f7aa2-f450-44e4-a224-2f4d9b820010"
+                              },
+                              "key": {
+                                "type": "string",
+                                "example": "stores:manage"
+                              },
+                              "description": {
+                                "type": "string",
+                                "example": "Create, update, verify, and delete merchant stores."
+                              },
+                              "isSystem": {
+                                "type": "boolean",
+                                "example": true
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T15:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                    "key": "store_manager",
+                    "name": "Store Manager",
+                    "description": "Can manage assigned stores and operational orders.",
+                    "isSystem": false,
+                    "permissions": [
+                      {
+                        "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                        "key": "stores:manage",
+                        "description": "Create, update, verify, and delete merchant stores.",
+                        "isSystem": true,
+                        "createdAt": "2026-07-10T15:00:00.000Z"
+                      }
+                    ],
+                    "createdAt": "2026-07-10T15:00:00.000Z",
+                    "updatedAt": "2026-07-10T15:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/admin/roles",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "rbac"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "RbacDocsController_listRoles",
+        "summary": "Superadmin list dynamic roles",
+        "parameters": [
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "key",
+                          "name",
+                          "description",
+                          "isSystem",
+                          "permissions",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "e348a2b8-8658-4d2f-8fd2-d8ad9c820010"
+                          },
+                          "key": {
+                            "type": "string",
+                            "example": "store_manager"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Store Manager"
+                          },
+                          "description": {
+                            "type": "string",
+                            "example": "Can manage assigned stores and operational orders."
+                          },
+                          "isSystem": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "permissions": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "id",
+                                "key",
+                                "description",
+                                "isSystem",
+                                "createdAt"
+                              ],
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "example": "2b5f7aa2-f450-44e4-a224-2f4d9b820010"
+                                },
+                                "key": {
+                                  "type": "string",
+                                  "example": "stores:manage"
+                                },
+                                "description": {
+                                  "type": "string",
+                                  "example": "Create, update, verify, and delete merchant stores."
+                                },
+                                "isSystem": {
+                                  "type": "boolean",
+                                  "example": true
+                                },
+                                "createdAt": {
+                                  "type": "string",
+                                  "example": "2026-07-10T15:00:00.000Z",
+                                  "format": "date-time"
+                                }
+                              }
+                            }
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2026-07-10T15:00:00.000Z",
+                            "format": "date-time"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "example": "2026-07-10T15:00:00.000Z",
+                            "format": "date-time"
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                      "key": "store_manager",
+                      "name": "Store Manager",
+                      "description": "Can manage assigned stores and operational orders.",
+                      "isSystem": false,
+                      "permissions": [
+                        {
+                          "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                          "key": "stores:manage",
+                          "description": "Create, update, verify, and delete merchant stores.",
+                          "isSystem": true,
+                          "createdAt": "2026-07-10T15:00:00.000Z"
+                        }
+                      ],
+                      "createdAt": "2026-07-10T15:00:00.000Z",
+                      "updatedAt": "2026-07-10T15:00:00.000Z"
+                    }
+                  ],
+                  "meta": {
+                    "path": "/admin/roles",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "rbac"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/roles/{roleId}": {
+      "get": {
+        "operationId": "RbacDocsController_getRole",
+        "summary": "Superadmin get a dynamic role",
+        "parameters": [
+          {
+            "name": "roleId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "key",
+                        "name",
+                        "description",
+                        "isSystem",
+                        "permissions",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "e348a2b8-8658-4d2f-8fd2-d8ad9c820010"
+                        },
+                        "key": {
+                          "type": "string",
+                          "example": "store_manager"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Store Manager"
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "Can manage assigned stores and operational orders."
+                        },
+                        "isSystem": {
+                          "type": "boolean",
+                          "example": false
+                        },
+                        "permissions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "key",
+                              "description",
+                              "isSystem",
+                              "createdAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "2b5f7aa2-f450-44e4-a224-2f4d9b820010"
+                              },
+                              "key": {
+                                "type": "string",
+                                "example": "stores:manage"
+                              },
+                              "description": {
+                                "type": "string",
+                                "example": "Create, update, verify, and delete merchant stores."
+                              },
+                              "isSystem": {
+                                "type": "boolean",
+                                "example": true
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T15:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                    "key": "store_manager",
+                    "name": "Store Manager",
+                    "description": "Can manage assigned stores and operational orders.",
+                    "isSystem": false,
+                    "permissions": [
+                      {
+                        "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                        "key": "stores:manage",
+                        "description": "Create, update, verify, and delete merchant stores.",
+                        "isSystem": true,
+                        "createdAt": "2026-07-10T15:00:00.000Z"
+                      }
+                    ],
+                    "createdAt": "2026-07-10T15:00:00.000Z",
+                    "updatedAt": "2026-07-10T15:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "rbac"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "RbacDocsController_updateRole",
+        "summary": "Superadmin update a dynamic role",
+        "parameters": [
+          {
+            "name": "roleId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRbacRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "key",
+                        "name",
+                        "description",
+                        "isSystem",
+                        "permissions",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "e348a2b8-8658-4d2f-8fd2-d8ad9c820010"
+                        },
+                        "key": {
+                          "type": "string",
+                          "example": "store_manager"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Senior Store Manager"
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "Can manage assigned stores and operational orders."
+                        },
+                        "isSystem": {
+                          "type": "boolean",
+                          "example": false
+                        },
+                        "permissions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "key",
+                              "description",
+                              "isSystem",
+                              "createdAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "2b5f7aa2-f450-44e4-a224-2f4d9b820010"
+                              },
+                              "key": {
+                                "type": "string",
+                                "example": "stores:manage"
+                              },
+                              "description": {
+                                "type": "string",
+                                "example": "Create, update, verify, and delete merchant stores."
+                              },
+                              "isSystem": {
+                                "type": "boolean",
+                                "example": true
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T15:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                    "key": "store_manager",
+                    "name": "Senior Store Manager",
+                    "description": "Can manage assigned stores and operational orders.",
+                    "isSystem": false,
+                    "permissions": [
+                      {
+                        "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                        "key": "stores:manage",
+                        "description": "Create, update, verify, and delete merchant stores.",
+                        "isSystem": true,
+                        "createdAt": "2026-07-10T15:00:00.000Z"
+                      }
+                    ],
+                    "createdAt": "2026-07-10T15:00:00.000Z",
+                    "updatedAt": "2026-07-10T15:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "rbac"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "RbacDocsController_deleteRole",
+        "summary": "Superadmin delete a non-system dynamic role",
+        "parameters": [
+          {
+            "name": "roleId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
+                  },
+                  "meta": {
+                    "path": "/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "rbac"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/roles/{roleId}/permissions": {
+      "put": {
+        "operationId": "RbacDocsController_setRolePermissions",
+        "summary": "Superadmin replace permissions assigned to a role",
+        "parameters": [
+          {
+            "name": "roleId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetRolePermissionsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
+                  },
+                  "meta": {
+                    "path": "/admin/roles/e348a2b8-8658-4d2f-8fd2-d8ad9c820010/permissions",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "rbac"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/permissions": {
+      "post": {
+        "operationId": "RbacDocsController_createPermission",
+        "summary": "Superadmin create a dynamic permission",
+        "parameters": [
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRbacPermissionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "key",
+                        "description",
+                        "isSystem",
+                        "createdAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "2b5f7aa2-f450-44e4-a224-2f4d9b820010"
+                        },
+                        "key": {
+                          "type": "string",
+                          "example": "analytics:read"
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "Read store analytics dashboards."
+                        },
+                        "isSystem": {
+                          "type": "boolean",
+                          "example": false
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                    "key": "analytics:read",
+                    "description": "Read store analytics dashboards.",
+                    "isSystem": false,
+                    "createdAt": "2026-07-10T15:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/admin/permissions",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "rbac"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "RbacDocsController_listPermissions",
+        "summary": "Superadmin list dynamic permissions",
+        "parameters": [
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "key",
+                          "description",
+                          "isSystem",
+                          "createdAt"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "2b5f7aa2-f450-44e4-a224-2f4d9b820010"
+                          },
+                          "key": {
+                            "type": "string",
+                            "example": "stores:manage"
+                          },
+                          "description": {
+                            "type": "string",
+                            "example": "Create, update, verify, and delete merchant stores."
+                          },
+                          "isSystem": {
+                            "type": "boolean",
+                            "example": true
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2026-07-10T15:00:00.000Z",
+                            "format": "date-time"
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                      "key": "stores:manage",
+                      "description": "Create, update, verify, and delete merchant stores.",
+                      "isSystem": true,
+                      "createdAt": "2026-07-10T15:00:00.000Z"
+                    }
+                  ],
+                  "meta": {
+                    "path": "/admin/permissions",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "rbac"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/permissions/{permissionId}": {
+      "patch": {
+        "operationId": "RbacDocsController_updatePermission",
+        "summary": "Superadmin update a dynamic permission",
+        "parameters": [
+          {
+            "name": "permissionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRbacPermissionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "key",
+                        "description",
+                        "isSystem",
+                        "createdAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "2b5f7aa2-f450-44e4-a224-2f4d9b820010"
+                        },
+                        "key": {
+                          "type": "string",
+                          "example": "stores:manage"
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "Manage merchant store records and verification."
+                        },
+                        "isSystem": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                    "key": "stores:manage",
+                    "description": "Manage merchant store records and verification.",
+                    "isSystem": true,
+                    "createdAt": "2026-07-10T15:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/admin/permissions/2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "rbac"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "RbacDocsController_deletePermission",
+        "summary": "Superadmin delete a non-system dynamic permission",
+        "parameters": [
+          {
+            "name": "permissionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
+                  },
+                  "meta": {
+                    "path": "/admin/permissions/2b5f7aa2-f450-44e4-a224-2f4d9b820010",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "rbac"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/users/{userId}/roles": {
+      "put": {
+        "operationId": "RbacDocsController_setUserRoles",
+        "summary": "Superadmin replace dynamic roles assigned to a user",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetUserRolesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
+                  },
+                  "meta": {
+                    "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa/roles",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "rbac"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/orders/{orderId}/review": {
       "post": {
         "operationId": "ReviewsDocsController_createReview",
@@ -8437,6 +10075,153 @@
       }
     },
     "/admin/users": {
+      "post": {
+        "operationId": "UsersDocsController_createUser",
+        "summary": "Admin create a user",
+        "parameters": [
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateManagedUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "name",
+                        "email",
+                        "role",
+                        "phoneNumber",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Mona Hassan"
+                        },
+                        "email": {
+                          "type": "string",
+                          "example": "operations.admin@foodrescue.eg"
+                        },
+                        "role": {
+                          "type": "string",
+                          "example": "admin"
+                        },
+                        "phoneNumber": {
+                          "type": "string",
+                          "example": "+201001234567"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:30:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "name": "Mona Hassan",
+                    "email": "operations.admin@foodrescue.eg",
+                    "role": "admin",
+                    "phoneNumber": "+201001234567",
+                    "createdAt": "2026-07-10T10:00:00.000Z",
+                    "updatedAt": "2026-07-10T10:30:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/admin/users",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
       "get": {
         "operationId": "UsersDocsController_listUsers",
         "summary": "Admin list users",
@@ -8688,6 +10473,151 @@
       }
     },
     "/admin/users/{userId}": {
+      "get": {
+        "operationId": "UsersDocsController_getUser",
+        "summary": "Admin get a user by id",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "name",
+                        "email",
+                        "role",
+                        "phoneNumber",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Mona Hassan"
+                        },
+                        "email": {
+                          "type": "string",
+                          "example": "mona@example.com"
+                        },
+                        "role": {
+                          "type": "string",
+                          "example": "consumer"
+                        },
+                        "phoneNumber": {
+                          "type": "string",
+                          "example": "+201001234567"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:30:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "name": "Mona Hassan",
+                    "email": "mona@example.com",
+                    "role": "consumer",
+                    "phoneNumber": "+201001234567",
+                    "createdAt": "2026-07-10T10:00:00.000Z",
+                    "updatedAt": "2026-07-10T10:30:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
       "patch": {
         "operationId": "UsersDocsController_updateUser",
         "summary": "Admin update user profile, role, or phone number",
@@ -8823,6 +10753,113 @@
                     "phoneNumber": "+201001234567",
                     "createdAt": "2026-07-10T10:00:00.000Z",
                     "updatedAt": "2026-07-10T10:30:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "UsersDocsController_deleteUser",
+        "summary": "Admin delete a user",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
                   },
                   "meta": {
                     "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
@@ -10626,6 +12663,108 @@
           }
         }
       },
+      "CreateRbacRoleDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "support_manager"
+          },
+          "name": {
+            "type": "string",
+            "example": "Support Manager"
+          },
+          "description": {
+            "type": "string",
+            "example": "Can support merchants and inspect orders."
+          }
+        },
+        "required": [
+          "key",
+          "name"
+        ]
+      },
+      "UpdateRbacRoleDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Support Manager"
+          },
+          "description": {
+            "type": "string",
+            "example": "Can support merchants and inspect orders."
+          }
+        }
+      },
+      "SetRolePermissionsDto": {
+        "type": "object",
+        "properties": {
+          "permissionIds": {
+            "example": [
+              "f21c6846-7487-4f7a-a771-c4b81ebcc111"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "permissionIds"
+        ]
+      },
+      "CreateRbacPermissionDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "reports:read"
+          },
+          "name": {
+            "type": "string",
+            "example": "Read Reports"
+          },
+          "description": {
+            "type": "string",
+            "example": "Allows viewing reporting dashboards."
+          }
+        },
+        "required": [
+          "key",
+          "name"
+        ]
+      },
+      "UpdateRbacPermissionDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Read Reports"
+          },
+          "description": {
+            "type": "string",
+            "example": "Allows viewing reporting dashboards."
+          }
+        }
+      },
+      "SetUserRolesDto": {
+        "type": "object",
+        "properties": {
+          "roleIds": {
+            "example": [
+              "0b4b9671-0454-4495-a771-0fded2360111"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "roleIds"
+        ]
+      },
       "CreateReviewDto": {
         "type": "object",
         "properties": {
@@ -10642,6 +12781,43 @@
         },
         "required": [
           "rating"
+        ]
+      },
+      "CreateManagedUserDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Support Admin"
+          },
+          "email": {
+            "type": "string",
+            "example": "support@example.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "StrongPass123!"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "consumer",
+              "merchant",
+              "admin",
+              "superadmin"
+            ],
+            "example": "admin"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "example": "+201000000009"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "password",
+          "role"
         ]
       },
       "UpdateUserDto": {

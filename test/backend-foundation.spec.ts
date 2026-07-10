@@ -12,6 +12,11 @@ import { FoodItemsModule } from '../src/modules/food-items/food-items.module';
 import { MerchantStoresModule } from '../src/modules/merchant-stores/merchant-stores.module';
 import { OrdersModule } from '../src/modules/orders/orders.module';
 import { PaymentsModule } from '../src/modules/payments/payments.module';
+import { RbacPermission } from '../src/modules/rbac/entities/rbac-permission.entity';
+import { RbacRole } from '../src/modules/rbac/entities/rbac-role.entity';
+import { RolePermission } from '../src/modules/rbac/entities/role-permission.entity';
+import { UserRoleAssignment } from '../src/modules/rbac/entities/user-role-assignment.entity';
+import { RbacModule } from '../src/modules/rbac/rbac.module';
 import { ReviewsModule } from '../src/modules/reviews/reviews.module';
 import { SurpriseBagsModule } from '../src/modules/surprise-bags/surprise-bags.module';
 import { UsersModule } from '../src/modules/users/users.module';
@@ -28,6 +33,7 @@ describe('backend foundation', () => {
     expect(imports).toContain(SurpriseBagsModule);
     expect(imports).toContain(OrdersModule);
     expect(imports).toContain(PaymentsModule);
+    expect(imports).toContain(RbacModule);
     expect(imports).toContain(ReviewsModule);
     expect(imports).toContain(AuditModule);
     expect(imports.some((moduleImport) => typeof moduleImport === 'object')).toBe(true);
@@ -37,7 +43,11 @@ describe('backend foundation', () => {
     expect(appDataSourceOptions.type).toBe('postgres');
     expect(appDataSourceOptions.entities).toContain(Category);
     expect(appDataSourceOptions.entities).toContain(FoodItem);
-    expect(appDataSourceOptions.entities).toHaveLength(11);
+    expect(appDataSourceOptions.entities).toContain(RbacRole);
+    expect(appDataSourceOptions.entities).toContain(RbacPermission);
+    expect(appDataSourceOptions.entities).toContain(RolePermission);
+    expect(appDataSourceOptions.entities).toContain(UserRoleAssignment);
+    expect(appDataSourceOptions.entities).toHaveLength(15);
 
     const indexNames = getMetadataArgsStorage().indices.map((index) => index.name);
     expect(indexNames).toContain('idx_merchant_stores_latitude_longitude');
@@ -52,6 +62,8 @@ describe('backend foundation', () => {
     expect(indexNames).toContain('idx_orders_status_expires_at');
     expect(indexNames).toContain('idx_payments_order_id_unique');
     expect(indexNames).toContain('idx_reviews_order_id_unique');
+    expect(indexNames).toContain('idx_rbac_roles_key_unique');
+    expect(indexNames).toContain('idx_rbac_permissions_key_unique');
     expect(indexNames).toContain('idx_audit_logs_actor_created_at');
     expect(indexNames).toContain('idx_audit_logs_resource');
   });

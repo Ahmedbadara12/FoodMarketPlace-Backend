@@ -1,10 +1,14 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import * as bcrypt from 'bcrypt';
 import { FindOptionsWhere, ILike, Repository } from 'typeorm';
 import { PaginatedResult } from '../../common/pagination/paginated-result.interface';
 import { normalizePagination, toPaginatedResult } from '../../common/pagination/pagination.util';
+import { CreateManagedUserDto } from './dto/create-managed-user.dto';
 import { ListUsersQueryDto } from './dto/list-users-query.dto';
 import { User, UserRole } from './entities/user.entity';
+
+const MANAGED_USER_PASSWORD_HASH_ROUNDS = 12;
 
 export interface CreateUserInput {
   name: string;
@@ -101,12 +105,37 @@ export class UsersService {
     return toPaginatedResult(items, totalItems, page, limit);
   }
 
-  async updateUser(id: string, input: UpdateUserInput): Promise<User> {
+  async createManagedUser(dto: CreateManagedUserDto): Promise<User> {
+    const email = dto.email.toLowerCase();
+    const existingUser = await this.usersRepository.findOne({ where: { email } });
+
+    if (existingUser) {
+      throw new ConflictException('Email is already registered');
+    }
+
+    const password = await bcrypt.hash(dto.password, MANAGED_USER_PASSWORD_HASH_ROUNDS);
+
+    return this.create({
+      name: dto.name,
+      email,
+      password,
+      role: dto.role,
+      phoneNumber: dto.phoneNumber ?? null,
+    });
+  }
+
+  async getUser(id: string): Promise<User> {
     const user = await this.findById(id);
 
     if (!user) {
       throw new NotFoundException('User not found');
     }
+
+    return user;
+  }
+
+  async updateUser(id: string, input: UpdateUserInput): Promise<User> {
+    const user = await this.getUser(id);
 
     if (input.email && input.email.toLowerCase() !== user.email.toLowerCase()) {
       const existingUser = await this.findByEmail(input.email);
@@ -125,6 +154,13 @@ export class UsersService {
     });
 
     return this.usersRepository.save(user);
+  }
+
+  async deleteUser(id: string): Promise<{ success: true }> {
+    await this.getUser(id);
+    await this.usersRepository.delete(id);
+
+    return { success: true };
   }
 
   private buildListUsersWhere(query: ListUsersQueryDto): FindOptionsWhere<User>[] | FindOptionsWhere<User> | undefined {
