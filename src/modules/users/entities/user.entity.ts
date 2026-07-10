@@ -1,0 +1,59 @@
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  Index,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
+import { MerchantStore } from '../../merchant-stores/entities/merchant-store.entity';
+import { Order } from '../../orders/entities/order.entity';
+import { Review } from '../../reviews/entities/review.entity';
+
+export enum UserRole {
+  CONSUMER = 'consumer',
+  MERCHANT = 'merchant',
+  ADMIN = 'admin',
+}
+
+@Entity({ name: 'users' })
+@Index('idx_users_email_unique', ['email'], { unique: true })
+export class User {
+  @PrimaryGeneratedColumn('uuid')
+  id!: string;
+
+  @Column({ type: 'varchar', length: 120 })
+  name!: string;
+
+  @Column({ type: 'varchar', length: 255 })
+  email!: string;
+
+  @Column({ type: 'varchar', length: 255, select: false })
+  password!: string;
+
+  @Column({
+    type: 'enum',
+    enum: UserRole,
+    default: UserRole.CONSUMER,
+  })
+  role!: UserRole;
+
+  @Column({ type: 'varchar', length: 32, nullable: true })
+  phoneNumber!: string | null;
+
+  @OneToMany(() => MerchantStore, (store) => store.user)
+  merchantStores!: MerchantStore[];
+
+  @OneToMany(() => Order, (order) => order.consumer)
+  orders!: Order[];
+
+  @OneToMany(() => Review, (review) => review.consumer)
+  reviews!: Review[];
+
+  @CreateDateColumn({ type: 'timestamptz' })
+  createdAt!: Date;
+
+  @UpdateDateColumn({ type: 'timestamptz' })
+  updatedAt!: Date;
+}

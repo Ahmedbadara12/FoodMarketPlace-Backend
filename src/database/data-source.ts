@@ -1,0 +1,29 @@
+import 'reflect-metadata';
+import { DataSource } from 'typeorm';
+import { type PostgresConnectionOptions } from 'typeorm/driver/postgres/PostgresConnectionOptions';
+import { MerchantStore } from '../modules/merchant-stores/entities/merchant-store.entity';
+import { Order } from '../modules/orders/entities/order.entity';
+import { Review } from '../modules/reviews/entities/review.entity';
+import { SurpriseBag } from '../modules/surprise-bags/entities/surprise-bag.entity';
+import { User } from '../modules/users/entities/user.entity';
+
+export const appDataSourceOptions: PostgresConnectionOptions = {
+  type: 'postgres',
+  host: process.env.DATABASE_HOST ?? 'localhost',
+  port: Number(process.env.DATABASE_PORT ?? 5432),
+  username: process.env.DATABASE_USER ?? 'postgres',
+  password: process.env.DATABASE_PASSWORD ?? 'postgres',
+  database: process.env.DATABASE_NAME ?? 'food_rescue_marketplace',
+  ssl:
+    process.env.DATABASE_SSL === 'true'
+      ? {
+          rejectUnauthorized: false,
+        }
+      : false,
+  entities: [User, MerchantStore, SurpriseBag, Order, Review],
+  migrations: [`${__dirname}/migrations/*{.ts,.js}`],
+  synchronize: false,
+  logging: process.env.NODE_ENV !== 'production' && process.env.TYPEORM_LOGGING === 'true',
+};
+
+export default new DataSource(appDataSourceOptions);
