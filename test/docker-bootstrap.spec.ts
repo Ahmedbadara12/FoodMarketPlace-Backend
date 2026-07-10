@@ -41,7 +41,7 @@ describe('docker bootstrap configuration', () => {
 
     expect(dockerfile).toContain('npm ci --omit=dev');
     expect(dockerfile).toContain('USER node');
-    expect(dockerfile).toContain('CMD ["npm", "run", "start:prod"]');
+    expect(dockerfile).toContain('CMD ["sh", "-c", "npm run migration:run:prod && npm run start:prod"]');
     expect(dockerfile).not.toContain('COPY --from=build /app/src/modules ./src/modules');
   });
 

@@ -23,4 +23,4 @@ COPY --chown=node:node --from=build /app/dist ./dist
 RUN mkdir -p uploads && chown node:node uploads
 USER node
 EXPOSE 3000
-CMD ["npm", "run", "start:prod"]
+CMD ["sh", "-c", "npm run migration:run:prod && npm run start:prod"]
