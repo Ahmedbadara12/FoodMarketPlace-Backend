@@ -38,7 +38,27 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "uptime",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "example": "ok"
+                        },
+                        "uptime": {
+                          "type": "number",
+                          "example": 120.53
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -66,6 +86,19 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "status": "ok",
+                    "uptime": 120.53,
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/health",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -114,7 +147,27 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "database",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "example": "ready"
+                        },
+                        "database": {
+                          "type": "string",
+                          "example": "ok"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -142,6 +195,19 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "status": "ready",
+                    "database": "ok",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/health/ready",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -209,7 +275,36 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "filename",
+                        "originalName",
+                        "mimeType",
+                        "size",
+                        "url"
+                      ],
+                      "properties": {
+                        "filename": {
+                          "type": "string",
+                          "example": "b0c1f250-10df-4471-b6f6-1ccaf8a6e111.webp"
+                        },
+                        "originalName": {
+                          "type": "string",
+                          "example": "bag-photo.webp"
+                        },
+                        "mimeType": {
+                          "type": "string",
+                          "example": "image/webp"
+                        },
+                        "size": {
+                          "type": "number",
+                          "example": 245760
+                        },
+                        "url": {
+                          "type": "string",
+                          "example": "/uploads/b0c1f250-10df-4471-b6f6-1ccaf8a6e111.webp"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -237,6 +332,21 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "filename": "b0c1f250-10df-4471-b6f6-1ccaf8a6e111.webp",
+                    "originalName": "bag-photo.webp",
+                    "mimeType": "image/webp",
+                    "size": 245760,
+                    "url": "/uploads/b0c1f250-10df-4471-b6f6-1ccaf8a6e111.webp"
+                  },
+                  "meta": {
+                    "path": "/uploads/images",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -274,6 +384,297 @@
         },
         "tags": [
           "uploads"
+        ]
+      }
+    },
+    "/admin/audit-logs": {
+      "get": {
+        "operationId": "AuditDocsController_listAuditLogs",
+        "summary": "Admin list of security and operational audit logs",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "action",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "auth.login",
+                "auth.logout",
+                "user.updated",
+                "store.updated",
+                "store.verified",
+                "store.deleted",
+                "payment.confirmed",
+                "image.uploaded"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "resourceType",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "auth",
+                "user",
+                "store",
+                "payment",
+                "upload"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "resourceId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "actorUserId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "items",
+                        "pagination"
+                      ],
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "actorUserId",
+                              "action",
+                              "resourceType",
+                              "resourceId",
+                              "metadata",
+                              "ipAddress",
+                              "userAgent",
+                              "createdAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "a3f5428f-442c-4d50-9464-ecf4de7d7010"
+                              },
+                              "actorUserId": {
+                                "type": "string",
+                                "example": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111"
+                              },
+                              "action": {
+                                "type": "string",
+                                "example": "store.verified"
+                              },
+                              "resourceType": {
+                                "type": "string",
+                                "example": "store"
+                              },
+                              "resourceId": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "metadata": {
+                                "type": "object",
+                                "required": [
+                                  "isVerified"
+                                ],
+                                "properties": {
+                                  "isVerified": {
+                                    "type": "boolean",
+                                    "example": true
+                                  }
+                                }
+                              },
+                              "ipAddress": {
+                                "type": "string",
+                                "example": "127.0.0.1"
+                              },
+                              "userAgent": {
+                                "type": "string",
+                                "example": "Mozilla/5.0"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T15:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "pagination": {
+                          "type": "object",
+                          "required": [
+                            "page",
+                            "limit",
+                            "totalItems",
+                            "totalPages",
+                            "hasNextPage",
+                            "hasPreviousPage"
+                          ],
+                          "properties": {
+                            "page": {
+                              "type": "number",
+                              "example": 1
+                            },
+                            "limit": {
+                              "type": "number",
+                              "example": 20
+                            },
+                            "totalItems": {
+                              "type": "number",
+                              "example": 1
+                            },
+                            "totalPages": {
+                              "type": "number",
+                              "example": 1
+                            },
+                            "hasNextPage": {
+                              "type": "boolean",
+                              "example": false
+                            },
+                            "hasPreviousPage": {
+                              "type": "boolean",
+                              "example": false
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "items": [
+                      {
+                        "id": "a3f5428f-442c-4d50-9464-ecf4de7d7010",
+                        "actorUserId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                        "action": "store.verified",
+                        "resourceType": "store",
+                        "resourceId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "metadata": {
+                          "isVerified": true
+                        },
+                        "ipAddress": "127.0.0.1",
+                        "userAgent": "Mozilla/5.0",
+                        "createdAt": "2026-07-10T15:00:00.000Z"
+                      }
+                    ],
+                    "pagination": {
+                      "page": 1,
+                      "limit": 20,
+                      "totalItems": 1,
+                      "totalPages": 1,
+                      "hasNextPage": false,
+                      "hasPreviousPage": false
+                    }
+                  },
+                  "meta": {
+                    "path": "/admin/audit-logs",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "audit"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
         ]
       }
     },
@@ -322,7 +723,147 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "storeId",
+                        "totals",
+                        "topCategories",
+                        "topBags",
+                        "insights"
+                      ],
+                      "properties": {
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "totals": {
+                          "type": "object",
+                          "required": [
+                            "orders",
+                            "paid",
+                            "claimed",
+                            "cancelled",
+                            "grossRevenue",
+                            "averageOrderValue",
+                            "itemsSold"
+                          ],
+                          "properties": {
+                            "orders": {
+                              "type": "number",
+                              "example": 14
+                            },
+                            "paid": {
+                              "type": "number",
+                              "example": 6
+                            },
+                            "claimed": {
+                              "type": "number",
+                              "example": 7
+                            },
+                            "cancelled": {
+                              "type": "number",
+                              "example": 1
+                            },
+                            "grossRevenue": {
+                              "type": "string",
+                              "example": "1850.00"
+                            },
+                            "averageOrderValue": {
+                              "type": "string",
+                              "example": "142.31"
+                            },
+                            "itemsSold": {
+                              "type": "number",
+                              "example": 26
+                            }
+                          }
+                        },
+                        "topCategories": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "category",
+                              "orders",
+                              "revenue",
+                              "quantity"
+                            ],
+                            "properties": {
+                              "category": {
+                                "type": "string",
+                                "example": "bakery"
+                              },
+                              "orders": {
+                                "type": "number",
+                                "example": 10
+                              },
+                              "revenue": {
+                                "type": "string",
+                                "example": "1450.00"
+                              },
+                              "quantity": {
+                                "type": "number",
+                                "example": 20
+                              }
+                            }
+                          }
+                        },
+                        "topBags": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "title",
+                              "orders",
+                              "revenue",
+                              "quantity"
+                            ],
+                            "properties": {
+                              "title": {
+                                "type": "string",
+                                "example": "Evening bakery box"
+                              },
+                              "orders": {
+                                "type": "number",
+                                "example": 8
+                              },
+                              "revenue": {
+                                "type": "string",
+                                "example": "1200.00"
+                              },
+                              "quantity": {
+                                "type": "number",
+                                "example": 16
+                              }
+                            }
+                          }
+                        },
+                        "insights": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "type",
+                              "severity",
+                              "message"
+                            ],
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "example": "top_category"
+                              },
+                              "severity": {
+                                "type": "string",
+                                "example": "info"
+                              },
+                              "message": {
+                                "type": "string",
+                                "example": "bakery is your strongest category."
+                              }
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -350,6 +891,49 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "totals": {
+                      "orders": 14,
+                      "paid": 6,
+                      "claimed": 7,
+                      "cancelled": 1,
+                      "grossRevenue": "1850.00",
+                      "averageOrderValue": "142.31",
+                      "itemsSold": 26
+                    },
+                    "topCategories": [
+                      {
+                        "category": "bakery",
+                        "orders": 10,
+                        "revenue": "1450.00",
+                        "quantity": 20
+                      }
+                    ],
+                    "topBags": [
+                      {
+                        "title": "Evening bakery box",
+                        "orders": 8,
+                        "revenue": "1200.00",
+                        "quantity": 16
+                      }
+                    ],
+                    "insights": [
+                      {
+                        "type": "top_category",
+                        "severity": "info",
+                        "message": "bakery is your strongest category."
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/analytics",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -413,7 +997,178 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "provider",
+                        "language",
+                        "answer",
+                        "suggestions",
+                        "analytics"
+                      ],
+                      "properties": {
+                        "provider": {
+                          "type": "string",
+                          "example": "free_rules"
+                        },
+                        "language": {
+                          "type": "string",
+                          "example": "en"
+                        },
+                        "answer": {
+                          "type": "string",
+                          "example": "Your store has 14 orders with 1850.00 EGP gross revenue."
+                        },
+                        "suggestions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "Increase quantity for Evening bakery box when similar surplus is available."
+                          }
+                        },
+                        "analytics": {
+                          "type": "object",
+                          "required": [
+                            "storeId",
+                            "totals",
+                            "topCategories",
+                            "topBags",
+                            "insights"
+                          ],
+                          "properties": {
+                            "storeId": {
+                              "type": "string",
+                              "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                            },
+                            "totals": {
+                              "type": "object",
+                              "required": [
+                                "orders",
+                                "paid",
+                                "claimed",
+                                "cancelled",
+                                "grossRevenue",
+                                "averageOrderValue",
+                                "itemsSold"
+                              ],
+                              "properties": {
+                                "orders": {
+                                  "type": "number",
+                                  "example": 14
+                                },
+                                "paid": {
+                                  "type": "number",
+                                  "example": 6
+                                },
+                                "claimed": {
+                                  "type": "number",
+                                  "example": 7
+                                },
+                                "cancelled": {
+                                  "type": "number",
+                                  "example": 1
+                                },
+                                "grossRevenue": {
+                                  "type": "string",
+                                  "example": "1850.00"
+                                },
+                                "averageOrderValue": {
+                                  "type": "string",
+                                  "example": "142.31"
+                                },
+                                "itemsSold": {
+                                  "type": "number",
+                                  "example": 26
+                                }
+                              }
+                            },
+                            "topCategories": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "required": [
+                                  "category",
+                                  "orders",
+                                  "revenue",
+                                  "quantity"
+                                ],
+                                "properties": {
+                                  "category": {
+                                    "type": "string",
+                                    "example": "bakery"
+                                  },
+                                  "orders": {
+                                    "type": "number",
+                                    "example": 10
+                                  },
+                                  "revenue": {
+                                    "type": "string",
+                                    "example": "1450.00"
+                                  },
+                                  "quantity": {
+                                    "type": "number",
+                                    "example": 20
+                                  }
+                                }
+                              }
+                            },
+                            "topBags": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "required": [
+                                  "title",
+                                  "orders",
+                                  "revenue",
+                                  "quantity"
+                                ],
+                                "properties": {
+                                  "title": {
+                                    "type": "string",
+                                    "example": "Evening bakery box"
+                                  },
+                                  "orders": {
+                                    "type": "number",
+                                    "example": 8
+                                  },
+                                  "revenue": {
+                                    "type": "string",
+                                    "example": "1200.00"
+                                  },
+                                  "quantity": {
+                                    "type": "number",
+                                    "example": 16
+                                  }
+                                }
+                              }
+                            },
+                            "insights": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "required": [
+                                  "type",
+                                  "severity",
+                                  "message"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "example": "top_category"
+                                  },
+                                  "severity": {
+                                    "type": "string",
+                                    "example": "info"
+                                  },
+                                  "message": {
+                                    "type": "string",
+                                    "example": "bakery is your strongest category."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -441,6 +1196,57 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "provider": "free_rules",
+                    "language": "en",
+                    "answer": "Your store has 14 orders with 1850.00 EGP gross revenue.",
+                    "suggestions": [
+                      "Increase quantity for Evening bakery box when similar surplus is available."
+                    ],
+                    "analytics": {
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "totals": {
+                        "orders": 14,
+                        "paid": 6,
+                        "claimed": 7,
+                        "cancelled": 1,
+                        "grossRevenue": "1850.00",
+                        "averageOrderValue": "142.31",
+                        "itemsSold": 26
+                      },
+                      "topCategories": [
+                        {
+                          "category": "bakery",
+                          "orders": 10,
+                          "revenue": "1450.00",
+                          "quantity": 20
+                        }
+                      ],
+                      "topBags": [
+                        {
+                          "title": "Evening bakery box",
+                          "orders": 8,
+                          "revenue": "1200.00",
+                          "quantity": 16
+                        }
+                      ],
+                      "insights": [
+                        {
+                          "type": "top_category",
+                          "severity": "info",
+                          "message": "bakery is your strongest category."
+                        }
+                      ]
+                    }
+                  },
+                  "meta": {
+                    "path": "/assistant/chat",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -504,7 +1310,61 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "accessToken",
+                        "user"
+                      ],
+                      "properties": {
+                        "accessToken": {
+                          "type": "string",
+                          "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example"
+                        },
+                        "user": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "name",
+                            "email",
+                            "role",
+                            "phoneNumber",
+                            "createdAt",
+                            "updatedAt"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "Mona Hassan"
+                            },
+                            "email": {
+                              "type": "string",
+                              "example": "mona@example.com"
+                            },
+                            "role": {
+                              "type": "string",
+                              "example": "consumer"
+                            },
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+201001234567"
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "example": "2026-07-10T10:00:00.000Z",
+                              "format": "date-time"
+                            },
+                            "updatedAt": {
+                              "type": "string",
+                              "example": "2026-07-10T10:30:00.000Z",
+                              "format": "date-time"
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -532,6 +1392,26 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example",
+                    "user": {
+                      "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                      "name": "Mona Hassan",
+                      "email": "mona@example.com",
+                      "role": "consumer",
+                      "phoneNumber": "+201001234567",
+                      "createdAt": "2026-07-10T10:00:00.000Z",
+                      "updatedAt": "2026-07-10T10:30:00.000Z"
+                    }
+                  },
+                  "meta": {
+                    "path": "/auth/register",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -590,7 +1470,61 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "accessToken",
+                        "user"
+                      ],
+                      "properties": {
+                        "accessToken": {
+                          "type": "string",
+                          "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example"
+                        },
+                        "user": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "name",
+                            "email",
+                            "role",
+                            "phoneNumber",
+                            "createdAt",
+                            "updatedAt"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "Mona Hassan"
+                            },
+                            "email": {
+                              "type": "string",
+                              "example": "mona@example.com"
+                            },
+                            "role": {
+                              "type": "string",
+                              "example": "consumer"
+                            },
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+201001234567"
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "example": "2026-07-10T10:00:00.000Z",
+                              "format": "date-time"
+                            },
+                            "updatedAt": {
+                              "type": "string",
+                              "example": "2026-07-10T10:30:00.000Z",
+                              "format": "date-time"
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -618,6 +1552,26 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example",
+                    "user": {
+                      "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                      "name": "Mona Hassan",
+                      "email": "mona@example.com",
+                      "role": "consumer",
+                      "phoneNumber": "+201001234567",
+                      "createdAt": "2026-07-10T10:00:00.000Z",
+                      "updatedAt": "2026-07-10T10:30:00.000Z"
+                    }
+                  },
+                  "meta": {
+                    "path": "/auth/login",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -666,7 +1620,48 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "name",
+                        "email",
+                        "role",
+                        "phoneNumber",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Mona Hassan"
+                        },
+                        "email": {
+                          "type": "string",
+                          "example": "mona@example.com"
+                        },
+                        "role": {
+                          "type": "string",
+                          "example": "consumer"
+                        },
+                        "phoneNumber": {
+                          "type": "string",
+                          "example": "+201001234567"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:30:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -694,6 +1689,23 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "name": "Mona Hassan",
+                    "email": "mona@example.com",
+                    "role": "consumer",
+                    "phoneNumber": "+201001234567",
+                    "createdAt": "2026-07-10T10:00:00.000Z",
+                    "updatedAt": "2026-07-10T10:30:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/auth/me",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -747,7 +1759,61 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "accessToken",
+                        "user"
+                      ],
+                      "properties": {
+                        "accessToken": {
+                          "type": "string",
+                          "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.rotated"
+                        },
+                        "user": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "name",
+                            "email",
+                            "role",
+                            "phoneNumber",
+                            "createdAt",
+                            "updatedAt"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "Mona Hassan"
+                            },
+                            "email": {
+                              "type": "string",
+                              "example": "mona@example.com"
+                            },
+                            "role": {
+                              "type": "string",
+                              "example": "consumer"
+                            },
+                            "phoneNumber": {
+                              "type": "string",
+                              "example": "+201001234567"
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "example": "2026-07-10T10:00:00.000Z",
+                              "format": "date-time"
+                            },
+                            "updatedAt": {
+                              "type": "string",
+                              "example": "2026-07-10T10:30:00.000Z",
+                              "format": "date-time"
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -775,6 +1841,26 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.rotated",
+                    "user": {
+                      "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                      "name": "Mona Hassan",
+                      "email": "mona@example.com",
+                      "role": "consumer",
+                      "phoneNumber": "+201001234567",
+                      "createdAt": "2026-07-10T10:00:00.000Z",
+                      "updatedAt": "2026-07-10T10:30:00.000Z"
+                    }
+                  },
+                  "meta": {
+                    "path": "/auth/refresh",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -828,7 +1914,16 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -856,6 +1951,17 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
+                  },
+                  "meta": {
+                    "path": "/auth/logout",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -919,7 +2025,16 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -947,6 +2062,17 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
+                  },
+                  "meta": {
+                    "path": "/auth/forgot-password",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -1005,7 +2131,16 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -1033,6 +2168,17 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
+                  },
+                  "meta": {
+                    "path": "/auth/reset-password",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -1081,7 +2227,132 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "consumerId",
+                        "storeId",
+                        "status",
+                        "items"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "cd96e340-80f1-4f65-a57f-c5f4c05ad010"
+                        },
+                        "consumerId": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "active"
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "bagId",
+                              "quantity",
+                              "unitPriceSnapshot",
+                              "bag"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "0bb4bd4d-2c79-4e13-8780-b236c20ea010"
+                              },
+                              "bagId": {
+                                "type": "string",
+                                "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                              },
+                              "quantity": {
+                                "type": "number",
+                                "example": 2
+                              },
+                              "unitPriceSnapshot": {
+                                "type": "string",
+                                "example": "75.00"
+                              },
+                              "bag": {
+                                "type": "object",
+                                "required": [
+                                  "id",
+                                  "storeId",
+                                  "title",
+                                  "description",
+                                  "imageUrl",
+                                  "category",
+                                  "originalPrice",
+                                  "discountedPrice",
+                                  "availableQuantity",
+                                  "status",
+                                  "createdAt",
+                                  "expirationTime"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                                  },
+                                  "storeId": {
+                                    "type": "string",
+                                    "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                  },
+                                  "title": {
+                                    "type": "string",
+                                    "example": "Evening bakery box"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "example": "A mixed box of fresh pastries and bread from today."
+                                  },
+                                  "imageUrl": {
+                                    "type": "string",
+                                    "example": "/uploads/evening-bakery-box.webp"
+                                  },
+                                  "category": {
+                                    "type": "string",
+                                    "example": "bakery"
+                                  },
+                                  "originalPrice": {
+                                    "type": "string",
+                                    "example": "180.00"
+                                  },
+                                  "discountedPrice": {
+                                    "type": "string",
+                                    "example": "75.00"
+                                  },
+                                  "availableQuantity": {
+                                    "type": "number",
+                                    "example": 4
+                                  },
+                                  "status": {
+                                    "type": "string",
+                                    "example": "active"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "example": "2026-07-10T11:00:00.000Z",
+                                    "format": "date-time"
+                                  },
+                                  "expirationTime": {
+                                    "type": "string",
+                                    "example": "2026-07-10T21:00:00.000Z",
+                                    "format": "date-time"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -1109,6 +2380,42 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "cd96e340-80f1-4f65-a57f-c5f4c05ad010",
+                    "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "status": "active",
+                    "items": [
+                      {
+                        "id": "0bb4bd4d-2c79-4e13-8780-b236c20ea010",
+                        "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                        "quantity": 2,
+                        "unitPriceSnapshot": "75.00",
+                        "bag": {
+                          "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                          "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                          "title": "Evening bakery box",
+                          "description": "A mixed box of fresh pastries and bread from today.",
+                          "imageUrl": "/uploads/evening-bakery-box.webp",
+                          "category": "bakery",
+                          "originalPrice": "180.00",
+                          "discountedPrice": "75.00",
+                          "availableQuantity": 4,
+                          "status": "active",
+                          "createdAt": "2026-07-10T11:00:00.000Z",
+                          "expirationTime": "2026-07-10T21:00:00.000Z"
+                        }
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "path": "/cart",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -1160,7 +2467,36 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "consumerId",
+                        "storeId",
+                        "status",
+                        "items"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "cd96e340-80f1-4f65-a57f-c5f4c05ad010"
+                        },
+                        "consumerId": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "active"
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {}
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -1188,6 +2524,21 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "cd96e340-80f1-4f65-a57f-c5f4c05ad010",
+                    "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "status": "active",
+                    "items": []
+                  },
+                  "meta": {
+                    "path": "/cart",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -1251,7 +2602,132 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "consumerId",
+                        "storeId",
+                        "status",
+                        "items"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "cd96e340-80f1-4f65-a57f-c5f4c05ad010"
+                        },
+                        "consumerId": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "active"
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "bagId",
+                              "quantity",
+                              "unitPriceSnapshot",
+                              "bag"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "0bb4bd4d-2c79-4e13-8780-b236c20ea010"
+                              },
+                              "bagId": {
+                                "type": "string",
+                                "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                              },
+                              "quantity": {
+                                "type": "number",
+                                "example": 2
+                              },
+                              "unitPriceSnapshot": {
+                                "type": "string",
+                                "example": "75.00"
+                              },
+                              "bag": {
+                                "type": "object",
+                                "required": [
+                                  "id",
+                                  "storeId",
+                                  "title",
+                                  "description",
+                                  "imageUrl",
+                                  "category",
+                                  "originalPrice",
+                                  "discountedPrice",
+                                  "availableQuantity",
+                                  "status",
+                                  "createdAt",
+                                  "expirationTime"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                                  },
+                                  "storeId": {
+                                    "type": "string",
+                                    "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                  },
+                                  "title": {
+                                    "type": "string",
+                                    "example": "Evening bakery box"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "example": "A mixed box of fresh pastries and bread from today."
+                                  },
+                                  "imageUrl": {
+                                    "type": "string",
+                                    "example": "/uploads/evening-bakery-box.webp"
+                                  },
+                                  "category": {
+                                    "type": "string",
+                                    "example": "bakery"
+                                  },
+                                  "originalPrice": {
+                                    "type": "string",
+                                    "example": "180.00"
+                                  },
+                                  "discountedPrice": {
+                                    "type": "string",
+                                    "example": "75.00"
+                                  },
+                                  "availableQuantity": {
+                                    "type": "number",
+                                    "example": 4
+                                  },
+                                  "status": {
+                                    "type": "string",
+                                    "example": "active"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "example": "2026-07-10T11:00:00.000Z",
+                                    "format": "date-time"
+                                  },
+                                  "expirationTime": {
+                                    "type": "string",
+                                    "example": "2026-07-10T21:00:00.000Z",
+                                    "format": "date-time"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -1279,6 +2755,42 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "cd96e340-80f1-4f65-a57f-c5f4c05ad010",
+                    "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "status": "active",
+                    "items": [
+                      {
+                        "id": "0bb4bd4d-2c79-4e13-8780-b236c20ea010",
+                        "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                        "quantity": 2,
+                        "unitPriceSnapshot": "75.00",
+                        "bag": {
+                          "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                          "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                          "title": "Evening bakery box",
+                          "description": "A mixed box of fresh pastries and bread from today.",
+                          "imageUrl": "/uploads/evening-bakery-box.webp",
+                          "category": "bakery",
+                          "originalPrice": "180.00",
+                          "discountedPrice": "75.00",
+                          "availableQuantity": 4,
+                          "status": "active",
+                          "createdAt": "2026-07-10T11:00:00.000Z",
+                          "expirationTime": "2026-07-10T21:00:00.000Z"
+                        }
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "path": "/cart/items",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -1350,7 +2862,132 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "consumerId",
+                        "storeId",
+                        "status",
+                        "items"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "cd96e340-80f1-4f65-a57f-c5f4c05ad010"
+                        },
+                        "consumerId": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "active"
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "bagId",
+                              "quantity",
+                              "unitPriceSnapshot",
+                              "bag"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "0bb4bd4d-2c79-4e13-8780-b236c20ea010"
+                              },
+                              "bagId": {
+                                "type": "string",
+                                "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                              },
+                              "quantity": {
+                                "type": "number",
+                                "example": 3
+                              },
+                              "unitPriceSnapshot": {
+                                "type": "string",
+                                "example": "75.00"
+                              },
+                              "bag": {
+                                "type": "object",
+                                "required": [
+                                  "id",
+                                  "storeId",
+                                  "title",
+                                  "description",
+                                  "imageUrl",
+                                  "category",
+                                  "originalPrice",
+                                  "discountedPrice",
+                                  "availableQuantity",
+                                  "status",
+                                  "createdAt",
+                                  "expirationTime"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                                  },
+                                  "storeId": {
+                                    "type": "string",
+                                    "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                                  },
+                                  "title": {
+                                    "type": "string",
+                                    "example": "Evening bakery box"
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "example": "A mixed box of fresh pastries and bread from today."
+                                  },
+                                  "imageUrl": {
+                                    "type": "string",
+                                    "example": "/uploads/evening-bakery-box.webp"
+                                  },
+                                  "category": {
+                                    "type": "string",
+                                    "example": "bakery"
+                                  },
+                                  "originalPrice": {
+                                    "type": "string",
+                                    "example": "180.00"
+                                  },
+                                  "discountedPrice": {
+                                    "type": "string",
+                                    "example": "75.00"
+                                  },
+                                  "availableQuantity": {
+                                    "type": "number",
+                                    "example": 4
+                                  },
+                                  "status": {
+                                    "type": "string",
+                                    "example": "active"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "example": "2026-07-10T11:00:00.000Z",
+                                    "format": "date-time"
+                                  },
+                                  "expirationTime": {
+                                    "type": "string",
+                                    "example": "2026-07-10T21:00:00.000Z",
+                                    "format": "date-time"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -1378,6 +3015,42 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "cd96e340-80f1-4f65-a57f-c5f4c05ad010",
+                    "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "status": "active",
+                    "items": [
+                      {
+                        "id": "0bb4bd4d-2c79-4e13-8780-b236c20ea010",
+                        "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                        "quantity": 3,
+                        "unitPriceSnapshot": "75.00",
+                        "bag": {
+                          "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                          "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                          "title": "Evening bakery box",
+                          "description": "A mixed box of fresh pastries and bread from today.",
+                          "imageUrl": "/uploads/evening-bakery-box.webp",
+                          "category": "bakery",
+                          "originalPrice": "180.00",
+                          "discountedPrice": "75.00",
+                          "availableQuantity": 4,
+                          "status": "active",
+                          "createdAt": "2026-07-10T11:00:00.000Z",
+                          "expirationTime": "2026-07-10T21:00:00.000Z"
+                        }
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "path": "/cart/items/0bb4bd4d-2c79-4e13-8780-b236c20ea010",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -1437,7 +3110,36 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "consumerId",
+                        "storeId",
+                        "status",
+                        "items"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "cd96e340-80f1-4f65-a57f-c5f4c05ad010"
+                        },
+                        "consumerId": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "active"
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {}
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -1465,6 +3167,21 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "cd96e340-80f1-4f65-a57f-c5f4c05ad010",
+                    "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "status": "active",
+                    "items": []
+                  },
+                  "meta": {
+                    "path": "/cart/items/0bb4bd4d-2c79-4e13-8780-b236c20ea010",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -1518,7 +3235,173 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "orders",
+                        "payments",
+                        "cart"
+                      ],
+                      "properties": {
+                        "orders": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "consumerId",
+                              "bagId",
+                              "storeId",
+                              "quantity",
+                              "totalAmount",
+                              "status",
+                              "qrCodeSecret",
+                              "expiresAt",
+                              "createdAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                              },
+                              "consumerId": {
+                                "type": "string",
+                                "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                              },
+                              "bagId": {
+                                "type": "string",
+                                "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                              },
+                              "storeId": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "quantity": {
+                                "type": "number",
+                                "example": 2
+                              },
+                              "totalAmount": {
+                                "type": "string",
+                                "example": "150.00"
+                              },
+                              "status": {
+                                "type": "string",
+                                "example": "pending"
+                              },
+                              "qrCodeSecret": {
+                                "type": "string",
+                                "example": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a"
+                              },
+                              "expiresAt": {
+                                "type": "string",
+                                "example": "2026-07-10T15:15:00.000Z",
+                                "format": "date-time"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T15:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "payments": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "orderId",
+                              "consumerId",
+                              "provider",
+                              "status",
+                              "amount",
+                              "currency",
+                              "providerReference",
+                              "metadata",
+                              "createdAt",
+                              "updatedAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "4e7ac656-540e-47df-b8c4-56456a016001"
+                              },
+                              "orderId": {
+                                "type": "string",
+                                "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                              },
+                              "consumerId": {
+                                "type": "string",
+                                "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                              },
+                              "provider": {
+                                "type": "string",
+                                "example": "paymob"
+                              },
+                              "status": {
+                                "type": "string",
+                                "example": "pending"
+                              },
+                              "amount": {
+                                "type": "string",
+                                "example": "150.00"
+                              },
+                              "currency": {
+                                "type": "string",
+                                "example": "EGP"
+                              },
+                              "providerReference": {
+                                "nullable": true
+                              },
+                              "metadata": {
+                                "nullable": true
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T15:00:00.000Z",
+                                "format": "date-time"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "example": "2026-07-10T15:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "cart": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "consumerId",
+                            "storeId",
+                            "status",
+                            "items"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "cd96e340-80f1-4f65-a57f-c5f4c05ad010"
+                            },
+                            "consumerId": {
+                              "type": "string",
+                              "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                            },
+                            "storeId": {
+                              "type": "string",
+                              "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                            },
+                            "status": {
+                              "type": "string",
+                              "example": "active"
+                            },
+                            "items": {
+                              "type": "array",
+                              "items": {}
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -1546,6 +3429,52 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "orders": [
+                      {
+                        "id": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                        "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                        "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                        "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "quantity": 2,
+                        "totalAmount": "150.00",
+                        "status": "pending",
+                        "qrCodeSecret": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a",
+                        "expiresAt": "2026-07-10T15:15:00.000Z",
+                        "createdAt": "2026-07-10T15:00:00.000Z"
+                      }
+                    ],
+                    "payments": [
+                      {
+                        "id": "4e7ac656-540e-47df-b8c4-56456a016001",
+                        "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                        "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                        "provider": "paymob",
+                        "status": "pending",
+                        "amount": "150.00",
+                        "currency": "EGP",
+                        "providerReference": null,
+                        "metadata": null,
+                        "createdAt": "2026-07-10T15:00:00.000Z",
+                        "updatedAt": "2026-07-10T15:00:00.000Z"
+                      }
+                    ],
+                    "cart": {
+                      "id": "cd96e340-80f1-4f65-a57f-c5f4c05ad010",
+                      "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "status": "active",
+                      "items": []
+                    }
+                  },
+                  "meta": {
+                    "path": "/cart/checkout",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -1609,7 +3538,67 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "userId",
+                        "storeName",
+                        "logoUrl",
+                        "latitude",
+                        "longitude",
+                        "address",
+                        "isVerified",
+                        "pickupStart",
+                        "pickupEnd",
+                        "createdAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "userId": {
+                          "type": "string",
+                          "example": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111"
+                        },
+                        "storeName": {
+                          "type": "string",
+                          "example": "Zamalek Bakery"
+                        },
+                        "logoUrl": {
+                          "type": "string",
+                          "example": "/uploads/zamalek-bakery-logo.webp"
+                        },
+                        "latitude": {
+                          "type": "number",
+                          "example": 30.0444
+                        },
+                        "longitude": {
+                          "type": "number",
+                          "example": 31.2357
+                        },
+                        "address": {
+                          "type": "string",
+                          "example": "26 July Corridor, Zamalek, Cairo"
+                        },
+                        "isVerified": {
+                          "type": "boolean",
+                          "example": false
+                        },
+                        "pickupStart": {
+                          "type": "string",
+                          "example": "18:00"
+                        },
+                        "pickupEnd": {
+                          "type": "string",
+                          "example": "21:00"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T09:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -1637,6 +3626,27 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                    "storeName": "Zamalek Bakery",
+                    "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                    "latitude": 30.0444,
+                    "longitude": 31.2357,
+                    "address": "26 July Corridor, Zamalek, Cairo",
+                    "isVerified": false,
+                    "pickupStart": "18:00",
+                    "pickupEnd": "21:00",
+                    "createdAt": "2026-07-10T09:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/merchant-stores",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -1690,7 +3700,70 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "userId",
+                          "storeName",
+                          "logoUrl",
+                          "latitude",
+                          "longitude",
+                          "address",
+                          "isVerified",
+                          "pickupStart",
+                          "pickupEnd",
+                          "createdAt"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                          },
+                          "userId": {
+                            "type": "string",
+                            "example": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111"
+                          },
+                          "storeName": {
+                            "type": "string",
+                            "example": "Zamalek Bakery"
+                          },
+                          "logoUrl": {
+                            "type": "string",
+                            "example": "/uploads/zamalek-bakery-logo.webp"
+                          },
+                          "latitude": {
+                            "type": "number",
+                            "example": 30.0444
+                          },
+                          "longitude": {
+                            "type": "number",
+                            "example": 31.2357
+                          },
+                          "address": {
+                            "type": "string",
+                            "example": "26 July Corridor, Zamalek, Cairo"
+                          },
+                          "isVerified": {
+                            "type": "boolean",
+                            "example": true
+                          },
+                          "pickupStart": {
+                            "type": "string",
+                            "example": "18:00"
+                          },
+                          "pickupEnd": {
+                            "type": "string",
+                            "example": "21:00"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2026-07-10T09:00:00.000Z",
+                            "format": "date-time"
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -1718,6 +3791,29 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                      "storeName": "Zamalek Bakery",
+                      "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                      "latitude": 30.0444,
+                      "longitude": 31.2357,
+                      "address": "26 July Corridor, Zamalek, Cairo",
+                      "isVerified": true,
+                      "pickupStart": "18:00",
+                      "pickupEnd": "21:00",
+                      "createdAt": "2026-07-10T09:00:00.000Z"
+                    }
+                  ],
+                  "meta": {
+                    "path": "/merchant-stores/mine",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -1779,7 +3875,67 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "userId",
+                        "storeName",
+                        "logoUrl",
+                        "latitude",
+                        "longitude",
+                        "address",
+                        "isVerified",
+                        "pickupStart",
+                        "pickupEnd",
+                        "createdAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "userId": {
+                          "type": "string",
+                          "example": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111"
+                        },
+                        "storeName": {
+                          "type": "string",
+                          "example": "Zamalek Bakery"
+                        },
+                        "logoUrl": {
+                          "type": "string",
+                          "example": "/uploads/zamalek-bakery-logo.webp"
+                        },
+                        "latitude": {
+                          "type": "number",
+                          "example": 30.0444
+                        },
+                        "longitude": {
+                          "type": "number",
+                          "example": 31.2357
+                        },
+                        "address": {
+                          "type": "string",
+                          "example": "26 July Corridor, Zamalek, Cairo"
+                        },
+                        "isVerified": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "pickupStart": {
+                          "type": "string",
+                          "example": "18:00"
+                        },
+                        "pickupEnd": {
+                          "type": "string",
+                          "example": "21:00"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T09:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -1807,6 +3963,27 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                    "storeName": "Zamalek Bakery",
+                    "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                    "latitude": 30.0444,
+                    "longitude": 31.2357,
+                    "address": "26 July Corridor, Zamalek, Cairo",
+                    "isVerified": true,
+                    "pickupStart": "18:00",
+                    "pickupEnd": "21:00",
+                    "createdAt": "2026-07-10T09:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -1878,7 +4055,73 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "storeId",
+                        "title",
+                        "description",
+                        "imageUrl",
+                        "category",
+                        "originalPrice",
+                        "discountedPrice",
+                        "availableQuantity",
+                        "status",
+                        "createdAt",
+                        "expirationTime"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "title": {
+                          "type": "string",
+                          "example": "Evening bakery box"
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "A mixed box of fresh pastries and bread from today."
+                        },
+                        "imageUrl": {
+                          "type": "string",
+                          "example": "/uploads/evening-bakery-box.webp"
+                        },
+                        "category": {
+                          "type": "string",
+                          "example": "bakery"
+                        },
+                        "originalPrice": {
+                          "type": "string",
+                          "example": "180.00"
+                        },
+                        "discountedPrice": {
+                          "type": "string",
+                          "example": "75.00"
+                        },
+                        "availableQuantity": {
+                          "type": "number",
+                          "example": 4
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "active"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T11:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "expirationTime": {
+                          "type": "string",
+                          "example": "2026-07-10T21:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -1906,6 +4149,28 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "title": "Evening bakery box",
+                    "description": "A mixed box of fresh pastries and bread from today.",
+                    "imageUrl": "/uploads/evening-bakery-box.webp",
+                    "category": "bakery",
+                    "originalPrice": "180.00",
+                    "discountedPrice": "75.00",
+                    "availableQuantity": 4,
+                    "status": "active",
+                    "createdAt": "2026-07-10T11:00:00.000Z",
+                    "expirationTime": "2026-07-10T21:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/surprise-bags",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -1965,7 +4230,76 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "storeId",
+                          "title",
+                          "description",
+                          "imageUrl",
+                          "category",
+                          "originalPrice",
+                          "discountedPrice",
+                          "availableQuantity",
+                          "status",
+                          "createdAt",
+                          "expirationTime"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                          },
+                          "storeId": {
+                            "type": "string",
+                            "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                          },
+                          "title": {
+                            "type": "string",
+                            "example": "Evening bakery box"
+                          },
+                          "description": {
+                            "type": "string",
+                            "example": "A mixed box of fresh pastries and bread from today."
+                          },
+                          "imageUrl": {
+                            "type": "string",
+                            "example": "/uploads/evening-bakery-box.webp"
+                          },
+                          "category": {
+                            "type": "string",
+                            "example": "bakery"
+                          },
+                          "originalPrice": {
+                            "type": "string",
+                            "example": "180.00"
+                          },
+                          "discountedPrice": {
+                            "type": "string",
+                            "example": "75.00"
+                          },
+                          "availableQuantity": {
+                            "type": "number",
+                            "example": 4
+                          },
+                          "status": {
+                            "type": "string",
+                            "example": "active"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2026-07-10T11:00:00.000Z",
+                            "format": "date-time"
+                          },
+                          "expirationTime": {
+                            "type": "string",
+                            "example": "2026-07-10T21:00:00.000Z",
+                            "format": "date-time"
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -1993,6 +4327,30 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "title": "Evening bakery box",
+                      "description": "A mixed box of fresh pastries and bread from today.",
+                      "imageUrl": "/uploads/evening-bakery-box.webp",
+                      "category": "bakery",
+                      "originalPrice": "180.00",
+                      "discountedPrice": "75.00",
+                      "availableQuantity": 4,
+                      "status": "active",
+                      "createdAt": "2026-07-10T11:00:00.000Z",
+                      "expirationTime": "2026-07-10T21:00:00.000Z"
+                    }
+                  ],
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/surprise-bags",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -2051,7 +4409,63 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "consumerId",
+                        "bagId",
+                        "storeId",
+                        "quantity",
+                        "totalAmount",
+                        "status",
+                        "qrCodeSecret",
+                        "expiresAt",
+                        "createdAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                        },
+                        "consumerId": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "bagId": {
+                          "type": "string",
+                          "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "quantity": {
+                          "type": "number",
+                          "example": 2
+                        },
+                        "totalAmount": {
+                          "type": "string",
+                          "example": "150.00"
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "pending"
+                        },
+                        "qrCodeSecret": {
+                          "type": "string",
+                          "example": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a"
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:15:00.000Z",
+                          "format": "date-time"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -2079,6 +4493,26 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                    "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "quantity": 2,
+                    "totalAmount": "150.00",
+                    "status": "pending",
+                    "qrCodeSecret": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a",
+                    "expiresAt": "2026-07-10T15:15:00.000Z",
+                    "createdAt": "2026-07-10T15:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/orders",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -2132,7 +4566,200 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "consumerId",
+                          "bagId",
+                          "storeId",
+                          "quantity",
+                          "totalAmount",
+                          "status",
+                          "qrCodeSecret",
+                          "expiresAt",
+                          "createdAt",
+                          "bag",
+                          "store"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                          },
+                          "consumerId": {
+                            "type": "string",
+                            "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                          },
+                          "bagId": {
+                            "type": "string",
+                            "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                          },
+                          "storeId": {
+                            "type": "string",
+                            "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                          },
+                          "quantity": {
+                            "type": "number",
+                            "example": 2
+                          },
+                          "totalAmount": {
+                            "type": "string",
+                            "example": "150.00"
+                          },
+                          "status": {
+                            "type": "string",
+                            "example": "pending"
+                          },
+                          "qrCodeSecret": {
+                            "type": "string",
+                            "example": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a"
+                          },
+                          "expiresAt": {
+                            "type": "string",
+                            "example": "2026-07-10T15:15:00.000Z",
+                            "format": "date-time"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2026-07-10T15:00:00.000Z",
+                            "format": "date-time"
+                          },
+                          "bag": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "storeId",
+                              "title",
+                              "description",
+                              "imageUrl",
+                              "category",
+                              "originalPrice",
+                              "discountedPrice",
+                              "availableQuantity",
+                              "status",
+                              "createdAt",
+                              "expirationTime"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                              },
+                              "storeId": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "title": {
+                                "type": "string",
+                                "example": "Evening bakery box"
+                              },
+                              "description": {
+                                "type": "string",
+                                "example": "A mixed box of fresh pastries and bread from today."
+                              },
+                              "imageUrl": {
+                                "type": "string",
+                                "example": "/uploads/evening-bakery-box.webp"
+                              },
+                              "category": {
+                                "type": "string",
+                                "example": "bakery"
+                              },
+                              "originalPrice": {
+                                "type": "string",
+                                "example": "180.00"
+                              },
+                              "discountedPrice": {
+                                "type": "string",
+                                "example": "75.00"
+                              },
+                              "availableQuantity": {
+                                "type": "number",
+                                "example": 4
+                              },
+                              "status": {
+                                "type": "string",
+                                "example": "active"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T11:00:00.000Z",
+                                "format": "date-time"
+                              },
+                              "expirationTime": {
+                                "type": "string",
+                                "example": "2026-07-10T21:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          },
+                          "store": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "userId",
+                              "storeName",
+                              "logoUrl",
+                              "latitude",
+                              "longitude",
+                              "address",
+                              "isVerified",
+                              "pickupStart",
+                              "pickupEnd",
+                              "createdAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "userId": {
+                                "type": "string",
+                                "example": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111"
+                              },
+                              "storeName": {
+                                "type": "string",
+                                "example": "Zamalek Bakery"
+                              },
+                              "logoUrl": {
+                                "type": "string",
+                                "example": "/uploads/zamalek-bakery-logo.webp"
+                              },
+                              "latitude": {
+                                "type": "number",
+                                "example": 30.0444
+                              },
+                              "longitude": {
+                                "type": "number",
+                                "example": 31.2357
+                              },
+                              "address": {
+                                "type": "string",
+                                "example": "26 July Corridor, Zamalek, Cairo"
+                              },
+                              "isVerified": {
+                                "type": "boolean",
+                                "example": true
+                              },
+                              "pickupStart": {
+                                "type": "string",
+                                "example": "18:00"
+                              },
+                              "pickupEnd": {
+                                "type": "string",
+                                "example": "21:00"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T09:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -2160,6 +4787,55 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                      "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                      "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "quantity": 2,
+                      "totalAmount": "150.00",
+                      "status": "pending",
+                      "qrCodeSecret": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a",
+                      "expiresAt": "2026-07-10T15:15:00.000Z",
+                      "createdAt": "2026-07-10T15:00:00.000Z",
+                      "bag": {
+                        "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                        "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "title": "Evening bakery box",
+                        "description": "A mixed box of fresh pastries and bread from today.",
+                        "imageUrl": "/uploads/evening-bakery-box.webp",
+                        "category": "bakery",
+                        "originalPrice": "180.00",
+                        "discountedPrice": "75.00",
+                        "availableQuantity": 4,
+                        "status": "active",
+                        "createdAt": "2026-07-10T11:00:00.000Z",
+                        "expirationTime": "2026-07-10T21:00:00.000Z"
+                      },
+                      "store": {
+                        "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                        "storeName": "Zamalek Bakery",
+                        "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                        "latitude": 30.0444,
+                        "longitude": 31.2357,
+                        "address": "26 July Corridor, Zamalek, Cairo",
+                        "isVerified": true,
+                        "pickupStart": "18:00",
+                        "pickupEnd": "21:00",
+                        "createdAt": "2026-07-10T09:00:00.000Z"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "path": "/orders/mine",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -2231,7 +4907,63 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "consumerId",
+                        "bagId",
+                        "storeId",
+                        "quantity",
+                        "totalAmount",
+                        "status",
+                        "qrCodeSecret",
+                        "expiresAt",
+                        "createdAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                        },
+                        "consumerId": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "bagId": {
+                          "type": "string",
+                          "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "quantity": {
+                          "type": "number",
+                          "example": 2
+                        },
+                        "totalAmount": {
+                          "type": "string",
+                          "example": "150.00"
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "claimed"
+                        },
+                        "qrCodeSecret": {
+                          "type": "string",
+                          "example": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a"
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:15:00.000Z",
+                          "format": "date-time"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -2259,6 +4991,26 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                    "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                    "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "quantity": 2,
+                    "totalAmount": "150.00",
+                    "status": "claimed",
+                    "qrCodeSecret": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a",
+                    "expiresAt": "2026-07-10T15:15:00.000Z",
+                    "createdAt": "2026-07-10T15:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/claim",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -2322,7 +5074,66 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "orderId",
+                        "consumerId",
+                        "provider",
+                        "status",
+                        "amount",
+                        "currency",
+                        "providerReference",
+                        "metadata",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "4e7ac656-540e-47df-b8c4-56456a016001"
+                        },
+                        "orderId": {
+                          "type": "string",
+                          "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                        },
+                        "consumerId": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "provider": {
+                          "type": "string",
+                          "example": "paymob"
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "pending"
+                        },
+                        "amount": {
+                          "type": "string",
+                          "example": "150.00"
+                        },
+                        "currency": {
+                          "type": "string",
+                          "example": "EGP"
+                        },
+                        "providerReference": {
+                          "nullable": true
+                        },
+                        "metadata": {
+                          "nullable": true
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -2350,6 +5161,27 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "4e7ac656-540e-47df-b8c4-56456a016001",
+                    "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                    "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "provider": "paymob",
+                    "status": "pending",
+                    "amount": "150.00",
+                    "currency": "EGP",
+                    "providerReference": null,
+                    "metadata": null,
+                    "createdAt": "2026-07-10T15:00:00.000Z",
+                    "updatedAt": "2026-07-10T15:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/payments",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -2403,7 +5235,69 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "orderId",
+                          "consumerId",
+                          "provider",
+                          "status",
+                          "amount",
+                          "currency",
+                          "providerReference",
+                          "metadata",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "4e7ac656-540e-47df-b8c4-56456a016001"
+                          },
+                          "orderId": {
+                            "type": "string",
+                            "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                          },
+                          "consumerId": {
+                            "type": "string",
+                            "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                          },
+                          "provider": {
+                            "type": "string",
+                            "example": "paymob"
+                          },
+                          "status": {
+                            "type": "string",
+                            "example": "pending"
+                          },
+                          "amount": {
+                            "type": "string",
+                            "example": "150.00"
+                          },
+                          "currency": {
+                            "type": "string",
+                            "example": "EGP"
+                          },
+                          "providerReference": {
+                            "nullable": true
+                          },
+                          "metadata": {
+                            "nullable": true
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2026-07-10T15:00:00.000Z",
+                            "format": "date-time"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "example": "2026-07-10T15:00:00.000Z",
+                            "format": "date-time"
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -2431,6 +5325,29 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "4e7ac656-540e-47df-b8c4-56456a016001",
+                      "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                      "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                      "provider": "paymob",
+                      "status": "pending",
+                      "amount": "150.00",
+                      "currency": "EGP",
+                      "providerReference": null,
+                      "metadata": null,
+                      "createdAt": "2026-07-10T15:00:00.000Z",
+                      "updatedAt": "2026-07-10T15:00:00.000Z"
+                    }
+                  ],
+                  "meta": {
+                    "path": "/payments/mine",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -2502,7 +5419,67 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "orderId",
+                        "consumerId",
+                        "provider",
+                        "status",
+                        "amount",
+                        "currency",
+                        "providerReference",
+                        "metadata",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "4e7ac656-540e-47df-b8c4-56456a016001"
+                        },
+                        "orderId": {
+                          "type": "string",
+                          "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                        },
+                        "consumerId": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "provider": {
+                          "type": "string",
+                          "example": "paymob"
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "paid"
+                        },
+                        "amount": {
+                          "type": "string",
+                          "example": "150.00"
+                        },
+                        "currency": {
+                          "type": "string",
+                          "example": "EGP"
+                        },
+                        "providerReference": {
+                          "type": "string",
+                          "example": "PAYMOB-184950"
+                        },
+                        "metadata": {
+                          "nullable": true
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -2530,6 +5507,27 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "4e7ac656-540e-47df-b8c4-56456a016001",
+                    "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                    "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "provider": "paymob",
+                    "status": "paid",
+                    "amount": "150.00",
+                    "currency": "EGP",
+                    "providerReference": "PAYMOB-184950",
+                    "metadata": null,
+                    "createdAt": "2026-07-10T15:00:00.000Z",
+                    "updatedAt": "2026-07-10T15:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/payments/4e7ac656-540e-47df-b8c4-56456a016001/confirm",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -2591,7 +5589,26 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "provider",
+                        "paymentId",
+                        "checkoutUrl"
+                      ],
+                      "properties": {
+                        "provider": {
+                          "type": "string",
+                          "example": "paymob"
+                        },
+                        "paymentId": {
+                          "type": "string",
+                          "example": "4e7ac656-540e-47df-b8c4-56456a016001"
+                        },
+                        "checkoutUrl": {
+                          "type": "string",
+                          "example": "https://accept.paymob.com/api/acceptance/iframes/123?payment_token=token"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -2619,6 +5636,19 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "provider": "paymob",
+                    "paymentId": "4e7ac656-540e-47df-b8c4-56456a016001",
+                    "checkoutUrl": "https://accept.paymob.com/api/acceptance/iframes/123?payment_token=token"
+                  },
+                  "meta": {
+                    "path": "/payments/4e7ac656-540e-47df-b8c4-56456a016001/paymob/session",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -2672,7 +5702,16 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "success"
+                      ],
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -2700,6 +5739,17 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "success": true
+                  },
+                  "meta": {
+                    "path": "/payments/webhooks/paymob",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -2771,7 +5821,42 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "orderId",
+                        "consumerId",
+                        "rating",
+                        "comment",
+                        "createdAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "56f89185-fcf6-40d8-86cb-7813894fd010"
+                        },
+                        "orderId": {
+                          "type": "string",
+                          "example": "7ac2b151-9917-4a91-9e77-744d7a95f010"
+                        },
+                        "consumerId": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "rating": {
+                          "type": "number",
+                          "example": 5
+                        },
+                        "comment": {
+                          "type": "string",
+                          "example": "Fresh pastries and smooth pickup."
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T15:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -2799,6 +5884,22 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "56f89185-fcf6-40d8-86cb-7813894fd010",
+                    "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                    "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "rating": 5,
+                    "comment": "Fresh pastries and smooth pickup.",
+                    "createdAt": "2026-07-10T15:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/review",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -2860,7 +5961,53 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "rating",
+                          "comment",
+                          "consumer",
+                          "createdAt"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "56f89185-fcf6-40d8-86cb-7813894fd010"
+                          },
+                          "rating": {
+                            "type": "number",
+                            "example": 5
+                          },
+                          "comment": {
+                            "type": "string",
+                            "example": "Fresh pastries and smooth pickup."
+                          },
+                          "consumer": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Mona Hassan"
+                              }
+                            }
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2026-07-10T15:00:00.000Z",
+                            "format": "date-time"
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -2888,6 +6035,26 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "56f89185-fcf6-40d8-86cb-7813894fd010",
+                      "rating": 5,
+                      "comment": "Fresh pastries and smooth pickup.",
+                      "consumer": {
+                        "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                        "name": "Mona Hassan"
+                      },
+                      "createdAt": "2026-07-10T15:00:00.000Z"
+                    }
+                  ],
+                  "meta": {
+                    "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/reviews",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -2979,7 +6146,97 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "items",
+                        "pagination"
+                      ],
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "name",
+                              "email",
+                              "role",
+                              "phoneNumber",
+                              "createdAt",
+                              "updatedAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "Mona Hassan"
+                              },
+                              "email": {
+                                "type": "string",
+                                "example": "mona@example.com"
+                              },
+                              "role": {
+                                "type": "string",
+                                "example": "consumer"
+                              },
+                              "phoneNumber": {
+                                "type": "string",
+                                "example": "+201001234567"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T10:00:00.000Z",
+                                "format": "date-time"
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "example": "2026-07-10T10:30:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "pagination": {
+                          "type": "object",
+                          "required": [
+                            "page",
+                            "limit",
+                            "totalItems",
+                            "totalPages",
+                            "hasNextPage",
+                            "hasPreviousPage"
+                          ],
+                          "properties": {
+                            "page": {
+                              "type": "number",
+                              "example": 1
+                            },
+                            "limit": {
+                              "type": "number",
+                              "example": 20
+                            },
+                            "totalItems": {
+                              "type": "number",
+                              "example": 2
+                            },
+                            "totalPages": {
+                              "type": "number",
+                              "example": 1
+                            },
+                            "hasNextPage": {
+                              "type": "boolean",
+                              "example": false
+                            },
+                            "hasPreviousPage": {
+                              "type": "boolean",
+                              "example": false
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -3007,6 +6264,42 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "items": [
+                      {
+                        "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                        "name": "Mona Hassan",
+                        "email": "mona@example.com",
+                        "role": "consumer",
+                        "phoneNumber": "+201001234567",
+                        "createdAt": "2026-07-10T10:00:00.000Z",
+                        "updatedAt": "2026-07-10T10:30:00.000Z"
+                      },
+                      {
+                        "id": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                        "name": "Zamalek Bakery Owner",
+                        "email": "merchant@foodrescue.eg",
+                        "role": "merchant",
+                        "phoneNumber": "+201009876543"
+                      }
+                    ],
+                    "pagination": {
+                      "page": 1,
+                      "limit": 20,
+                      "totalItems": 2,
+                      "totalPages": 1,
+                      "hasNextPage": false,
+                      "hasPreviousPage": false
+                    }
+                  },
+                  "meta": {
+                    "path": "/admin/users",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -3078,7 +6371,48 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "name",
+                        "email",
+                        "role",
+                        "phoneNumber",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Mona Hassan"
+                        },
+                        "email": {
+                          "type": "string",
+                          "example": "mona@example.com"
+                        },
+                        "role": {
+                          "type": "string",
+                          "example": "merchant"
+                        },
+                        "phoneNumber": {
+                          "type": "string",
+                          "example": "+201001234567"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:00:00.000Z",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "example": "2026-07-10T10:30:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -3106,6 +6440,23 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "name": "Mona Hassan",
+                    "email": "mona@example.com",
+                    "role": "merchant",
+                    "phoneNumber": "+201001234567",
+                    "createdAt": "2026-07-10T10:00:00.000Z",
+                    "updatedAt": "2026-07-10T10:30:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -3159,7 +6510,83 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "users",
+                        "stores",
+                        "surpriseBags",
+                        "orders"
+                      ],
+                      "properties": {
+                        "users": {
+                          "type": "object",
+                          "required": [
+                            "total"
+                          ],
+                          "properties": {
+                            "total": {
+                              "type": "number",
+                              "example": 128
+                            }
+                          }
+                        },
+                        "stores": {
+                          "type": "object",
+                          "required": [
+                            "total",
+                            "pendingVerification"
+                          ],
+                          "properties": {
+                            "total": {
+                              "type": "number",
+                              "example": 32
+                            },
+                            "pendingVerification": {
+                              "type": "number",
+                              "example": 4
+                            }
+                          }
+                        },
+                        "surpriseBags": {
+                          "type": "object",
+                          "required": [
+                            "total",
+                            "active"
+                          ],
+                          "properties": {
+                            "total": {
+                              "type": "number",
+                              "example": 240
+                            },
+                            "active": {
+                              "type": "number",
+                              "example": 67
+                            }
+                          }
+                        },
+                        "orders": {
+                          "type": "object",
+                          "required": [
+                            "total",
+                            "paid",
+                            "grossRevenue"
+                          ],
+                          "properties": {
+                            "total": {
+                              "type": "number",
+                              "example": 512
+                            },
+                            "paid": {
+                              "type": "number",
+                              "example": 390
+                            },
+                            "grossRevenue": {
+                              "type": "string",
+                              "example": "58450.00"
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -3187,6 +6614,32 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "users": {
+                      "total": 128
+                    },
+                    "stores": {
+                      "total": 32,
+                      "pendingVerification": 4
+                    },
+                    "surpriseBags": {
+                      "total": 240,
+                      "active": 67
+                    },
+                    "orders": {
+                      "total": 512,
+                      "paid": 390,
+                      "grossRevenue": "58450.00"
+                    }
+                  },
+                  "meta": {
+                    "path": "/admin/dashboard",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -3278,7 +6731,149 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "items",
+                        "pagination"
+                      ],
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "userId",
+                              "storeName",
+                              "logoUrl",
+                              "latitude",
+                              "longitude",
+                              "address",
+                              "isVerified",
+                              "pickupStart",
+                              "pickupEnd",
+                              "createdAt",
+                              "user"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "userId": {
+                                "type": "string",
+                                "example": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111"
+                              },
+                              "storeName": {
+                                "type": "string",
+                                "example": "Zamalek Bakery"
+                              },
+                              "logoUrl": {
+                                "type": "string",
+                                "example": "/uploads/zamalek-bakery-logo.webp"
+                              },
+                              "latitude": {
+                                "type": "number",
+                                "example": 30.0444
+                              },
+                              "longitude": {
+                                "type": "number",
+                                "example": 31.2357
+                              },
+                              "address": {
+                                "type": "string",
+                                "example": "26 July Corridor, Zamalek, Cairo"
+                              },
+                              "isVerified": {
+                                "type": "boolean",
+                                "example": true
+                              },
+                              "pickupStart": {
+                                "type": "string",
+                                "example": "18:00"
+                              },
+                              "pickupEnd": {
+                                "type": "string",
+                                "example": "21:00"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T09:00:00.000Z",
+                                "format": "date-time"
+                              },
+                              "user": {
+                                "type": "object",
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "email",
+                                  "role",
+                                  "phoneNumber"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "example": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "example": "Zamalek Bakery Owner"
+                                  },
+                                  "email": {
+                                    "type": "string",
+                                    "example": "merchant@foodrescue.eg"
+                                  },
+                                  "role": {
+                                    "type": "string",
+                                    "example": "merchant"
+                                  },
+                                  "phoneNumber": {
+                                    "type": "string",
+                                    "example": "+201009876543"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "pagination": {
+                          "type": "object",
+                          "required": [
+                            "page",
+                            "limit",
+                            "totalItems",
+                            "totalPages",
+                            "hasNextPage",
+                            "hasPreviousPage"
+                          ],
+                          "properties": {
+                            "page": {
+                              "type": "number",
+                              "example": 1
+                            },
+                            "limit": {
+                              "type": "number",
+                              "example": 20
+                            },
+                            "totalItems": {
+                              "type": "number",
+                              "example": 1
+                            },
+                            "totalPages": {
+                              "type": "number",
+                              "example": 1
+                            },
+                            "hasNextPage": {
+                              "type": "boolean",
+                              "example": false
+                            },
+                            "hasPreviousPage": {
+                              "type": "boolean",
+                              "example": false
+                            }
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -3306,6 +6901,46 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "items": [
+                      {
+                        "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                        "storeName": "Zamalek Bakery",
+                        "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                        "latitude": 30.0444,
+                        "longitude": 31.2357,
+                        "address": "26 July Corridor, Zamalek, Cairo",
+                        "isVerified": true,
+                        "pickupStart": "18:00",
+                        "pickupEnd": "21:00",
+                        "createdAt": "2026-07-10T09:00:00.000Z",
+                        "user": {
+                          "id": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                          "name": "Zamalek Bakery Owner",
+                          "email": "merchant@foodrescue.eg",
+                          "role": "merchant",
+                          "phoneNumber": "+201009876543"
+                        }
+                      }
+                    ],
+                    "pagination": {
+                      "page": 1,
+                      "limit": 20,
+                      "totalItems": 1,
+                      "totalPages": 1,
+                      "hasNextPage": false,
+                      "hasPreviousPage": false
+                    }
+                  },
+                  "meta": {
+                    "path": "/admin/stores",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -3377,7 +7012,67 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "userId",
+                        "storeName",
+                        "logoUrl",
+                        "latitude",
+                        "longitude",
+                        "address",
+                        "isVerified",
+                        "pickupStart",
+                        "pickupEnd",
+                        "createdAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "userId": {
+                          "type": "string",
+                          "example": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111"
+                        },
+                        "storeName": {
+                          "type": "string",
+                          "example": "Zamalek Bakery"
+                        },
+                        "logoUrl": {
+                          "type": "string",
+                          "example": "/uploads/zamalek-bakery-logo.webp"
+                        },
+                        "latitude": {
+                          "type": "number",
+                          "example": 30.0444
+                        },
+                        "longitude": {
+                          "type": "number",
+                          "example": 31.2357
+                        },
+                        "address": {
+                          "type": "string",
+                          "example": "26 July Corridor, Zamalek, Cairo"
+                        },
+                        "isVerified": {
+                          "type": "boolean",
+                          "example": false
+                        },
+                        "pickupStart": {
+                          "type": "string",
+                          "example": "18:00"
+                        },
+                        "pickupEnd": {
+                          "type": "string",
+                          "example": "21:00"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T09:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -3405,6 +7100,27 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                    "storeName": "Zamalek Bakery",
+                    "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                    "latitude": 30.0444,
+                    "longitude": 31.2357,
+                    "address": "26 July Corridor, Zamalek, Cairo",
+                    "isVerified": false,
+                    "pickupStart": "18:00",
+                    "pickupEnd": "21:00",
+                    "createdAt": "2026-07-10T09:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/admin/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -3464,7 +7180,7 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "nullable": true
                     },
                     "meta": {
                       "type": "object",
@@ -3492,6 +7208,15 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": null,
+                  "meta": {
+                    "path": "/admin/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -3553,7 +7278,67 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "userId",
+                        "storeName",
+                        "logoUrl",
+                        "latitude",
+                        "longitude",
+                        "address",
+                        "isVerified",
+                        "pickupStart",
+                        "pickupEnd",
+                        "createdAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                        },
+                        "userId": {
+                          "type": "string",
+                          "example": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111"
+                        },
+                        "storeName": {
+                          "type": "string",
+                          "example": "Zamalek Bakery"
+                        },
+                        "logoUrl": {
+                          "type": "string",
+                          "example": "/uploads/zamalek-bakery-logo.webp"
+                        },
+                        "latitude": {
+                          "type": "number",
+                          "example": 30.0444
+                        },
+                        "longitude": {
+                          "type": "number",
+                          "example": 31.2357
+                        },
+                        "address": {
+                          "type": "string",
+                          "example": "26 July Corridor, Zamalek, Cairo"
+                        },
+                        "isVerified": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "pickupStart": {
+                          "type": "string",
+                          "example": "18:00"
+                        },
+                        "pickupEnd": {
+                          "type": "string",
+                          "example": "21:00"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "example": "2026-07-10T09:00:00.000Z",
+                          "format": "date-time"
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -3581,6 +7366,27 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                    "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                    "storeName": "Zamalek Bakery",
+                    "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                    "latitude": 30.0444,
+                    "longitude": 31.2357,
+                    "address": "26 July Corridor, Zamalek, Cairo",
+                    "isVerified": true,
+                    "pickupStart": "18:00",
+                    "pickupEnd": "21:00",
+                    "createdAt": "2026-07-10T09:00:00.000Z"
+                  },
+                  "meta": {
+                    "path": "/admin/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/verify",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }
@@ -3693,7 +7499,145 @@
                       "example": true
                     },
                     "data": {
-                      "type": "object"
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "storeId",
+                          "title",
+                          "description",
+                          "imageUrl",
+                          "category",
+                          "originalPrice",
+                          "discountedPrice",
+                          "availableQuantity",
+                          "status",
+                          "createdAt",
+                          "expirationTime",
+                          "store",
+                          "distanceKm"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10"
+                          },
+                          "storeId": {
+                            "type": "string",
+                            "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                          },
+                          "title": {
+                            "type": "string",
+                            "example": "Evening bakery box"
+                          },
+                          "description": {
+                            "type": "string",
+                            "example": "A mixed box of fresh pastries and bread from today."
+                          },
+                          "imageUrl": {
+                            "type": "string",
+                            "example": "/uploads/evening-bakery-box.webp"
+                          },
+                          "category": {
+                            "type": "string",
+                            "example": "bakery"
+                          },
+                          "originalPrice": {
+                            "type": "string",
+                            "example": "180.00"
+                          },
+                          "discountedPrice": {
+                            "type": "string",
+                            "example": "75.00"
+                          },
+                          "availableQuantity": {
+                            "type": "number",
+                            "example": 4
+                          },
+                          "status": {
+                            "type": "string",
+                            "example": "active"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "example": "2026-07-10T11:00:00.000Z",
+                            "format": "date-time"
+                          },
+                          "expirationTime": {
+                            "type": "string",
+                            "example": "2026-07-10T21:00:00.000Z",
+                            "format": "date-time"
+                          },
+                          "store": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "userId",
+                              "storeName",
+                              "logoUrl",
+                              "latitude",
+                              "longitude",
+                              "address",
+                              "isVerified",
+                              "pickupStart",
+                              "pickupEnd",
+                              "createdAt"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "f58b1bb8-fdc3-4a47-b816-0a66bb933777"
+                              },
+                              "userId": {
+                                "type": "string",
+                                "example": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111"
+                              },
+                              "storeName": {
+                                "type": "string",
+                                "example": "Zamalek Bakery"
+                              },
+                              "logoUrl": {
+                                "type": "string",
+                                "example": "/uploads/zamalek-bakery-logo.webp"
+                              },
+                              "latitude": {
+                                "type": "number",
+                                "example": 30.0444
+                              },
+                              "longitude": {
+                                "type": "number",
+                                "example": 31.2357
+                              },
+                              "address": {
+                                "type": "string",
+                                "example": "26 July Corridor, Zamalek, Cairo"
+                              },
+                              "isVerified": {
+                                "type": "boolean",
+                                "example": true
+                              },
+                              "pickupStart": {
+                                "type": "string",
+                                "example": "18:00"
+                              },
+                              "pickupEnd": {
+                                "type": "string",
+                                "example": "21:00"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "example": "2026-07-10T09:00:00.000Z",
+                                "format": "date-time"
+                              }
+                            }
+                          },
+                          "distanceKm": {
+                            "type": "number",
+                            "example": 1.8
+                          }
+                        }
+                      }
                     },
                     "meta": {
                       "type": "object",
@@ -3721,6 +7665,44 @@
                         }
                       }
                     }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                      "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                      "title": "Evening bakery box",
+                      "description": "A mixed box of fresh pastries and bread from today.",
+                      "imageUrl": "/uploads/evening-bakery-box.webp",
+                      "category": "bakery",
+                      "originalPrice": "180.00",
+                      "discountedPrice": "75.00",
+                      "availableQuantity": 4,
+                      "status": "active",
+                      "createdAt": "2026-07-10T11:00:00.000Z",
+                      "expirationTime": "2026-07-10T21:00:00.000Z",
+                      "store": {
+                        "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                        "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                        "storeName": "Zamalek Bakery",
+                        "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                        "latitude": 30.0444,
+                        "longitude": 31.2357,
+                        "address": "26 July Corridor, Zamalek, Cairo",
+                        "isVerified": true,
+                        "pickupStart": "18:00",
+                        "pickupEnd": "21:00",
+                        "createdAt": "2026-07-10T09:00:00.000Z"
+                      },
+                      "distanceKm": 1.8
+                    }
+                  ],
+                  "meta": {
+                    "path": "/discovery/bags",
+                    "language": "en",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
                   }
                 }
               }

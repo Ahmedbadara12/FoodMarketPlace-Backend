@@ -1,7 +1,8 @@
 import { AuthController } from '../src/modules/auth/auth.controller';
 import { AuthService } from '../src/modules/auth/auth.service';
+import { AuditLogService } from '../src/modules/audit/audit-log.service';
 import { UserRole } from '../src/modules/users/entities/user.entity';
-import { Response } from 'express';
+import { Request, Response } from 'express';
 
 describe('AuthController refresh token cookies', () => {
   const authResponse = {
@@ -19,6 +20,13 @@ describe('AuthController refresh token cookies', () => {
     cookie: jest.fn(),
     clearCookie: jest.fn(),
   };
+  const request = {
+    ip: '127.0.0.1',
+    get: jest.fn(() => 'jest'),
+  } as unknown as Request;
+  const auditLogService = {
+    record: jest.fn().mockResolvedValue({}),
+  } as unknown as AuditLogService;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -28,11 +36,12 @@ describe('AuthController refresh token cookies', () => {
     const authService = {
       login: jest.fn().mockResolvedValue(authResponse),
     } as unknown as AuthService;
-    const controller = new AuthController(authService);
+    const controller = new AuthController(authService, auditLogService);
 
     await expect(
       controller.login(
         { email: 'mona@example.com', password: 'StrongPass123!' },
+        request,
         response as unknown as Response,
       ),
     ).resolves.toEqual({
@@ -51,7 +60,7 @@ describe('AuthController refresh token cookies', () => {
       refresh: jest.fn().mockResolvedValue(authResponse),
       logout: jest.fn().mockResolvedValue(undefined),
     } as unknown as AuthService;
-    const controller = new AuthController(authService);
+    const controller = new AuthController(authService, auditLogService);
 
     await expect(
       controller.refresh(
@@ -64,6 +73,7 @@ describe('AuthController refresh token cookies', () => {
 
     await controller.logout(
       { id: 'user-1', email: 'mona@example.com', role: UserRole.MERCHANT },
+      request,
       response as unknown as Response,
     );
     expect(response.clearCookie).toHaveBeenCalledWith('refreshToken', expect.any(Object));

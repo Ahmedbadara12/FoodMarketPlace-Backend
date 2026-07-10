@@ -3,6 +3,7 @@ import { MODULE_METADATA } from '@nestjs/common/constants';
 import { getMetadataArgsStorage } from 'typeorm';
 import { AppModule } from '../src/app.module';
 import { appDataSourceOptions } from '../src/database/data-source';
+import { AuditModule } from '../src/modules/audit/audit.module';
 import { CartsModule } from '../src/modules/carts/carts.module';
 import { MerchantStoresModule } from '../src/modules/merchant-stores/merchant-stores.module';
 import { OrdersModule } from '../src/modules/orders/orders.module';
@@ -22,12 +23,13 @@ describe('backend foundation', () => {
     expect(imports).toContain(OrdersModule);
     expect(imports).toContain(PaymentsModule);
     expect(imports).toContain(ReviewsModule);
+    expect(imports).toContain(AuditModule);
     expect(imports.some((moduleImport) => typeof moduleImport === 'object')).toBe(true);
   });
 
   it('registers core entities and lookup indexes in TypeORM metadata', () => {
     expect(appDataSourceOptions.type).toBe('postgres');
-    expect(appDataSourceOptions.entities).toHaveLength(8);
+    expect(appDataSourceOptions.entities).toHaveLength(9);
 
     const indexNames = getMetadataArgsStorage().indices.map((index) => index.name);
     expect(indexNames).toContain('idx_merchant_stores_latitude_longitude');
@@ -37,5 +39,7 @@ describe('backend foundation', () => {
     expect(indexNames).toContain('idx_orders_status_expires_at');
     expect(indexNames).toContain('idx_payments_order_id_unique');
     expect(indexNames).toContain('idx_reviews_order_id_unique');
+    expect(indexNames).toContain('idx_audit_logs_actor_created_at');
+    expect(indexNames).toContain('idx_audit_logs_resource');
   });
 });

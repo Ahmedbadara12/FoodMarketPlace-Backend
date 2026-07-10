@@ -1,9 +1,13 @@
-import { Body, Controller, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Req, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Request } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Language } from '../../common/decorators/language.decorator';
 import { SupportedLanguage } from '../../common/i18n/i18n.service';
 import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
+import { AuditLogService } from '../audit/audit-log.service';
+import { auditContextFromRequest } from '../audit/audit-request-context';
+import { AuditLogAction, AuditLogResourceType } from '../audit/entities/audit-log.entity';
 import { Permissions } from '../auth/decorators/permissions.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -22,7 +26,10 @@ import { PaymentsService } from './payments.service';
 @ApiTags('payments')
 @Controller('payments')
 export class PaymentsController {
-  constructor(private readonly paymentsService: PaymentsService) {}
+  constructor(
+    private readonly paymentsService: PaymentsService,
+    private readonly auditLogService: AuditLogService,
+  ) {}
 
   @Post()
   @ApiBearerAuth()
@@ -76,11 +83,23 @@ export class PaymentsController {
   @UseGuards(JwtAuthGuard, RolesGuard, PermissionsGuard)
   @Roles(UserRole.ADMIN)
   @Permissions(Permission.PAYMENTS_MANAGE)
-  confirmPayment(
+  async confirmPayment(
+    @CurrentUser() user: AuthenticatedUser,
     @Param('paymentId') paymentId: string,
     @Body() dto: ConfirmPaymentDto,
     @Language() language: SupportedLanguage,
+    @Req() request: Request,
   ): Promise<Payment> {
-    return this.paymentsService.confirmPayment(paymentId, dto, language);
+    const payment = await this.paymentsService.confirmPayment(paymentId, dto, language);
+    await this.auditLogService.record({
+      actorUserId: user.id,
+      action: AuditLogAction.PAYMENT_CONFIRMED,
+      resourceType: AuditLogResourceType.PAYMENT,
+      resourceId: paymentId,
+      metadata: { providerReference: dto.providerReference, status: payment.status },
+      ...auditContextFromRequest(request),
+    });
+
+    return payment;
   }
 }

@@ -7,6 +7,7 @@ import { I18nModule } from './common/i18n/i18n.module';
 import { databaseConfig } from './config/database.config';
 import { AdminModule } from './modules/admin/admin.module';
 import { AiModule } from './modules/ai/ai.module';
+import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CartsModule } from './modules/carts/carts.module';
 import { DiscoveryModule } from './modules/discovery/discovery.module';
@@ -38,6 +39,7 @@ import { UsersModule } from './modules/users/users.module';
         limit: 120,
       },
     ]),
+    AuditModule,
     I18nModule,
     HealthModule,
     UsersModule,

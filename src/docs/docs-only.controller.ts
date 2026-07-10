@@ -2,6 +2,7 @@ import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestj
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../common/swagger/api-envelope.decorator';
 import { AssistantChatDto } from '../modules/ai/dto/assistant-chat.dto';
+import { ListAuditLogsQueryDto } from '../modules/audit/dto/list-audit-logs-query.dto';
 import { LoginDto } from '../modules/auth/dto/login.dto';
 import { RegisterDto } from '../modules/auth/dto/register.dto';
 import { ForgotPasswordDto } from '../modules/auth/dto/forgot-password.dto';
@@ -57,6 +58,16 @@ export class UploadsDocsController {
   @Get(':filename')
   @ApiOperation({ summary: 'Read a previously uploaded image' })
   readImage(@Param('filename') _filename: string): void {}
+}
+
+@ApiTags('audit')
+@ApiBearerAuth()
+@Controller('admin/audit-logs')
+export class AuditDocsController {
+  @Get()
+  @ApiOperation({ summary: 'Admin list of security and operational audit logs' })
+  @ApiEnvelopeOk()
+  listAuditLogs(@Query() _query: ListAuditLogsQueryDto): void {}
 }
 
 @ApiTags('ai assistant')

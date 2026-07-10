@@ -3,6 +3,7 @@ import {
   Get,
   Param,
   Post,
+  Req,
   Res,
   UploadedFile,
   UseGuards,
@@ -10,15 +11,20 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { Response } from 'express';
+import { Request, Response } from 'express';
 import { randomUUID } from 'crypto';
 import { extname } from 'path';
 import { diskStorage } from 'multer';
 import { ApiEnvelopeCreated } from '../../common/swagger/api-envelope.decorator';
+import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { AuditLogService } from '../audit/audit-log.service';
+import { auditContextFromRequest } from '../audit/audit-request-context';
+import { AuditLogAction, AuditLogResourceType } from '../audit/entities/audit-log.entity';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { UserRole } from '../users/entities/user.entity';
+import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
 import {
   ALLOWED_IMAGE_MIME_TYPES,
   MAX_UPLOAD_BYTES,
@@ -30,7 +36,10 @@ import { UploadResult } from './interfaces/upload-result.interface';
 @ApiTags('uploads')
 @Controller('uploads')
 export class UploadsController {
-  constructor(private readonly uploadsService: UploadsService) {}
+  constructor(
+    private readonly uploadsService: UploadsService,
+    private readonly auditLogService: AuditLogService,
+  ) {}
 
   @Post('images')
   @ApiBearerAuth()
@@ -62,8 +71,27 @@ export class UploadsController {
       },
     }),
   )
-  uploadImage(@UploadedFile() file: Express.Multer.File | undefined): UploadResult {
-    return this.uploadsService.toUploadResult(file);
+  async uploadImage(
+    @CurrentUser() user: AuthenticatedUser,
+    @UploadedFile() file: Express.Multer.File | undefined,
+    @Req() request: Request,
+  ): Promise<UploadResult> {
+    const result = this.uploadsService.toUploadResult(file);
+    await this.auditLogService.record({
+      actorUserId: user.id,
+      action: AuditLogAction.IMAGE_UPLOADED,
+      resourceType: AuditLogResourceType.UPLOAD,
+      resourceId: result.filename,
+      metadata: {
+        originalName: result.originalName,
+        mimeType: result.mimeType,
+        size: result.size,
+        url: result.url,
+      },
+      ...auditContextFromRequest(request),
+    });
+
+    return result;
   }
 
   @Get(':filename')

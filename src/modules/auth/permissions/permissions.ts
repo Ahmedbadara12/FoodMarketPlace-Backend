@@ -7,6 +7,7 @@ export enum Permission {
   ORDERS_MANAGE = 'orders:manage',
   PAYMENTS_MANAGE = 'payments:manage',
   REVIEWS_CREATE = 'reviews:create',
+  AUDIT_READ = 'audit:read',
 }
 
 export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {

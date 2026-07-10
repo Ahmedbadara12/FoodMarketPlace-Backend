@@ -3,6 +3,7 @@ import {
   AuthDocsController,
   AiDocsController,
   AdminDocsController,
+  AuditDocsController,
   CartsDocsController,
   DiscoveryDocsController,
   MerchantStoresDocsController,
@@ -19,6 +20,7 @@ import {
   controllers: [
     HealthDocsController,
     UploadsDocsController,
+    AuditDocsController,
     AiDocsController,
     AuthDocsController,
     CartsDocsController,

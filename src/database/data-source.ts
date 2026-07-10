@@ -3,6 +3,7 @@ import { DataSource } from 'typeorm';
 import { type PostgresConnectionOptions } from 'typeorm/driver/postgres/PostgresConnectionOptions';
 import { CartItem } from '../modules/carts/entities/cart-item.entity';
 import { Cart } from '../modules/carts/entities/cart.entity';
+import { AuditLog } from '../modules/audit/entities/audit-log.entity';
 import { MerchantStore } from '../modules/merchant-stores/entities/merchant-store.entity';
 import { Order } from '../modules/orders/entities/order.entity';
 import { Payment } from '../modules/payments/entities/payment.entity';
@@ -23,7 +24,7 @@ export const appDataSourceOptions: PostgresConnectionOptions = {
           rejectUnauthorized: false,
         }
       : false,
-  entities: [User, MerchantStore, SurpriseBag, Cart, CartItem, Order, Payment, Review],
+  entities: [User, MerchantStore, SurpriseBag, Cart, CartItem, Order, Payment, Review, AuditLog],
   migrations: [`${__dirname}/migrations/*{.ts,.js}`],
   synchronize: false,
   logging: process.env.NODE_ENV !== 'production' && process.env.TYPEORM_LOGGING === 'true',

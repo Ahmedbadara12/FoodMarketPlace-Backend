@@ -3,6 +3,9 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Request, Response } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
+import { AuditLogService } from '../audit/audit-log.service';
+import { auditContextFromRequest } from '../audit/audit-request-context';
+import { AuditLogAction, AuditLogResourceType } from '../audit/entities/audit-log.entity';
 import { AuthService } from './auth.service';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { LoginDto } from './dto/login.dto';
@@ -23,7 +26,10 @@ interface CookieRequest extends Request {
 @ApiTags('auth')
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly auditLogService: AuditLogService,
+  ) {}
 
   @Post('register')
   @ApiOperation({ summary: 'Register a consumer, merchant, or admin user' })
@@ -35,8 +41,23 @@ export class AuthController {
   @Post('login')
   @ApiOperation({ summary: 'Login and receive a JWT access token' })
   @ApiEnvelopeCreated()
-  async login(@Body() dto: LoginDto, @Res({ passthrough: true }) response: Response): Promise<AuthClientResponse> {
-    return this.toClientResponse(await this.authService.login(dto), response);
+  async login(
+    @Body() dto: LoginDto,
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ): Promise<AuthClientResponse> {
+    const authResponse = await this.authService.login(dto);
+
+    await this.auditLogService.record({
+      actorUserId: authResponse.user.id,
+      action: AuditLogAction.AUTH_LOGIN,
+      resourceType: AuditLogResourceType.AUTH,
+      resourceId: authResponse.user.id,
+      metadata: { email: dto.email.toLowerCase() },
+      ...auditContextFromRequest(request),
+    });
+
+    return this.toClientResponse(authResponse, response);
   }
 
   @Post('refresh')
@@ -62,9 +83,18 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   async logout(
     @CurrentUser() user: AuthenticatedUser,
+    @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
   ): Promise<{ success: true }> {
     await this.authService.logout(user.id);
+    await this.auditLogService.record({
+      actorUserId: user.id,
+      action: AuditLogAction.AUTH_LOGOUT,
+      resourceType: AuditLogResourceType.AUTH,
+      resourceId: user.id,
+      metadata: { email: user.email },
+      ...auditContextFromRequest(request),
+    });
     response.clearCookie(REFRESH_TOKEN_COOKIE_NAME, this.refreshCookieOptions());
 
     return { success: true };

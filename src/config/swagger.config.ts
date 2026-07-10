@@ -1,5 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
+import { applySwaggerResponseExamples } from '../common/swagger/swagger-response-examples';
 
 export function createSwaggerDocument(app: INestApplication): OpenAPIObject {
   const swaggerConfig = new DocumentBuilder()
@@ -9,7 +10,7 @@ export function createSwaggerDocument(app: INestApplication): OpenAPIObject {
     .addBearerAuth()
     .build();
 
-  return SwaggerModule.createDocument(app, swaggerConfig);
+  return applySwaggerResponseExamples(SwaggerModule.createDocument(app, swaggerConfig));
 }
 
 export function setupSwagger(app: INestApplication): void {

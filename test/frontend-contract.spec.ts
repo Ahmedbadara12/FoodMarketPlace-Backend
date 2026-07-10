@@ -238,4 +238,45 @@ describe('frontend API contract', () => {
 
     await app.close();
   });
+
+  it('documents every JSON envelope response with a precise data schema', async () => {
+    const app = await NestFactory.create(DocsOnlyModule, { logger: false });
+    const document = createSwaggerDocument(app);
+    const genericDataSchemas: string[] = [];
+
+    for (const [path, pathItem] of Object.entries(document.paths)) {
+      for (const method of ['get', 'post', 'patch', 'delete'] as const) {
+        const operation = pathItem?.[method];
+
+        if (!operation?.responses) {
+          continue;
+        }
+
+        for (const [statusCode, response] of Object.entries(operation.responses)) {
+          if (!response || !('content' in response)) {
+            continue;
+          }
+
+          const jsonContent = response.content?.['application/json'];
+          const schema = jsonContent?.schema;
+
+          if (!schema || !('properties' in schema)) {
+            continue;
+          }
+
+          const required = 'required' in schema ? schema.required : undefined;
+          const dataSchema = schema.properties?.data;
+          const isEnvelope = Array.isArray(required) && required.includes('success') && required.includes('data');
+
+          if (isEnvelope && JSON.stringify(dataSchema) === JSON.stringify({ type: 'object' })) {
+            genericDataSchemas.push(`${method.toUpperCase()} ${path} ${statusCode}`);
+          }
+        }
+      }
+    }
+
+    expect(genericDataSchemas).toEqual([]);
+
+    await app.close();
+  });
 });

@@ -72,6 +72,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin list of security and operational audit logs */
+        get: operations["AuditDocsController_listAuditLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/merchant-stores/{storeId}/analytics": {
         parameters: {
             query?: never;
@@ -826,10 +843,35 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "status": "ok",
+                     *         "uptime": 120.53,
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/health",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example ok */
+                            status: string;
+                            /** @example 120.53 */
+                            uptime: number;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            timestamp: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -863,10 +905,35 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "status": "ready",
+                     *         "database": "ok",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/health/ready",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example ready */
+                            status: string;
+                            /** @example ok */
+                            database: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            timestamp: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -907,10 +974,38 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "filename": "b0c1f250-10df-4471-b6f6-1ccaf8a6e111.webp",
+                     *         "originalName": "bag-photo.webp",
+                     *         "mimeType": "image/webp",
+                     *         "size": 245760,
+                     *         "url": "/uploads/b0c1f250-10df-4471-b6f6-1ccaf8a6e111.webp"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/uploads/images",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example b0c1f250-10df-4471-b6f6-1ccaf8a6e111.webp */
+                            filename: string;
+                            /** @example bag-photo.webp */
+                            originalName: string;
+                            /** @example image/webp */
+                            mimeType: string;
+                            /** @example 245760 */
+                            size: number;
+                            /** @example /uploads/b0c1f250-10df-4471-b6f6-1ccaf8a6e111.webp */
+                            url: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -946,6 +1041,124 @@ export interface operations {
             };
         };
     };
+    AuditDocsController_listAuditLogs: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                action?: "auth.login" | "auth.logout" | "user.updated" | "store.updated" | "store.verified" | "store.deleted" | "payment.confirmed" | "image.uploaded";
+                resourceType?: "auth" | "user" | "store" | "payment" | "upload";
+                resourceId?: string;
+                actorUserId?: string;
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "items": [
+                     *           {
+                     *             "id": "a3f5428f-442c-4d50-9464-ecf4de7d7010",
+                     *             "actorUserId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                     *             "action": "store.verified",
+                     *             "resourceType": "store",
+                     *             "resourceId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "metadata": {
+                     *               "isVerified": true
+                     *             },
+                     *             "ipAddress": "127.0.0.1",
+                     *             "userAgent": "Mozilla/5.0",
+                     *             "createdAt": "2026-07-10T15:00:00.000Z"
+                     *           }
+                     *         ],
+                     *         "pagination": {
+                     *           "page": 1,
+                     *           "limit": 20,
+                     *           "totalItems": 1,
+                     *           "totalPages": 1,
+                     *           "hasNextPage": false,
+                     *           "hasPreviousPage": false
+                     *         }
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/audit-logs",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            items: {
+                                /** @example a3f5428f-442c-4d50-9464-ecf4de7d7010 */
+                                id: string;
+                                /** @example 6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111 */
+                                actorUserId: string;
+                                /** @example store.verified */
+                                action: string;
+                                /** @example store */
+                                resourceType: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                resourceId: string;
+                                metadata: {
+                                    /** @example true */
+                                    isVerified: boolean;
+                                };
+                                /** @example 127.0.0.1 */
+                                ipAddress: string;
+                                /** @example Mozilla/5.0 */
+                                userAgent: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:00:00.000Z
+                                 */
+                                createdAt: string;
+                            }[];
+                            pagination: {
+                                /** @example 1 */
+                                page: number;
+                                /** @example 20 */
+                                limit: number;
+                                /** @example 1 */
+                                totalItems: number;
+                                /** @example 1 */
+                                totalPages: number;
+                                /** @example false */
+                                hasNextPage: boolean;
+                                /** @example false */
+                                hasPreviousPage: boolean;
+                            };
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     AiDocsController_getStoreAnalytics: {
         parameters: {
             query?: {
@@ -965,10 +1178,102 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "totals": {
+                     *           "orders": 14,
+                     *           "paid": 6,
+                     *           "claimed": 7,
+                     *           "cancelled": 1,
+                     *           "grossRevenue": "1850.00",
+                     *           "averageOrderValue": "142.31",
+                     *           "itemsSold": 26
+                     *         },
+                     *         "topCategories": [
+                     *           {
+                     *             "category": "bakery",
+                     *             "orders": 10,
+                     *             "revenue": "1450.00",
+                     *             "quantity": 20
+                     *           }
+                     *         ],
+                     *         "topBags": [
+                     *           {
+                     *             "title": "Evening bakery box",
+                     *             "orders": 8,
+                     *             "revenue": "1200.00",
+                     *             "quantity": 16
+                     *           }
+                     *         ],
+                     *         "insights": [
+                     *           {
+                     *             "type": "top_category",
+                     *             "severity": "info",
+                     *             "message": "bakery is your strongest category."
+                     *           }
+                     *         ]
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/analytics",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            totals: {
+                                /** @example 14 */
+                                orders: number;
+                                /** @example 6 */
+                                paid: number;
+                                /** @example 7 */
+                                claimed: number;
+                                /** @example 1 */
+                                cancelled: number;
+                                /** @example 1850.00 */
+                                grossRevenue: string;
+                                /** @example 142.31 */
+                                averageOrderValue: string;
+                                /** @example 26 */
+                                itemsSold: number;
+                            };
+                            topCategories: {
+                                /** @example bakery */
+                                category: string;
+                                /** @example 10 */
+                                orders: number;
+                                /** @example 1450.00 */
+                                revenue: string;
+                                /** @example 20 */
+                                quantity: number;
+                            }[];
+                            topBags: {
+                                /** @example Evening bakery box */
+                                title: string;
+                                /** @example 8 */
+                                orders: number;
+                                /** @example 1200.00 */
+                                revenue: string;
+                                /** @example 16 */
+                                quantity: number;
+                            }[];
+                            insights: {
+                                /** @example top_category */
+                                type: string;
+                                /** @example info */
+                                severity: string;
+                                /** @example bakery is your strongest category. */
+                                message: string;
+                            }[];
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1006,10 +1311,119 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "provider": "free_rules",
+                     *         "language": "en",
+                     *         "answer": "Your store has 14 orders with 1850.00 EGP gross revenue.",
+                     *         "suggestions": [
+                     *           "Increase quantity for Evening bakery box when similar surplus is available."
+                     *         ],
+                     *         "analytics": {
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "totals": {
+                     *             "orders": 14,
+                     *             "paid": 6,
+                     *             "claimed": 7,
+                     *             "cancelled": 1,
+                     *             "grossRevenue": "1850.00",
+                     *             "averageOrderValue": "142.31",
+                     *             "itemsSold": 26
+                     *           },
+                     *           "topCategories": [
+                     *             {
+                     *               "category": "bakery",
+                     *               "orders": 10,
+                     *               "revenue": "1450.00",
+                     *               "quantity": 20
+                     *             }
+                     *           ],
+                     *           "topBags": [
+                     *             {
+                     *               "title": "Evening bakery box",
+                     *               "orders": 8,
+                     *               "revenue": "1200.00",
+                     *               "quantity": 16
+                     *             }
+                     *           ],
+                     *           "insights": [
+                     *             {
+                     *               "type": "top_category",
+                     *               "severity": "info",
+                     *               "message": "bakery is your strongest category."
+                     *             }
+                     *           ]
+                     *         }
+                     *       },
+                     *       "meta": {
+                     *         "path": "/assistant/chat",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example free_rules */
+                            provider: string;
+                            /** @example en */
+                            language: string;
+                            /** @example Your store has 14 orders with 1850.00 EGP gross revenue. */
+                            answer: string;
+                            suggestions: string[];
+                            analytics: {
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                totals: {
+                                    /** @example 14 */
+                                    orders: number;
+                                    /** @example 6 */
+                                    paid: number;
+                                    /** @example 7 */
+                                    claimed: number;
+                                    /** @example 1 */
+                                    cancelled: number;
+                                    /** @example 1850.00 */
+                                    grossRevenue: string;
+                                    /** @example 142.31 */
+                                    averageOrderValue: string;
+                                    /** @example 26 */
+                                    itemsSold: number;
+                                };
+                                topCategories: {
+                                    /** @example bakery */
+                                    category: string;
+                                    /** @example 10 */
+                                    orders: number;
+                                    /** @example 1450.00 */
+                                    revenue: string;
+                                    /** @example 20 */
+                                    quantity: number;
+                                }[];
+                                topBags: {
+                                    /** @example Evening bakery box */
+                                    title: string;
+                                    /** @example 8 */
+                                    orders: number;
+                                    /** @example 1200.00 */
+                                    revenue: string;
+                                    /** @example 16 */
+                                    quantity: number;
+                                }[];
+                                insights: {
+                                    /** @example top_category */
+                                    type: string;
+                                    /** @example info */
+                                    severity: string;
+                                    /** @example bakery is your strongest category. */
+                                    message: string;
+                                }[];
+                            };
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1047,10 +1461,57 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example",
+                     *         "user": {
+                     *           "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *           "name": "Mona Hassan",
+                     *           "email": "mona@example.com",
+                     *           "role": "consumer",
+                     *           "phoneNumber": "+201001234567",
+                     *           "createdAt": "2026-07-10T10:00:00.000Z",
+                     *           "updatedAt": "2026-07-10T10:30:00.000Z"
+                     *         }
+                     *       },
+                     *       "meta": {
+                     *         "path": "/auth/register",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example */
+                            accessToken: string;
+                            user: {
+                                /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                                id: string;
+                                /** @example Mona Hassan */
+                                name: string;
+                                /** @example mona@example.com */
+                                email: string;
+                                /** @example consumer */
+                                role: string;
+                                /** @example +201001234567 */
+                                phoneNumber: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:30:00.000Z
+                                 */
+                                updatedAt: string;
+                            };
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1088,10 +1549,57 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example",
+                     *         "user": {
+                     *           "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *           "name": "Mona Hassan",
+                     *           "email": "mona@example.com",
+                     *           "role": "consumer",
+                     *           "phoneNumber": "+201001234567",
+                     *           "createdAt": "2026-07-10T10:00:00.000Z",
+                     *           "updatedAt": "2026-07-10T10:30:00.000Z"
+                     *         }
+                     *       },
+                     *       "meta": {
+                     *         "path": "/auth/login",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example */
+                            accessToken: string;
+                            user: {
+                                /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                                id: string;
+                                /** @example Mona Hassan */
+                                name: string;
+                                /** @example mona@example.com */
+                                email: string;
+                                /** @example consumer */
+                                role: string;
+                                /** @example +201001234567 */
+                                phoneNumber: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:30:00.000Z
+                                 */
+                                updatedAt: string;
+                            };
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1125,10 +1633,50 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "name": "Mona Hassan",
+                     *         "email": "mona@example.com",
+                     *         "role": "consumer",
+                     *         "phoneNumber": "+201001234567",
+                     *         "createdAt": "2026-07-10T10:00:00.000Z",
+                     *         "updatedAt": "2026-07-10T10:30:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/auth/me",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            id: string;
+                            /** @example Mona Hassan */
+                            name: string;
+                            /** @example mona@example.com */
+                            email: string;
+                            /** @example consumer */
+                            role: string;
+                            /** @example +201001234567 */
+                            phoneNumber: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:30:00.000Z
+                             */
+                            updatedAt: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1162,10 +1710,57 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.rotated",
+                     *         "user": {
+                     *           "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *           "name": "Mona Hassan",
+                     *           "email": "mona@example.com",
+                     *           "role": "consumer",
+                     *           "phoneNumber": "+201001234567",
+                     *           "createdAt": "2026-07-10T10:00:00.000Z",
+                     *           "updatedAt": "2026-07-10T10:30:00.000Z"
+                     *         }
+                     *       },
+                     *       "meta": {
+                     *         "path": "/auth/refresh",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.rotated */
+                            accessToken: string;
+                            user: {
+                                /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                                id: string;
+                                /** @example Mona Hassan */
+                                name: string;
+                                /** @example mona@example.com */
+                                email: string;
+                                /** @example consumer */
+                                role: string;
+                                /** @example +201001234567 */
+                                phoneNumber: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:30:00.000Z
+                                 */
+                                updatedAt: string;
+                            };
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1199,10 +1794,26 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/auth/logout",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1240,10 +1851,26 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/auth/forgot-password",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1281,10 +1908,26 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/auth/reset-password",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1318,10 +1961,99 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "cd96e340-80f1-4f65-a57f-c5f4c05ad010",
+                     *         "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "status": "active",
+                     *         "items": [
+                     *           {
+                     *             "id": "0bb4bd4d-2c79-4e13-8780-b236c20ea010",
+                     *             "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *             "quantity": 2,
+                     *             "unitPriceSnapshot": "75.00",
+                     *             "bag": {
+                     *               "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *               "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *               "title": "Evening bakery box",
+                     *               "description": "A mixed box of fresh pastries and bread from today.",
+                     *               "imageUrl": "/uploads/evening-bakery-box.webp",
+                     *               "category": "bakery",
+                     *               "originalPrice": "180.00",
+                     *               "discountedPrice": "75.00",
+                     *               "availableQuantity": 4,
+                     *               "status": "active",
+                     *               "createdAt": "2026-07-10T11:00:00.000Z",
+                     *               "expirationTime": "2026-07-10T21:00:00.000Z"
+                     *             }
+                     *           }
+                     *         ]
+                     *       },
+                     *       "meta": {
+                     *         "path": "/cart",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example cd96e340-80f1-4f65-a57f-c5f4c05ad010 */
+                            id: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example active */
+                            status: string;
+                            items: {
+                                /** @example 0bb4bd4d-2c79-4e13-8780-b236c20ea010 */
+                                id: string;
+                                /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                                bagId: string;
+                                /** @example 2 */
+                                quantity: number;
+                                /** @example 75.00 */
+                                unitPriceSnapshot: string;
+                                bag: {
+                                    /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                                    id: string;
+                                    /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                    storeId: string;
+                                    /** @example Evening bakery box */
+                                    title: string;
+                                    /** @example A mixed box of fresh pastries and bread from today. */
+                                    description: string;
+                                    /** @example /uploads/evening-bakery-box.webp */
+                                    imageUrl: string;
+                                    /** @example bakery */
+                                    category: string;
+                                    /** @example 180.00 */
+                                    originalPrice: string;
+                                    /** @example 75.00 */
+                                    discountedPrice: string;
+                                    /** @example 4 */
+                                    availableQuantity: number;
+                                    /** @example active */
+                                    status: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T11:00:00.000Z
+                                     */
+                                    createdAt: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T21:00:00.000Z
+                                     */
+                                    expirationTime: string;
+                                };
+                            }[];
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1355,10 +2087,37 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "cd96e340-80f1-4f65-a57f-c5f4c05ad010",
+                     *         "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "status": "active",
+                     *         "items": []
+                     *       },
+                     *       "meta": {
+                     *         "path": "/cart",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example cd96e340-80f1-4f65-a57f-c5f4c05ad010 */
+                            id: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example active */
+                            status: string;
+                            items: unknown[];
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1396,10 +2155,99 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "cd96e340-80f1-4f65-a57f-c5f4c05ad010",
+                     *         "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "status": "active",
+                     *         "items": [
+                     *           {
+                     *             "id": "0bb4bd4d-2c79-4e13-8780-b236c20ea010",
+                     *             "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *             "quantity": 2,
+                     *             "unitPriceSnapshot": "75.00",
+                     *             "bag": {
+                     *               "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *               "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *               "title": "Evening bakery box",
+                     *               "description": "A mixed box of fresh pastries and bread from today.",
+                     *               "imageUrl": "/uploads/evening-bakery-box.webp",
+                     *               "category": "bakery",
+                     *               "originalPrice": "180.00",
+                     *               "discountedPrice": "75.00",
+                     *               "availableQuantity": 4,
+                     *               "status": "active",
+                     *               "createdAt": "2026-07-10T11:00:00.000Z",
+                     *               "expirationTime": "2026-07-10T21:00:00.000Z"
+                     *             }
+                     *           }
+                     *         ]
+                     *       },
+                     *       "meta": {
+                     *         "path": "/cart/items",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example cd96e340-80f1-4f65-a57f-c5f4c05ad010 */
+                            id: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example active */
+                            status: string;
+                            items: {
+                                /** @example 0bb4bd4d-2c79-4e13-8780-b236c20ea010 */
+                                id: string;
+                                /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                                bagId: string;
+                                /** @example 2 */
+                                quantity: number;
+                                /** @example 75.00 */
+                                unitPriceSnapshot: string;
+                                bag: {
+                                    /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                                    id: string;
+                                    /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                    storeId: string;
+                                    /** @example Evening bakery box */
+                                    title: string;
+                                    /** @example A mixed box of fresh pastries and bread from today. */
+                                    description: string;
+                                    /** @example /uploads/evening-bakery-box.webp */
+                                    imageUrl: string;
+                                    /** @example bakery */
+                                    category: string;
+                                    /** @example 180.00 */
+                                    originalPrice: string;
+                                    /** @example 75.00 */
+                                    discountedPrice: string;
+                                    /** @example 4 */
+                                    availableQuantity: number;
+                                    /** @example active */
+                                    status: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T11:00:00.000Z
+                                     */
+                                    createdAt: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T21:00:00.000Z
+                                     */
+                                    expirationTime: string;
+                                };
+                            }[];
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1435,10 +2283,37 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "cd96e340-80f1-4f65-a57f-c5f4c05ad010",
+                     *         "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "status": "active",
+                     *         "items": []
+                     *       },
+                     *       "meta": {
+                     *         "path": "/cart/items/0bb4bd4d-2c79-4e13-8780-b236c20ea010",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example cd96e340-80f1-4f65-a57f-c5f4c05ad010 */
+                            id: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example active */
+                            status: string;
+                            items: unknown[];
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1478,10 +2353,99 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "cd96e340-80f1-4f65-a57f-c5f4c05ad010",
+                     *         "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "status": "active",
+                     *         "items": [
+                     *           {
+                     *             "id": "0bb4bd4d-2c79-4e13-8780-b236c20ea010",
+                     *             "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *             "quantity": 3,
+                     *             "unitPriceSnapshot": "75.00",
+                     *             "bag": {
+                     *               "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *               "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *               "title": "Evening bakery box",
+                     *               "description": "A mixed box of fresh pastries and bread from today.",
+                     *               "imageUrl": "/uploads/evening-bakery-box.webp",
+                     *               "category": "bakery",
+                     *               "originalPrice": "180.00",
+                     *               "discountedPrice": "75.00",
+                     *               "availableQuantity": 4,
+                     *               "status": "active",
+                     *               "createdAt": "2026-07-10T11:00:00.000Z",
+                     *               "expirationTime": "2026-07-10T21:00:00.000Z"
+                     *             }
+                     *           }
+                     *         ]
+                     *       },
+                     *       "meta": {
+                     *         "path": "/cart/items/0bb4bd4d-2c79-4e13-8780-b236c20ea010",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example cd96e340-80f1-4f65-a57f-c5f4c05ad010 */
+                            id: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example active */
+                            status: string;
+                            items: {
+                                /** @example 0bb4bd4d-2c79-4e13-8780-b236c20ea010 */
+                                id: string;
+                                /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                                bagId: string;
+                                /** @example 3 */
+                                quantity: number;
+                                /** @example 75.00 */
+                                unitPriceSnapshot: string;
+                                bag: {
+                                    /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                                    id: string;
+                                    /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                    storeId: string;
+                                    /** @example Evening bakery box */
+                                    title: string;
+                                    /** @example A mixed box of fresh pastries and bread from today. */
+                                    description: string;
+                                    /** @example /uploads/evening-bakery-box.webp */
+                                    imageUrl: string;
+                                    /** @example bakery */
+                                    category: string;
+                                    /** @example 180.00 */
+                                    originalPrice: string;
+                                    /** @example 75.00 */
+                                    discountedPrice: string;
+                                    /** @example 4 */
+                                    availableQuantity: number;
+                                    /** @example active */
+                                    status: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T11:00:00.000Z
+                                     */
+                                    createdAt: string;
+                                    /**
+                                     * Format: date-time
+                                     * @example 2026-07-10T21:00:00.000Z
+                                     */
+                                    expirationTime: string;
+                                };
+                            }[];
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1515,10 +2479,126 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "orders": [
+                     *           {
+                     *             "id": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *             "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *             "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "quantity": 2,
+                     *             "totalAmount": "150.00",
+                     *             "status": "pending",
+                     *             "qrCodeSecret": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a",
+                     *             "expiresAt": "2026-07-10T15:15:00.000Z",
+                     *             "createdAt": "2026-07-10T15:00:00.000Z"
+                     *           }
+                     *         ],
+                     *         "payments": [
+                     *           {
+                     *             "id": "4e7ac656-540e-47df-b8c4-56456a016001",
+                     *             "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *             "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *             "provider": "paymob",
+                     *             "status": "pending",
+                     *             "amount": "150.00",
+                     *             "currency": "EGP",
+                     *             "providerReference": null,
+                     *             "metadata": null,
+                     *             "createdAt": "2026-07-10T15:00:00.000Z",
+                     *             "updatedAt": "2026-07-10T15:00:00.000Z"
+                     *           }
+                     *         ],
+                     *         "cart": {
+                     *           "id": "cd96e340-80f1-4f65-a57f-c5f4c05ad010",
+                     *           "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "status": "active",
+                     *           "items": []
+                     *         }
+                     *       },
+                     *       "meta": {
+                     *         "path": "/cart/checkout",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            orders: {
+                                /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                                id: string;
+                                /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                                consumerId: string;
+                                /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                                bagId: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example 2 */
+                                quantity: number;
+                                /** @example 150.00 */
+                                totalAmount: string;
+                                /** @example pending */
+                                status: string;
+                                /** @example 49f35cf4-7d5b-42e4-8731-74fb88c88d9a */
+                                qrCodeSecret: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:15:00.000Z
+                                 */
+                                expiresAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:00:00.000Z
+                                 */
+                                createdAt: string;
+                            }[];
+                            payments: {
+                                /** @example 4e7ac656-540e-47df-b8c4-56456a016001 */
+                                id: string;
+                                /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                                orderId: string;
+                                /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                                consumerId: string;
+                                /** @example paymob */
+                                provider: string;
+                                /** @example pending */
+                                status: string;
+                                /** @example 150.00 */
+                                amount: string;
+                                /** @example EGP */
+                                currency: string;
+                                providerReference: unknown;
+                                metadata: unknown;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T15:00:00.000Z
+                                 */
+                                updatedAt: string;
+                            }[];
+                            cart: {
+                                /** @example cd96e340-80f1-4f65-a57f-c5f4c05ad010 */
+                                id: string;
+                                /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                                consumerId: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example active */
+                                status: string;
+                                items: unknown[];
+                            };
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1556,10 +2636,59 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                     *         "storeName": "Zamalek Bakery",
+                     *         "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                     *         "latitude": 30.0444,
+                     *         "longitude": 31.2357,
+                     *         "address": "26 July Corridor, Zamalek, Cairo",
+                     *         "isVerified": false,
+                     *         "pickupStart": "18:00",
+                     *         "pickupEnd": "21:00",
+                     *         "createdAt": "2026-07-10T09:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            id: string;
+                            /** @example 6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111 */
+                            userId: string;
+                            /** @example Zamalek Bakery */
+                            storeName: string;
+                            /** @example /uploads/zamalek-bakery-logo.webp */
+                            logoUrl: string;
+                            /** @example 30.0444 */
+                            latitude: number;
+                            /** @example 31.2357 */
+                            longitude: number;
+                            /** @example 26 July Corridor, Zamalek, Cairo */
+                            address: string;
+                            /** @example false */
+                            isVerified: boolean;
+                            /** @example 18:00 */
+                            pickupStart: string;
+                            /** @example 21:00 */
+                            pickupEnd: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:00:00.000Z
+                             */
+                            createdAt: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1593,10 +2722,61 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                     *           "storeName": "Zamalek Bakery",
+                     *           "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                     *           "latitude": 30.0444,
+                     *           "longitude": 31.2357,
+                     *           "address": "26 July Corridor, Zamalek, Cairo",
+                     *           "isVerified": true,
+                     *           "pickupStart": "18:00",
+                     *           "pickupEnd": "21:00",
+                     *           "createdAt": "2026-07-10T09:00:00.000Z"
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/merchant-stores/mine",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            id: string;
+                            /** @example 6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111 */
+                            userId: string;
+                            /** @example Zamalek Bakery */
+                            storeName: string;
+                            /** @example /uploads/zamalek-bakery-logo.webp */
+                            logoUrl: string;
+                            /** @example 30.0444 */
+                            latitude: number;
+                            /** @example 31.2357 */
+                            longitude: number;
+                            /** @example 26 July Corridor, Zamalek, Cairo */
+                            address: string;
+                            /** @example true */
+                            isVerified: boolean;
+                            /** @example 18:00 */
+                            pickupStart: string;
+                            /** @example 21:00 */
+                            pickupEnd: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:00:00.000Z
+                             */
+                            createdAt: string;
+                        }[];
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1632,10 +2812,59 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                     *         "storeName": "Zamalek Bakery",
+                     *         "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                     *         "latitude": 30.0444,
+                     *         "longitude": 31.2357,
+                     *         "address": "26 July Corridor, Zamalek, Cairo",
+                     *         "isVerified": true,
+                     *         "pickupStart": "18:00",
+                     *         "pickupEnd": "21:00",
+                     *         "createdAt": "2026-07-10T09:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            id: string;
+                            /** @example 6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111 */
+                            userId: string;
+                            /** @example Zamalek Bakery */
+                            storeName: string;
+                            /** @example /uploads/zamalek-bakery-logo.webp */
+                            logoUrl: string;
+                            /** @example 30.0444 */
+                            latitude: number;
+                            /** @example 31.2357 */
+                            longitude: number;
+                            /** @example 26 July Corridor, Zamalek, Cairo */
+                            address: string;
+                            /** @example true */
+                            isVerified: boolean;
+                            /** @example 18:00 */
+                            pickupStart: string;
+                            /** @example 21:00 */
+                            pickupEnd: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:00:00.000Z
+                             */
+                            createdAt: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1671,10 +2900,67 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "title": "Evening bakery box",
+                     *           "description": "A mixed box of fresh pastries and bread from today.",
+                     *           "imageUrl": "/uploads/evening-bakery-box.webp",
+                     *           "category": "bakery",
+                     *           "originalPrice": "180.00",
+                     *           "discountedPrice": "75.00",
+                     *           "availableQuantity": 4,
+                     *           "status": "active",
+                     *           "createdAt": "2026-07-10T11:00:00.000Z",
+                     *           "expirationTime": "2026-07-10T21:00:00.000Z"
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/surprise-bags",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example Evening bakery box */
+                            title: string;
+                            /** @example A mixed box of fresh pastries and bread from today. */
+                            description: string;
+                            /** @example /uploads/evening-bakery-box.webp */
+                            imageUrl: string;
+                            /** @example bakery */
+                            category: string;
+                            /** @example 180.00 */
+                            originalPrice: string;
+                            /** @example 75.00 */
+                            discountedPrice: string;
+                            /** @example 4 */
+                            availableQuantity: number;
+                            /** @example active */
+                            status: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T11:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T21:00:00.000Z
+                             */
+                            expirationTime: string;
+                        }[];
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1714,10 +3000,65 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "title": "Evening bakery box",
+                     *         "description": "A mixed box of fresh pastries and bread from today.",
+                     *         "imageUrl": "/uploads/evening-bakery-box.webp",
+                     *         "category": "bakery",
+                     *         "originalPrice": "180.00",
+                     *         "discountedPrice": "75.00",
+                     *         "availableQuantity": 4,
+                     *         "status": "active",
+                     *         "createdAt": "2026-07-10T11:00:00.000Z",
+                     *         "expirationTime": "2026-07-10T21:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/surprise-bags",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example Evening bakery box */
+                            title: string;
+                            /** @example A mixed box of fresh pastries and bread from today. */
+                            description: string;
+                            /** @example /uploads/evening-bakery-box.webp */
+                            imageUrl: string;
+                            /** @example bakery */
+                            category: string;
+                            /** @example 180.00 */
+                            originalPrice: string;
+                            /** @example 75.00 */
+                            discountedPrice: string;
+                            /** @example 4 */
+                            availableQuantity: number;
+                            /** @example active */
+                            status: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T11:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T21:00:00.000Z
+                             */
+                            expirationTime: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1755,10 +3096,59 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *         "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "quantity": 2,
+                     *         "totalAmount": "150.00",
+                     *         "status": "pending",
+                     *         "qrCodeSecret": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a",
+                     *         "expiresAt": "2026-07-10T15:15:00.000Z",
+                     *         "createdAt": "2026-07-10T15:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/orders",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                            id: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                            bagId: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example 2 */
+                            quantity: number;
+                            /** @example 150.00 */
+                            totalAmount: string;
+                            /** @example pending */
+                            status: string;
+                            /** @example 49f35cf4-7d5b-42e4-8731-74fb88c88d9a */
+                            qrCodeSecret: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:15:00.000Z
+                             */
+                            expiresAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1792,10 +3182,147 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *           "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *           "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "quantity": 2,
+                     *           "totalAmount": "150.00",
+                     *           "status": "pending",
+                     *           "qrCodeSecret": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a",
+                     *           "expiresAt": "2026-07-10T15:15:00.000Z",
+                     *           "createdAt": "2026-07-10T15:00:00.000Z",
+                     *           "bag": {
+                     *             "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *             "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "title": "Evening bakery box",
+                     *             "description": "A mixed box of fresh pastries and bread from today.",
+                     *             "imageUrl": "/uploads/evening-bakery-box.webp",
+                     *             "category": "bakery",
+                     *             "originalPrice": "180.00",
+                     *             "discountedPrice": "75.00",
+                     *             "availableQuantity": 4,
+                     *             "status": "active",
+                     *             "createdAt": "2026-07-10T11:00:00.000Z",
+                     *             "expirationTime": "2026-07-10T21:00:00.000Z"
+                     *           },
+                     *           "store": {
+                     *             "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                     *             "storeName": "Zamalek Bakery",
+                     *             "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                     *             "latitude": 30.0444,
+                     *             "longitude": 31.2357,
+                     *             "address": "26 July Corridor, Zamalek, Cairo",
+                     *             "isVerified": true,
+                     *             "pickupStart": "18:00",
+                     *             "pickupEnd": "21:00",
+                     *             "createdAt": "2026-07-10T09:00:00.000Z"
+                     *           }
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/orders/mine",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                            id: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                            bagId: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example 2 */
+                            quantity: number;
+                            /** @example 150.00 */
+                            totalAmount: string;
+                            /** @example pending */
+                            status: string;
+                            /** @example 49f35cf4-7d5b-42e4-8731-74fb88c88d9a */
+                            qrCodeSecret: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:15:00.000Z
+                             */
+                            expiresAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                            bag: {
+                                /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                                id: string;
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                storeId: string;
+                                /** @example Evening bakery box */
+                                title: string;
+                                /** @example A mixed box of fresh pastries and bread from today. */
+                                description: string;
+                                /** @example /uploads/evening-bakery-box.webp */
+                                imageUrl: string;
+                                /** @example bakery */
+                                category: string;
+                                /** @example 180.00 */
+                                originalPrice: string;
+                                /** @example 75.00 */
+                                discountedPrice: string;
+                                /** @example 4 */
+                                availableQuantity: number;
+                                /** @example active */
+                                status: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T11:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T21:00:00.000Z
+                                 */
+                                expirationTime: string;
+                            };
+                            store: {
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                id: string;
+                                /** @example 6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111 */
+                                userId: string;
+                                /** @example Zamalek Bakery */
+                                storeName: string;
+                                /** @example /uploads/zamalek-bakery-logo.webp */
+                                logoUrl: string;
+                                /** @example 30.0444 */
+                                latitude: number;
+                                /** @example 31.2357 */
+                                longitude: number;
+                                /** @example 26 July Corridor, Zamalek, Cairo */
+                                address: string;
+                                /** @example true */
+                                isVerified: boolean;
+                                /** @example 18:00 */
+                                pickupStart: string;
+                                /** @example 21:00 */
+                                pickupEnd: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T09:00:00.000Z
+                                 */
+                                createdAt: string;
+                            };
+                        }[];
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1835,10 +3362,59 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *         "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "bagId": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *         "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "quantity": 2,
+                     *         "totalAmount": "150.00",
+                     *         "status": "claimed",
+                     *         "qrCodeSecret": "49f35cf4-7d5b-42e4-8731-74fb88c88d9a",
+                     *         "expiresAt": "2026-07-10T15:15:00.000Z",
+                     *         "createdAt": "2026-07-10T15:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/claim",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                            id: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                            bagId: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example 2 */
+                            quantity: number;
+                            /** @example 150.00 */
+                            totalAmount: string;
+                            /** @example claimed */
+                            status: string;
+                            /** @example 49f35cf4-7d5b-42e4-8731-74fb88c88d9a */
+                            qrCodeSecret: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:15:00.000Z
+                             */
+                            expiresAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1876,10 +3452,60 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "4e7ac656-540e-47df-b8c4-56456a016001",
+                     *         "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *         "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "provider": "paymob",
+                     *         "status": "pending",
+                     *         "amount": "150.00",
+                     *         "currency": "EGP",
+                     *         "providerReference": null,
+                     *         "metadata": null,
+                     *         "createdAt": "2026-07-10T15:00:00.000Z",
+                     *         "updatedAt": "2026-07-10T15:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/payments",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example 4e7ac656-540e-47df-b8c4-56456a016001 */
+                            id: string;
+                            /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                            orderId: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example paymob */
+                            provider: string;
+                            /** @example pending */
+                            status: string;
+                            /** @example 150.00 */
+                            amount: string;
+                            /** @example EGP */
+                            currency: string;
+                            providerReference: unknown;
+                            metadata: unknown;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            updatedAt: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1913,10 +3539,62 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "4e7ac656-540e-47df-b8c4-56456a016001",
+                     *           "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *           "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *           "provider": "paymob",
+                     *           "status": "pending",
+                     *           "amount": "150.00",
+                     *           "currency": "EGP",
+                     *           "providerReference": null,
+                     *           "metadata": null,
+                     *           "createdAt": "2026-07-10T15:00:00.000Z",
+                     *           "updatedAt": "2026-07-10T15:00:00.000Z"
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/payments/mine",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example 4e7ac656-540e-47df-b8c4-56456a016001 */
+                            id: string;
+                            /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                            orderId: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example paymob */
+                            provider: string;
+                            /** @example pending */
+                            status: string;
+                            /** @example 150.00 */
+                            amount: string;
+                            /** @example EGP */
+                            currency: string;
+                            providerReference: unknown;
+                            metadata: unknown;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            updatedAt: string;
+                        }[];
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1956,10 +3634,61 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "4e7ac656-540e-47df-b8c4-56456a016001",
+                     *         "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *         "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "provider": "paymob",
+                     *         "status": "paid",
+                     *         "amount": "150.00",
+                     *         "currency": "EGP",
+                     *         "providerReference": "PAYMOB-184950",
+                     *         "metadata": null,
+                     *         "createdAt": "2026-07-10T15:00:00.000Z",
+                     *         "updatedAt": "2026-07-10T15:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/payments/4e7ac656-540e-47df-b8c4-56456a016001/confirm",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example 4e7ac656-540e-47df-b8c4-56456a016001 */
+                            id: string;
+                            /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                            orderId: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example paymob */
+                            provider: string;
+                            /** @example paid */
+                            status: string;
+                            /** @example 150.00 */
+                            amount: string;
+                            /** @example EGP */
+                            currency: string;
+                            /** @example PAYMOB-184950 */
+                            providerReference: string;
+                            metadata: unknown;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            updatedAt: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -1995,10 +3724,32 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "provider": "paymob",
+                     *         "paymentId": "4e7ac656-540e-47df-b8c4-56456a016001",
+                     *         "checkoutUrl": "https://accept.paymob.com/api/acceptance/iframes/123?payment_token=token"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/payments/4e7ac656-540e-47df-b8c4-56456a016001/paymob/session",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example paymob */
+                            provider: string;
+                            /** @example 4e7ac656-540e-47df-b8c4-56456a016001 */
+                            paymentId: string;
+                            /** @example https://accept.paymob.com/api/acceptance/iframes/123?payment_token=token */
+                            checkoutUrl: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -2032,10 +3783,26 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "success": true
+                     *       },
+                     *       "meta": {
+                     *         "path": "/payments/webhooks/paymob",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example true */
+                            success: boolean;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -2075,10 +3842,44 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "56f89185-fcf6-40d8-86cb-7813894fd010",
+                     *         "orderId": "7ac2b151-9917-4a91-9e77-744d7a95f010",
+                     *         "consumerId": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "rating": 5,
+                     *         "comment": "Fresh pastries and smooth pickup.",
+                     *         "createdAt": "2026-07-10T15:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/review",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example 56f89185-fcf6-40d8-86cb-7813894fd010 */
+                            id: string;
+                            /** @example 7ac2b151-9917-4a91-9e77-744d7a95f010 */
+                            orderId: string;
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            consumerId: string;
+                            /** @example 5 */
+                            rating: number;
+                            /** @example Fresh pastries and smooth pickup. */
+                            comment: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -2114,10 +3915,50 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "56f89185-fcf6-40d8-86cb-7813894fd010",
+                     *           "rating": 5,
+                     *           "comment": "Fresh pastries and smooth pickup.",
+                     *           "consumer": {
+                     *             "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *             "name": "Mona Hassan"
+                     *           },
+                     *           "createdAt": "2026-07-10T15:00:00.000Z"
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/merchant-stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/reviews",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example 56f89185-fcf6-40d8-86cb-7813894fd010 */
+                            id: string;
+                            /** @example 5 */
+                            rating: number;
+                            /** @example Fresh pastries and smooth pickup. */
+                            comment: string;
+                            consumer: {
+                                /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                                id: string;
+                                /** @example Mona Hassan */
+                                name: string;
+                            };
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T15:00:00.000Z
+                             */
+                            createdAt: string;
+                        }[];
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -2155,10 +3996,85 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "items": [
+                     *           {
+                     *             "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *             "name": "Mona Hassan",
+                     *             "email": "mona@example.com",
+                     *             "role": "consumer",
+                     *             "phoneNumber": "+201001234567",
+                     *             "createdAt": "2026-07-10T10:00:00.000Z",
+                     *             "updatedAt": "2026-07-10T10:30:00.000Z"
+                     *           },
+                     *           {
+                     *             "id": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                     *             "name": "Zamalek Bakery Owner",
+                     *             "email": "merchant@foodrescue.eg",
+                     *             "role": "merchant",
+                     *             "phoneNumber": "+201009876543"
+                     *           }
+                     *         ],
+                     *         "pagination": {
+                     *           "page": 1,
+                     *           "limit": 20,
+                     *           "totalItems": 2,
+                     *           "totalPages": 1,
+                     *           "hasNextPage": false,
+                     *           "hasPreviousPage": false
+                     *         }
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/users",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            items: {
+                                /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                                id: string;
+                                /** @example Mona Hassan */
+                                name: string;
+                                /** @example mona@example.com */
+                                email: string;
+                                /** @example consumer */
+                                role: string;
+                                /** @example +201001234567 */
+                                phoneNumber: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:00:00.000Z
+                                 */
+                                createdAt: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T10:30:00.000Z
+                                 */
+                                updatedAt: string;
+                            }[];
+                            pagination: {
+                                /** @example 1 */
+                                page: number;
+                                /** @example 20 */
+                                limit: number;
+                                /** @example 2 */
+                                totalItems: number;
+                                /** @example 1 */
+                                totalPages: number;
+                                /** @example false */
+                                hasNextPage: boolean;
+                                /** @example false */
+                                hasPreviousPage: boolean;
+                            };
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -2198,10 +4114,50 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "name": "Mona Hassan",
+                     *         "email": "mona@example.com",
+                     *         "role": "merchant",
+                     *         "phoneNumber": "+201001234567",
+                     *         "createdAt": "2026-07-10T10:00:00.000Z",
+                     *         "updatedAt": "2026-07-10T10:30:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example 0ef7f8b5-87ad-48df-a09f-0710f2df0eaa */
+                            id: string;
+                            /** @example Mona Hassan */
+                            name: string;
+                            /** @example mona@example.com */
+                            email: string;
+                            /** @example merchant */
+                            role: string;
+                            /** @example +201001234567 */
+                            phoneNumber: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T10:30:00.000Z
+                             */
+                            updatedAt: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -2235,10 +4191,63 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "users": {
+                     *           "total": 128
+                     *         },
+                     *         "stores": {
+                     *           "total": 32,
+                     *           "pendingVerification": 4
+                     *         },
+                     *         "surpriseBags": {
+                     *           "total": 240,
+                     *           "active": 67
+                     *         },
+                     *         "orders": {
+                     *           "total": 512,
+                     *           "paid": 390,
+                     *           "grossRevenue": "58450.00"
+                     *         }
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/dashboard",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            users: {
+                                /** @example 128 */
+                                total: number;
+                            };
+                            stores: {
+                                /** @example 32 */
+                                total: number;
+                                /** @example 4 */
+                                pendingVerification: number;
+                            };
+                            surpriseBags: {
+                                /** @example 240 */
+                                total: number;
+                                /** @example 67 */
+                                active: number;
+                            };
+                            orders: {
+                                /** @example 512 */
+                                total: number;
+                                /** @example 390 */
+                                paid: number;
+                                /** @example 58450.00 */
+                                grossRevenue: string;
+                            };
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -2276,10 +4285,106 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "items": [
+                     *           {
+                     *             "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                     *             "storeName": "Zamalek Bakery",
+                     *             "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                     *             "latitude": 30.0444,
+                     *             "longitude": 31.2357,
+                     *             "address": "26 July Corridor, Zamalek, Cairo",
+                     *             "isVerified": true,
+                     *             "pickupStart": "18:00",
+                     *             "pickupEnd": "21:00",
+                     *             "createdAt": "2026-07-10T09:00:00.000Z",
+                     *             "user": {
+                     *               "id": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                     *               "name": "Zamalek Bakery Owner",
+                     *               "email": "merchant@foodrescue.eg",
+                     *               "role": "merchant",
+                     *               "phoneNumber": "+201009876543"
+                     *             }
+                     *           }
+                     *         ],
+                     *         "pagination": {
+                     *           "page": 1,
+                     *           "limit": 20,
+                     *           "totalItems": 1,
+                     *           "totalPages": 1,
+                     *           "hasNextPage": false,
+                     *           "hasPreviousPage": false
+                     *         }
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/stores",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            items: {
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                id: string;
+                                /** @example 6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111 */
+                                userId: string;
+                                /** @example Zamalek Bakery */
+                                storeName: string;
+                                /** @example /uploads/zamalek-bakery-logo.webp */
+                                logoUrl: string;
+                                /** @example 30.0444 */
+                                latitude: number;
+                                /** @example 31.2357 */
+                                longitude: number;
+                                /** @example 26 July Corridor, Zamalek, Cairo */
+                                address: string;
+                                /** @example true */
+                                isVerified: boolean;
+                                /** @example 18:00 */
+                                pickupStart: string;
+                                /** @example 21:00 */
+                                pickupEnd: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T09:00:00.000Z
+                                 */
+                                createdAt: string;
+                                user: {
+                                    /** @example 6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111 */
+                                    id: string;
+                                    /** @example Zamalek Bakery Owner */
+                                    name: string;
+                                    /** @example merchant@foodrescue.eg */
+                                    email: string;
+                                    /** @example merchant */
+                                    role: string;
+                                    /** @example +201009876543 */
+                                    phoneNumber: string;
+                                };
+                            }[];
+                            pagination: {
+                                /** @example 1 */
+                                page: number;
+                                /** @example 20 */
+                                limit: number;
+                                /** @example 1 */
+                                totalItems: number;
+                                /** @example 1 */
+                                totalPages: number;
+                                /** @example false */
+                                hasNextPage: boolean;
+                                /** @example false */
+                                hasPreviousPage: boolean;
+                            };
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -2315,10 +4420,21 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": null,
+                     *       "meta": {
+                     *         "path": "/admin/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: unknown;
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -2358,10 +4474,59 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                     *         "storeName": "Zamalek Bakery",
+                     *         "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                     *         "latitude": 30.0444,
+                     *         "longitude": 31.2357,
+                     *         "address": "26 July Corridor, Zamalek, Cairo",
+                     *         "isVerified": false,
+                     *         "pickupStart": "18:00",
+                     *         "pickupEnd": "21:00",
+                     *         "createdAt": "2026-07-10T09:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            id: string;
+                            /** @example 6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111 */
+                            userId: string;
+                            /** @example Zamalek Bakery */
+                            storeName: string;
+                            /** @example /uploads/zamalek-bakery-logo.webp */
+                            logoUrl: string;
+                            /** @example 30.0444 */
+                            latitude: number;
+                            /** @example 31.2357 */
+                            longitude: number;
+                            /** @example 26 July Corridor, Zamalek, Cairo */
+                            address: string;
+                            /** @example false */
+                            isVerified: boolean;
+                            /** @example 18:00 */
+                            pickupStart: string;
+                            /** @example 21:00 */
+                            pickupEnd: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:00:00.000Z
+                             */
+                            createdAt: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -2397,10 +4562,59 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *         "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                     *         "storeName": "Zamalek Bakery",
+                     *         "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                     *         "latitude": 30.0444,
+                     *         "longitude": 31.2357,
+                     *         "address": "26 July Corridor, Zamalek, Cairo",
+                     *         "isVerified": true,
+                     *         "pickupStart": "18:00",
+                     *         "pickupEnd": "21:00",
+                     *         "createdAt": "2026-07-10T09:00:00.000Z"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/admin/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/verify",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            id: string;
+                            /** @example 6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111 */
+                            userId: string;
+                            /** @example Zamalek Bakery */
+                            storeName: string;
+                            /** @example /uploads/zamalek-bakery-logo.webp */
+                            logoUrl: string;
+                            /** @example 30.0444 */
+                            latitude: number;
+                            /** @example 31.2357 */
+                            longitude: number;
+                            /** @example 26 July Corridor, Zamalek, Cairo */
+                            address: string;
+                            /** @example true */
+                            isVerified: boolean;
+                            /** @example 18:00 */
+                            pickupStart: string;
+                            /** @example 21:00 */
+                            pickupEnd: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T09:00:00.000Z
+                             */
+                            createdAt: string;
+                        };
                         meta: {
                             /** @example /auth/login */
                             path: string;
@@ -2439,10 +4653,110 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": [
+                     *         {
+                     *           "id": "bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10",
+                     *           "storeId": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *           "title": "Evening bakery box",
+                     *           "description": "A mixed box of fresh pastries and bread from today.",
+                     *           "imageUrl": "/uploads/evening-bakery-box.webp",
+                     *           "category": "bakery",
+                     *           "originalPrice": "180.00",
+                     *           "discountedPrice": "75.00",
+                     *           "availableQuantity": 4,
+                     *           "status": "active",
+                     *           "createdAt": "2026-07-10T11:00:00.000Z",
+                     *           "expirationTime": "2026-07-10T21:00:00.000Z",
+                     *           "store": {
+                     *             "id": "f58b1bb8-fdc3-4a47-b816-0a66bb933777",
+                     *             "userId": "6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111",
+                     *             "storeName": "Zamalek Bakery",
+                     *             "logoUrl": "/uploads/zamalek-bakery-logo.webp",
+                     *             "latitude": 30.0444,
+                     *             "longitude": 31.2357,
+                     *             "address": "26 July Corridor, Zamalek, Cairo",
+                     *             "isVerified": true,
+                     *             "pickupStart": "18:00",
+                     *             "pickupEnd": "21:00",
+                     *             "createdAt": "2026-07-10T09:00:00.000Z"
+                     *           },
+                     *           "distanceKm": 1.8
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "path": "/discovery/bags",
+                     *         "language": "en",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
                     "application/json": {
                         /** @example true */
                         success: boolean;
-                        data: Record<string, never>;
+                        data: {
+                            /** @example bfd0f42f-c8c4-43b7-8e9e-1c22085f9a10 */
+                            id: string;
+                            /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                            storeId: string;
+                            /** @example Evening bakery box */
+                            title: string;
+                            /** @example A mixed box of fresh pastries and bread from today. */
+                            description: string;
+                            /** @example /uploads/evening-bakery-box.webp */
+                            imageUrl: string;
+                            /** @example bakery */
+                            category: string;
+                            /** @example 180.00 */
+                            originalPrice: string;
+                            /** @example 75.00 */
+                            discountedPrice: string;
+                            /** @example 4 */
+                            availableQuantity: number;
+                            /** @example active */
+                            status: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T11:00:00.000Z
+                             */
+                            createdAt: string;
+                            /**
+                             * Format: date-time
+                             * @example 2026-07-10T21:00:00.000Z
+                             */
+                            expirationTime: string;
+                            store: {
+                                /** @example f58b1bb8-fdc3-4a47-b816-0a66bb933777 */
+                                id: string;
+                                /** @example 6c6e0ed7-0f9c-4f4b-8e56-3c3c96f90111 */
+                                userId: string;
+                                /** @example Zamalek Bakery */
+                                storeName: string;
+                                /** @example /uploads/zamalek-bakery-logo.webp */
+                                logoUrl: string;
+                                /** @example 30.0444 */
+                                latitude: number;
+                                /** @example 31.2357 */
+                                longitude: number;
+                                /** @example 26 July Corridor, Zamalek, Cairo */
+                                address: string;
+                                /** @example true */
+                                isVerified: boolean;
+                                /** @example 18:00 */
+                                pickupStart: string;
+                                /** @example 21:00 */
+                                pickupEnd: string;
+                                /**
+                                 * Format: date-time
+                                 * @example 2026-07-10T09:00:00.000Z
+                                 */
+                                createdAt: string;
+                            };
+                            /** @example 1.8 */
+                            distanceKm: number;
+                        }[];
                         meta: {
                             /** @example /auth/login */
                             path: string;

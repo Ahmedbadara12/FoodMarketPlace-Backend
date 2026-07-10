@@ -1,10 +1,16 @@
-import { Body, Controller, Get, Param, Patch, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Query, Req, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Request } from 'express';
+import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { PaginatedResult } from '../../common/pagination/paginated-result.interface';
 import { ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
+import { AuditLogService } from '../audit/audit-log.service';
+import { auditContextFromRequest } from '../audit/audit-request-context';
+import { AuditLogAction, AuditLogResourceType } from '../audit/entities/audit-log.entity';
 import { Permissions } from '../auth/decorators/permissions.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { PermissionsGuard } from '../auth/guards/permissions.guard';
+import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
 import { Permission } from '../auth/permissions/permissions';
 import { ListUsersQueryDto } from './dto/list-users-query.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -16,7 +22,10 @@ import { UsersService } from './users.service';
 @Controller('admin/users')
 @UseGuards(JwtAuthGuard, PermissionsGuard)
 export class UsersController {
-  constructor(private readonly usersService: UsersService) {}
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly auditLogService: AuditLogService,
+  ) {}
 
   @Get()
   @Permissions(Permission.USERS_READ)
@@ -30,7 +39,22 @@ export class UsersController {
   @Permissions(Permission.USERS_MANAGE)
   @ApiOperation({ summary: 'Admin update user profile, role, or phone number' })
   @ApiEnvelopeOk()
-  updateUser(@Param('userId') userId: string, @Body() dto: UpdateUserDto): Promise<User> {
-    return this.usersService.updateUser(userId, dto);
+  async updateUser(
+    @CurrentUser() actor: AuthenticatedUser,
+    @Param('userId') userId: string,
+    @Body() dto: UpdateUserDto,
+    @Req() request: Request,
+  ): Promise<User> {
+    const user = await this.usersService.updateUser(userId, dto);
+    await this.auditLogService.record({
+      actorUserId: actor.id,
+      action: AuditLogAction.USER_UPDATED,
+      resourceType: AuditLogResourceType.USER,
+      resourceId: userId,
+      metadata: dto as Record<string, unknown>,
+      ...auditContextFromRequest(request),
+    });
+
+    return user;
   }
 }
