@@ -1,6 +1,5 @@
 import { CallHandler, ExecutionContext, NotFoundException } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { DECORATORS } from '@nestjs/swagger/dist/constants';
 import { of } from 'rxjs';
 import { ApiExceptionFilter } from '../src/common/http/api-exception.filter';
 import { ApiResponseInterceptor } from '../src/common/http/api-response.interceptor';
@@ -20,6 +19,11 @@ import { RbacController } from '../src/modules/rbac/rbac.controller';
 import { SurpriseBagsController } from '../src/modules/surprise-bags/surprise-bags.controller';
 import { HealthController } from '../src/modules/health/health.controller';
 import { UploadsController } from '../src/modules/uploads/uploads.controller';
+
+const SWAGGER_METADATA = {
+  API_TAGS: 'swagger/apiUseTags',
+  API_RESPONSE: 'swagger/apiResponse',
+} as const;
 
 describe('frontend API contract', () => {
   function httpContext(path = '/auth/me', language = 'en', query: Record<string, string> = {}): ExecutionContext {
@@ -147,12 +151,12 @@ describe('frontend API contract', () => {
     ]);
 
     for (const [controller, tags] of expectedTags) {
-      expect(Reflect.getMetadata(DECORATORS.API_TAGS, controller)).toEqual(tags);
+      expect(Reflect.getMetadata(SWAGGER_METADATA.API_TAGS, controller)).toEqual(tags);
     }
   });
 
   it('documents real API controller responses with the runtime envelope', () => {
-    const responses = Reflect.getMetadata(DECORATORS.API_RESPONSE, AuthController.prototype.login);
+    const responses = Reflect.getMetadata(SWAGGER_METADATA.API_RESPONSE, AuthController.prototype.login);
 
     expect(responses?.['201']?.schema).toMatchObject({
       required: ['success', 'data', 'meta'],

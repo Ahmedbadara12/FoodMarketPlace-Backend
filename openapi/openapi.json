@@ -4,7 +4,6 @@
     "/health": {
       "get": {
         "operationId": "HealthDocsController_getHealth",
-        "summary": "Check whether the API process is alive",
         "parameters": [
           {
             "name": "lang",
@@ -105,6 +104,7 @@
             }
           }
         },
+        "summary": "Check whether the API process is alive",
         "tags": [
           "health"
         ]
@@ -113,7 +113,6 @@
     "/health/ready": {
       "get": {
         "operationId": "HealthDocsController_getReadiness",
-        "summary": "Check whether the API and PostgreSQL are ready for traffic",
         "parameters": [
           {
             "name": "lang",
@@ -214,6 +213,7 @@
             }
           }
         },
+        "summary": "Check whether the API and PostgreSQL are ready for traffic",
         "tags": [
           "health"
         ]
@@ -222,7 +222,6 @@
     "/uploads/images": {
       "post": {
         "operationId": "UploadsDocsController_uploadImage",
-        "summary": "Upload a store logo or surprise bag image",
         "parameters": [
           {
             "name": "lang",
@@ -353,20 +352,20 @@
             }
           }
         },
-        "tags": [
-          "uploads"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Upload a store logo or surprise bag image",
+        "tags": [
+          "uploads"
         ]
       }
     },
     "/uploads/{filename}": {
       "get": {
         "operationId": "UploadsDocsController_readImage",
-        "summary": "Read a previously uploaded image",
         "parameters": [
           {
             "name": "filename",
@@ -382,6 +381,7 @@
             "description": ""
           }
         },
+        "summary": "Read a previously uploaded image",
         "tags": [
           "uploads"
         ]
@@ -390,7 +390,6 @@
     "/admin/audit-logs": {
       "get": {
         "operationId": "AuditDocsController_listAuditLogs",
-        "summary": "Admin list of security and operational audit logs",
         "parameters": [
           {
             "name": "page",
@@ -418,6 +417,7 @@
             "required": false,
             "in": "query",
             "schema": {
+              "type": "string",
               "enum": [
                 "auth.login",
                 "auth.logout",
@@ -439,8 +439,7 @@
                 "rbac.permission_created",
                 "rbac.permission_updated",
                 "rbac.permission_deleted"
-              ],
-              "type": "string"
+              ]
             }
           },
           {
@@ -448,6 +447,7 @@
             "required": false,
             "in": "query",
             "schema": {
+              "type": "string",
               "enum": [
                 "auth",
                 "user",
@@ -456,8 +456,7 @@
                 "upload",
                 "rbac_role",
                 "rbac_permission"
-              ],
-              "type": "string"
+              ]
             }
           },
           {
@@ -682,20 +681,20 @@
             }
           }
         },
-        "tags": [
-          "audit"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Admin list of security and operational audit logs",
+        "tags": [
+          "audit"
         ]
       }
     },
     "/merchant-stores/{storeId}/analytics": {
       "get": {
         "operationId": "AiDocsController_getStoreAnalytics",
-        "summary": "Free rules-based analytics for a merchant store dashboard",
         "parameters": [
           {
             "name": "storeId",
@@ -954,20 +953,20 @@
             }
           }
         },
-        "tags": [
-          "ai assistant"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Free rules-based analytics for a merchant store dashboard",
+        "tags": [
+          "ai assistant"
         ]
       }
     },
     "/assistant/chat": {
       "post": {
         "operationId": "AiDocsController_chat",
-        "summary": "Free rules-based assistant using store analytics, with Arabic and English support",
         "parameters": [
           {
             "name": "lang",
@@ -1267,20 +1266,20 @@
             }
           }
         },
-        "tags": [
-          "ai assistant"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Free rules-based assistant using store analytics, with Arabic and English support",
+        "tags": [
+          "ai assistant"
         ]
       }
     },
     "/auth/register": {
       "post": {
         "operationId": "AuthDocsController_register",
-        "summary": "Register a consumer, merchant, or admin user",
         "parameters": [
           {
             "name": "lang",
@@ -1460,6 +1459,7 @@
             }
           }
         },
+        "summary": "Register a consumer, merchant, or admin user",
         "tags": [
           "auth"
         ]
@@ -1468,7 +1468,6 @@
     "/auth/login": {
       "post": {
         "operationId": "AuthDocsController_login",
-        "summary": "Login and receive a JWT access token",
         "parameters": [
           {
             "name": "lang",
@@ -1648,6 +1647,7 @@
             }
           }
         },
+        "summary": "Login and receive a JWT access token",
         "tags": [
           "auth"
         ]
@@ -1656,7 +1656,6 @@
     "/auth/me": {
       "get": {
         "operationId": "AuthDocsController_me",
-        "summary": "Return the authenticated user profile for frontend routing",
         "parameters": [
           {
             "name": "lang",
@@ -1810,20 +1809,20 @@
             }
           }
         },
-        "tags": [
-          "auth"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Return the authenticated user profile for frontend routing",
+        "tags": [
+          "auth"
         ]
       }
     },
     "/auth/refresh": {
       "post": {
         "operationId": "AuthDocsController_refresh",
-        "summary": "Rotate refresh cookie and return a new access token",
         "parameters": [
           {
             "name": "lang",
@@ -1993,20 +1992,20 @@
             }
           }
         },
-        "tags": [
-          "auth"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Rotate refresh cookie and return a new access token",
+        "tags": [
+          "auth"
         ]
       }
     },
     "/auth/logout": {
       "post": {
         "operationId": "AuthDocsController_logout",
-        "summary": "Clear refresh token cookie and revoke stored refresh token",
         "parameters": [
           {
             "name": "lang",
@@ -2094,20 +2093,20 @@
             }
           }
         },
-        "tags": [
-          "auth"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Clear refresh token cookie and revoke stored refresh token",
+        "tags": [
+          "auth"
         ]
       }
     },
     "/auth/logout-all": {
       "post": {
         "operationId": "AuthDocsController_logoutAll",
-        "summary": "Revoke all refresh sessions for the authenticated user",
         "parameters": [
           {
             "name": "lang",
@@ -2195,20 +2194,20 @@
             }
           }
         },
-        "tags": [
-          "auth"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Revoke all refresh sessions for the authenticated user",
+        "tags": [
+          "auth"
         ]
       }
     },
     "/auth/change-password": {
       "post": {
         "operationId": "AuthDocsController_changePassword",
-        "summary": "Change password after verifying the current password",
         "parameters": [
           {
             "name": "lang",
@@ -2306,20 +2305,20 @@
             }
           }
         },
-        "tags": [
-          "auth"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Change password after verifying the current password",
+        "tags": [
+          "auth"
         ]
       }
     },
     "/auth/forgot-password": {
       "post": {
         "operationId": "AuthDocsController_forgotPassword",
-        "summary": "Request a password reset notification without revealing account existence",
         "parameters": [
           {
             "name": "lang",
@@ -2417,6 +2416,7 @@
             }
           }
         },
+        "summary": "Request a password reset notification without revealing account existence",
         "tags": [
           "auth"
         ]
@@ -2425,7 +2425,6 @@
     "/auth/reset-password": {
       "post": {
         "operationId": "AuthDocsController_resetPassword",
-        "summary": "Reset password using a secure single-use reset token",
         "parameters": [
           {
             "name": "lang",
@@ -2523,6 +2522,7 @@
             }
           }
         },
+        "summary": "Reset password using a secure single-use reset token",
         "tags": [
           "auth"
         ]
@@ -2531,7 +2531,6 @@
     "/cart": {
       "get": {
         "operationId": "CartsDocsController_getCart",
-        "summary": "Get or create the authenticated consumer cart",
         "parameters": [
           {
             "name": "lang",
@@ -2908,18 +2907,18 @@
             }
           }
         },
-        "tags": [
-          "cart"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Get or create the authenticated consumer cart",
+        "tags": [
+          "cart"
         ]
       },
       "delete": {
         "operationId": "CartsDocsController_clearCart",
-        "summary": "Clear the authenticated consumer cart",
         "parameters": [
           {
             "name": "lang",
@@ -3031,20 +3030,20 @@
             }
           }
         },
-        "tags": [
-          "cart"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Clear the authenticated consumer cart",
+        "tags": [
+          "cart"
         ]
       }
     },
     "/cart/items": {
       "post": {
         "operationId": "CartsDocsController_addItem",
-        "summary": "Add a surprise bag to the single-store cart",
         "parameters": [
           {
             "name": "lang",
@@ -3431,20 +3430,20 @@
             }
           }
         },
-        "tags": [
-          "cart"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Add a surprise bag to the single-store cart",
+        "tags": [
+          "cart"
         ]
       }
     },
     "/cart/items/{itemId}": {
       "patch": {
         "operationId": "CartsDocsController_updateItem",
-        "summary": "Update cart item quantity",
         "parameters": [
           {
             "name": "itemId",
@@ -3839,18 +3838,18 @@
             }
           }
         },
-        "tags": [
-          "cart"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Update cart item quantity",
+        "tags": [
+          "cart"
         ]
       },
       "delete": {
         "operationId": "CartsDocsController_removeItem",
-        "summary": "Remove a cart item",
         "parameters": [
           {
             "name": "itemId",
@@ -3970,20 +3969,20 @@
             }
           }
         },
-        "tags": [
-          "cart"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Remove a cart item",
+        "tags": [
+          "cart"
         ]
       }
     },
     "/cart/checkout": {
       "post": {
         "operationId": "CartsDocsController_checkout",
-        "summary": "Checkout cart into pending orders and payments",
         "parameters": [
           {
             "name": "lang",
@@ -4263,20 +4262,20 @@
             }
           }
         },
-        "tags": [
-          "cart"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Checkout cart into pending orders and payments",
+        "tags": [
+          "cart"
         ]
       }
     },
     "/merchant-stores/{storeId}/categories": {
       "post": {
         "operationId": "CategoriesDocsController_createCategory",
-        "summary": "Create a merchant-owned food category for a store",
         "parameters": [
           {
             "name": "storeId",
@@ -4401,18 +4400,18 @@
             }
           }
         },
-        "tags": [
-          "categories"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Create a merchant-owned food category for a store",
+        "tags": [
+          "categories"
         ]
       },
       "get": {
         "operationId": "CategoriesDocsController_getCategoriesByStore",
-        "summary": "List merchant-owned food categories for a store",
         "parameters": [
           {
             "name": "storeId",
@@ -4532,20 +4531,20 @@
             }
           }
         },
-        "tags": [
-          "categories"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "List merchant-owned food categories for a store",
+        "tags": [
+          "categories"
         ]
       }
     },
     "/merchant-stores/{storeId}/categories/{categoryId}": {
       "patch": {
         "operationId": "CategoriesDocsController_updateCategory",
-        "summary": "Update a merchant-owned food category name",
         "parameters": [
           {
             "name": "storeId",
@@ -4678,18 +4677,18 @@
             }
           }
         },
-        "tags": [
-          "categories"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Update a merchant-owned food category name",
+        "tags": [
+          "categories"
         ]
       },
       "delete": {
         "operationId": "CategoriesDocsController_deleteCategory",
-        "summary": "Delete an empty category after active bags are reassigned or expired",
         "parameters": [
           {
             "name": "storeId",
@@ -4793,20 +4792,20 @@
             }
           }
         },
-        "tags": [
-          "categories"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Delete an empty category after active bags are reassigned or expired",
+        "tags": [
+          "categories"
         ]
       }
     },
     "/merchant-stores/{storeId}/items": {
       "post": {
         "operationId": "FoodItemsDocsController_createItem",
-        "summary": "Create a categorized merchant catalog item",
         "parameters": [
           {
             "name": "storeId",
@@ -5003,18 +5002,18 @@
             }
           }
         },
-        "tags": [
-          "items"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Create a categorized merchant catalog item",
+        "tags": [
+          "items"
         ]
       },
       "get": {
         "operationId": "FoodItemsDocsController_listItems",
-        "summary": "List merchant catalog items for a store",
         "parameters": [
           {
             "name": "storeId",
@@ -5206,20 +5205,20 @@
             }
           }
         },
-        "tags": [
-          "items"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "List merchant catalog items for a store",
+        "tags": [
+          "items"
         ]
       }
     },
     "/merchant-stores/{storeId}/items/{itemId}": {
       "get": {
         "operationId": "FoodItemsDocsController_getItem",
-        "summary": "Get one merchant catalog item",
         "parameters": [
           {
             "name": "storeId",
@@ -5414,18 +5413,18 @@
             }
           }
         },
-        "tags": [
-          "items"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Get one merchant catalog item",
+        "tags": [
+          "items"
         ]
       },
       "patch": {
         "operationId": "FoodItemsDocsController_updateItem",
-        "summary": "Update a merchant catalog item",
         "parameters": [
           {
             "name": "storeId",
@@ -5630,18 +5629,18 @@
             }
           }
         },
-        "tags": [
-          "items"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Update a merchant catalog item",
+        "tags": [
+          "items"
         ]
       },
       "delete": {
         "operationId": "FoodItemsDocsController_deleteItem",
-        "summary": "Deactivate a merchant catalog item",
         "parameters": [
           {
             "name": "storeId",
@@ -5745,20 +5744,20 @@
             }
           }
         },
-        "tags": [
-          "items"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Deactivate a merchant catalog item",
+        "tags": [
+          "items"
         ]
       }
     },
     "/merchant-stores": {
       "post": {
         "operationId": "MerchantStoresDocsController_createStore",
-        "summary": "Create an Egypt-based merchant store",
         "parameters": [
           {
             "name": "lang",
@@ -5917,20 +5916,20 @@
             }
           }
         },
-        "tags": [
-          "merchant stores"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Create an Egypt-based merchant store",
+        "tags": [
+          "merchant stores"
         ]
       }
     },
     "/merchant-stores/mine": {
       "get": {
         "operationId": "MerchantStoresDocsController_listMyStores",
-        "summary": "List stores owned by the authenticated merchant",
         "parameters": [
           {
             "name": "lang",
@@ -6084,20 +6083,20 @@
             }
           }
         },
-        "tags": [
-          "merchant stores"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "List stores owned by the authenticated merchant",
+        "tags": [
+          "merchant stores"
         ]
       }
     },
     "/merchant-stores/{storeId}": {
       "get": {
         "operationId": "MerchantStoresDocsController_getMyStore",
-        "summary": "Get one owned store, localized by Accept-Language",
         "parameters": [
           {
             "name": "storeId",
@@ -6254,20 +6253,20 @@
             }
           }
         },
-        "tags": [
-          "merchant stores"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Get one owned store, localized by Accept-Language",
+        "tags": [
+          "merchant stores"
         ]
       }
     },
     "/merchant-stores/{storeId}/staff": {
       "post": {
         "operationId": "MerchantStoresDocsController_addStaff",
-        "summary": "Add an existing merchant user as store staff",
         "parameters": [
           {
             "name": "storeId",
@@ -6445,18 +6444,18 @@
             }
           }
         },
-        "tags": [
-          "merchant stores"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Add an existing merchant user as store staff",
+        "tags": [
+          "merchant stores"
         ]
       },
       "get": {
         "operationId": "MerchantStoresDocsController_listStaff",
-        "summary": "List active staff for a merchant store",
         "parameters": [
           {
             "name": "storeId",
@@ -6629,20 +6628,20 @@
             }
           }
         },
-        "tags": [
-          "merchant stores"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "List active staff for a merchant store",
+        "tags": [
+          "merchant stores"
         ]
       }
     },
     "/merchant-stores/{storeId}/staff/{staffId}": {
       "patch": {
         "operationId": "MerchantStoresDocsController_updateStaffRole",
-        "summary": "Update a store staff role",
         "parameters": [
           {
             "name": "storeId",
@@ -6828,18 +6827,18 @@
             }
           }
         },
-        "tags": [
-          "merchant stores"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Update a store staff role",
+        "tags": [
+          "merchant stores"
         ]
       },
       "delete": {
         "operationId": "MerchantStoresDocsController_removeStaff",
-        "summary": "Remove a store staff member",
         "parameters": [
           {
             "name": "storeId",
@@ -6943,20 +6942,20 @@
             }
           }
         },
-        "tags": [
-          "merchant stores"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Remove a store staff member",
+        "tags": [
+          "merchant stores"
         ]
       }
     },
     "/merchant-stores/{storeId}/surprise-bags": {
       "post": {
         "operationId": "SurpriseBagsDocsController_createForStore",
-        "summary": "Create a surprise bag for an owned merchant store",
         "parameters": [
           {
             "name": "storeId",
@@ -7278,18 +7277,18 @@
             }
           }
         },
-        "tags": [
-          "surprise bags"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Create a surprise bag for an owned merchant store",
+        "tags": [
+          "surprise bags"
         ]
       },
       "get": {
         "operationId": "SurpriseBagsDocsController_listActiveForStore",
-        "summary": "List active surprise bags for a store",
         "parameters": [
           {
             "name": "storeId",
@@ -7606,6 +7605,7 @@
             }
           }
         },
+        "summary": "List active surprise bags for a store",
         "tags": [
           "surprise bags"
         ]
@@ -7614,7 +7614,6 @@
     "/orders": {
       "post": {
         "operationId": "OrdersDocsController_createOrder",
-        "summary": "Consumer reserves a surprise bag and receives a pending payment",
         "parameters": [
           {
             "name": "lang",
@@ -7768,20 +7767,20 @@
             }
           }
         },
-        "tags": [
-          "orders"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Consumer reserves a surprise bag and receives a pending payment",
+        "tags": [
+          "orders"
         ]
       }
     },
     "/orders/mine": {
       "get": {
         "operationId": "OrdersDocsController_listMyOrders",
-        "summary": "List authenticated consumer orders",
         "parameters": [
           {
             "name": "lang",
@@ -8239,20 +8238,20 @@
             }
           }
         },
-        "tags": [
-          "orders"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "List authenticated consumer orders",
+        "tags": [
+          "orders"
         ]
       }
     },
     "/orders/stores/{storeId}": {
       "get": {
         "operationId": "OrdersDocsController_listStoreOrders",
-        "summary": "Merchant queue of orders for one store",
         "parameters": [
           {
             "name": "storeId",
@@ -8268,13 +8267,13 @@
             "in": "query",
             "schema": {
               "example": "paid",
+              "type": "string",
               "enum": [
                 "pending",
                 "paid",
                 "claimed",
                 "cancelled"
-              ],
-              "type": "string"
+              ]
             }
           },
           {
@@ -8814,20 +8813,20 @@
             }
           }
         },
-        "tags": [
-          "orders"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Merchant queue of orders for one store",
+        "tags": [
+          "orders"
         ]
       }
     },
     "/orders/{orderId}/claim": {
       "patch": {
         "operationId": "OrdersDocsController_claimOrder",
-        "summary": "Merchant claims a paid order using the QR secret",
         "parameters": [
           {
             "name": "orderId",
@@ -8989,20 +8988,20 @@
             }
           }
         },
-        "tags": [
-          "orders"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Merchant claims a paid order using the QR secret",
+        "tags": [
+          "orders"
         ]
       }
     },
     "/orders/{orderId}/cancel": {
       "patch": {
         "operationId": "OrdersDocsController_cancelStoreOrder",
-        "summary": "Merchant cancels a pending or paid store order",
         "parameters": [
           {
             "name": "orderId",
@@ -9230,20 +9229,20 @@
             }
           }
         },
-        "tags": [
-          "orders"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Merchant cancels a pending or paid store order",
+        "tags": [
+          "orders"
         ]
       }
     },
     "/payments": {
       "post": {
         "operationId": "PaymentsDocsController_createPayment",
-        "summary": "Consumer creates a provider payment for a pending order",
         "parameters": [
           {
             "name": "lang",
@@ -9401,20 +9400,20 @@
             }
           }
         },
-        "tags": [
-          "payments"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Consumer creates a provider payment for a pending order",
+        "tags": [
+          "payments"
         ]
       }
     },
     "/payments/mine": {
       "get": {
         "operationId": "PaymentsDocsController_listMyPayments",
-        "summary": "List authenticated consumer payments",
         "parameters": [
           {
             "name": "lang",
@@ -9567,20 +9566,20 @@
             }
           }
         },
-        "tags": [
-          "payments"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "List authenticated consumer payments",
+        "tags": [
+          "payments"
         ]
       }
     },
     "/payments/{paymentId}/confirm": {
       "patch": {
         "operationId": "PaymentsDocsController_confirmPayment",
-        "summary": "Admin confirms successful payment and marks the order paid",
         "parameters": [
           {
             "name": "paymentId",
@@ -9747,20 +9746,20 @@
             }
           }
         },
-        "tags": [
-          "payments"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Admin confirms successful payment and marks the order paid",
+        "tags": [
+          "payments"
         ]
       }
     },
     "/payments/{paymentId}/paymob/session": {
       "post": {
         "operationId": "PaymentsDocsController_createPaymobSession",
-        "summary": "Create a Paymob checkout session for a pending payment",
         "parameters": [
           {
             "name": "paymentId",
@@ -9868,20 +9867,20 @@
             }
           }
         },
-        "tags": [
-          "payments"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Create a Paymob checkout session for a pending payment",
+        "tags": [
+          "payments"
         ]
       }
     },
     "/payments/webhooks/paymob": {
       "post": {
         "operationId": "PaymentsDocsController_handlePaymobWebhook",
-        "summary": "Receive and verify Paymob transaction webhook",
         "parameters": [
           {
             "name": "lang",
@@ -9969,20 +9968,20 @@
             }
           }
         },
-        "tags": [
-          "payments"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Receive and verify Paymob transaction webhook",
+        "tags": [
+          "payments"
         ]
       }
     },
     "/admin/roles": {
       "post": {
         "operationId": "RbacDocsController_createRole",
-        "summary": "Superadmin create a dynamic role",
         "parameters": [
           {
             "name": "lang",
@@ -10164,18 +10163,18 @@
             }
           }
         },
-        "tags": [
-          "rbac"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Superadmin create a dynamic role",
+        "tags": [
+          "rbac"
         ]
       },
       "get": {
         "operationId": "RbacDocsController_listRoles",
-        "summary": "Superadmin list dynamic roles",
         "parameters": [
           {
             "name": "lang",
@@ -10352,20 +10351,20 @@
             }
           }
         },
-        "tags": [
-          "rbac"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Superadmin list dynamic roles",
+        "tags": [
+          "rbac"
         ]
       }
     },
     "/admin/roles/{roleId}": {
       "get": {
         "operationId": "RbacDocsController_getRole",
-        "summary": "Superadmin get a dynamic role",
         "parameters": [
           {
             "name": "roleId",
@@ -10545,18 +10544,18 @@
             }
           }
         },
-        "tags": [
-          "rbac"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Superadmin get a dynamic role",
+        "tags": [
+          "rbac"
         ]
       },
       "patch": {
         "operationId": "RbacDocsController_updateRole",
-        "summary": "Superadmin update a dynamic role",
         "parameters": [
           {
             "name": "roleId",
@@ -10746,18 +10745,18 @@
             }
           }
         },
-        "tags": [
-          "rbac"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Superadmin update a dynamic role",
+        "tags": [
+          "rbac"
         ]
       },
       "delete": {
         "operationId": "RbacDocsController_deleteRole",
-        "summary": "Superadmin delete a non-system dynamic role",
         "parameters": [
           {
             "name": "roleId",
@@ -10853,20 +10852,20 @@
             }
           }
         },
-        "tags": [
-          "rbac"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Superadmin delete a non-system dynamic role",
+        "tags": [
+          "rbac"
         ]
       }
     },
     "/admin/roles/{roleId}/permissions": {
       "put": {
         "operationId": "RbacDocsController_setRolePermissions",
-        "summary": "Superadmin replace permissions assigned to a role",
         "parameters": [
           {
             "name": "roleId",
@@ -10972,20 +10971,20 @@
             }
           }
         },
-        "tags": [
-          "rbac"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Superadmin replace permissions assigned to a role",
+        "tags": [
+          "rbac"
         ]
       }
     },
     "/admin/permissions": {
       "post": {
         "operationId": "RbacDocsController_createPermission",
-        "summary": "Superadmin create a dynamic permission",
         "parameters": [
           {
             "name": "lang",
@@ -11108,18 +11107,18 @@
             }
           }
         },
-        "tags": [
-          "rbac"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Superadmin create a dynamic permission",
+        "tags": [
+          "rbac"
         ]
       },
       "get": {
         "operationId": "RbacDocsController_listPermissions",
-        "summary": "Superadmin list dynamic permissions",
         "parameters": [
           {
             "name": "lang",
@@ -11237,20 +11236,20 @@
             }
           }
         },
-        "tags": [
-          "rbac"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Superadmin list dynamic permissions",
+        "tags": [
+          "rbac"
         ]
       }
     },
     "/admin/permissions/{permissionId}": {
       "patch": {
         "operationId": "RbacDocsController_updatePermission",
-        "summary": "Superadmin update a dynamic permission",
         "parameters": [
           {
             "name": "permissionId",
@@ -11381,18 +11380,18 @@
             }
           }
         },
-        "tags": [
-          "rbac"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Superadmin update a dynamic permission",
+        "tags": [
+          "rbac"
         ]
       },
       "delete": {
         "operationId": "RbacDocsController_deletePermission",
-        "summary": "Superadmin delete a non-system dynamic permission",
         "parameters": [
           {
             "name": "permissionId",
@@ -11488,20 +11487,20 @@
             }
           }
         },
-        "tags": [
-          "rbac"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Superadmin delete a non-system dynamic permission",
+        "tags": [
+          "rbac"
         ]
       }
     },
     "/admin/users/{userId}/roles": {
       "put": {
         "operationId": "RbacDocsController_setUserRoles",
-        "summary": "Superadmin replace dynamic roles assigned to a user",
         "parameters": [
           {
             "name": "userId",
@@ -11607,20 +11606,20 @@
             }
           }
         },
-        "tags": [
-          "rbac"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Superadmin replace dynamic roles assigned to a user",
+        "tags": [
+          "rbac"
         ]
       }
     },
     "/orders/{orderId}/review": {
       "post": {
         "operationId": "ReviewsDocsController_createReview",
-        "summary": "Consumer reviews a claimed order once",
         "parameters": [
           {
             "name": "orderId",
@@ -11757,20 +11756,20 @@
             }
           }
         },
-        "tags": [
-          "reviews"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Consumer reviews a claimed order once",
+        "tags": [
+          "reviews"
         ]
       }
     },
     "/merchant-stores/{storeId}/reviews": {
       "get": {
         "operationId": "ReviewsDocsController_listForStore",
-        "summary": "List reviews for a merchant store",
         "parameters": [
           {
             "name": "storeId",
@@ -11912,6 +11911,7 @@
             }
           }
         },
+        "summary": "List reviews for a merchant store",
         "tags": [
           "reviews"
         ]
@@ -11920,7 +11920,6 @@
     "/admin/users": {
       "post": {
         "operationId": "UsersDocsController_createUser",
-        "summary": "Admin create a user",
         "parameters": [
           {
             "name": "lang",
@@ -12084,18 +12083,18 @@
             }
           }
         },
-        "tags": [
-          "users"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Admin create a user",
+        "tags": [
+          "users"
         ]
       },
       "get": {
         "operationId": "UsersDocsController_listUsers",
-        "summary": "Admin list users",
         "parameters": [
           {
             "name": "page",
@@ -12123,13 +12122,13 @@
             "required": false,
             "in": "query",
             "schema": {
+              "type": "string",
               "enum": [
                 "consumer",
                 "merchant",
                 "admin",
                 "superadmin"
-              ],
-              "type": "string"
+              ]
             }
           },
           {
@@ -12361,20 +12360,20 @@
             }
           }
         },
-        "tags": [
-          "users"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Admin list users",
+        "tags": [
+          "users"
         ]
       }
     },
     "/admin/users/{userId}": {
       "get": {
         "operationId": "UsersDocsController_getUser",
-        "summary": "Admin get a user by id",
         "parameters": [
           {
             "name": "userId",
@@ -12536,18 +12535,18 @@
             }
           }
         },
-        "tags": [
-          "users"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Admin get a user by id",
+        "tags": [
+          "users"
         ]
       },
       "patch": {
         "operationId": "UsersDocsController_updateUser",
-        "summary": "Admin update user profile, role, or phone number",
         "parameters": [
           {
             "name": "userId",
@@ -12719,18 +12718,18 @@
             }
           }
         },
-        "tags": [
-          "users"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Admin update user profile, role, or phone number",
+        "tags": [
+          "users"
         ]
       },
       "delete": {
         "operationId": "UsersDocsController_deleteUser",
-        "summary": "Admin delete a user",
         "parameters": [
           {
             "name": "userId",
@@ -12826,20 +12825,20 @@
             }
           }
         },
-        "tags": [
-          "users"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Admin delete a user",
+        "tags": [
+          "users"
         ]
       }
     },
     "/admin/dashboard": {
       "get": {
         "operationId": "AdminDocsController_getDashboard",
-        "summary": "Admin dashboard metrics for users, stores, bags, and orders",
         "parameters": [
           {
             "name": "lang",
@@ -13009,20 +13008,20 @@
             }
           }
         },
-        "tags": [
-          "admin"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Admin dashboard metrics for users, stores, bags, and orders",
+        "tags": [
+          "admin"
         ]
       }
     },
     "/admin/stores": {
       "get": {
         "operationId": "AdminDocsController_listStores",
-        "summary": "Admin list of all merchant stores",
         "parameters": [
           {
             "name": "page",
@@ -13310,20 +13309,20 @@
             }
           }
         },
-        "tags": [
-          "admin"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Admin list of all merchant stores",
+        "tags": [
+          "admin"
         ]
       }
     },
     "/admin/stores/{storeId}": {
       "patch": {
         "operationId": "AdminDocsController_updateStore",
-        "summary": "Admin update a merchant store",
         "parameters": [
           {
             "name": "storeId",
@@ -13490,18 +13489,18 @@
             }
           }
         },
-        "tags": [
-          "admin"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Admin update a merchant store",
+        "tags": [
+          "admin"
         ]
       },
       "delete": {
         "operationId": "AdminDocsController_deleteStore",
-        "summary": "Admin delete a merchant store before it has orders",
         "parameters": [
           {
             "name": "storeId",
@@ -13586,20 +13585,20 @@
             }
           }
         },
-        "tags": [
-          "admin"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Admin delete a merchant store before it has orders",
+        "tags": [
+          "admin"
         ]
       }
     },
     "/admin/stores/{storeId}/verify": {
       "patch": {
         "operationId": "AdminDocsController_verifyStore",
-        "summary": "Admin verify a merchant store",
         "parameters": [
           {
             "name": "storeId",
@@ -13756,20 +13755,20 @@
             }
           }
         },
-        "tags": [
-          "admin"
-        ],
         "security": [
           {
             "bearer": []
           }
+        ],
+        "summary": "Admin verify a merchant store",
+        "tags": [
+          "admin"
         ]
       }
     },
     "/discovery/bags": {
       "get": {
         "operationId": "DiscoveryDocsController_findNearbyBags",
-        "summary": "Find nearby active bags from verified stores for the mobile app",
         "parameters": [
           {
             "name": "lat",
@@ -14226,6 +14225,7 @@
             }
           }
         },
+        "summary": "Find nearby active bags from verified stores for the mobile app",
         "tags": [
           "discovery"
         ]
@@ -14234,7 +14234,6 @@
     "/discovery/nearby-bags": {
       "get": {
         "operationId": "DiscoveryDocsController_findNearbyBagsByDistance",
-        "summary": "Find nearby active bags sorted closest-first with exact distance",
         "parameters": [
           {
             "name": "lat",
@@ -14691,6 +14690,7 @@
             }
           }
         },
+        "summary": "Find nearby active bags sorted closest-first with exact distance",
         "tags": [
           "discovery"
         ]
