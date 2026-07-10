@@ -13,10 +13,11 @@ describe('docker bootstrap configuration', () => {
     expect(compose).toContain('redis-cli ping');
     expect(compose).toContain('food_rescue_marketplace');
     expect(compose).toContain('npm run migration:run');
-    expect(compose).toContain('npm run seed:egypt');
     expect(compose).toContain('redis_data:');
     expect(compose).toContain('REDIS_URL: redis://redis:6379');
-    expect(compose).toContain('wget --spider -q http://localhost:3000/health/ready');
+    expect(compose).toContain('wget --spider -q http://localhost:3000/api/v1/health/ready');
+    expect(compose).toContain('npm run migration:run:prod');
+    expect(compose).not.toContain('npm run seed:egypt &&');
   });
 
   it('adds package scripts for local database bootstrap', () => {
@@ -27,6 +28,21 @@ describe('docker bootstrap configuration', () => {
     expect(packageJson.scripts['db:up']).toBe('docker compose up -d postgres redis');
     expect(packageJson.scripts['db:bootstrap']).toContain('npm run migration:run');
     expect(packageJson.scripts['docker:up']).toBe('docker compose up --build');
+    expect(packageJson.scripts['start:prod']).toBe('node dist/src/main.js');
+    expect(packageJson.scripts['migration:run:prod']).toBe('typeorm -d dist/src/database/data-source.js migration:run');
+    expect(packageJson.scripts['ci:verify']).toContain('npm run build');
+    expect(packageJson.scripts['ci:verify']).toContain('npm test -- --runInBand');
+    expect(packageJson.scripts['ci:verify']).toContain('npm run test:e2e');
+    expect(packageJson.scripts['ci:verify']).toContain('npm audit --audit-level=moderate');
+  });
+
+  it('hardens the production Docker image', () => {
+    const dockerfile = readFileSync('Dockerfile', 'utf8');
+
+    expect(dockerfile).toContain('npm ci --omit=dev');
+    expect(dockerfile).toContain('USER node');
+    expect(dockerfile).toContain('CMD ["npm", "run", "start:prod"]');
+    expect(dockerfile).not.toContain('COPY --from=build /app/src/modules ./src/modules');
   });
 
   it('documents Redis environment variables for local and Docker runtimes', () => {
@@ -45,5 +61,6 @@ describe('docker bootstrap configuration', () => {
     expect(dockerIgnore).toContain('node_modules');
     expect(dockerIgnore).toContain('dist');
     expect(dockerIgnore).toContain('.env');
+    expect(dockerIgnore).toContain('.github');
   });
 });

@@ -9,16 +9,18 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
+FROM node:22-alpine AS production-dependencies
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+
 FROM node:22-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
-COPY package*.json ./
-COPY --from=dependencies /app/node_modules ./node_modules
-COPY --from=build /app/dist ./dist
-COPY --from=build /app/src/database/migrations ./src/database/migrations
-COPY --from=build /app/src/database/seeds ./src/database/seeds
-COPY --from=build /app/src/database/data-source.ts ./src/database/data-source.ts
-COPY --from=build /app/src/modules ./src/modules
-COPY --from=build /app/tsconfig.json ./tsconfig.json
+COPY --chown=node:node package*.json ./
+COPY --chown=node:node --from=production-dependencies /app/node_modules ./node_modules
+COPY --chown=node:node --from=build /app/dist ./dist
+RUN mkdir -p uploads && chown node:node uploads
+USER node
 EXPOSE 3000
-CMD ["npm", "run", "start"]
+CMD ["npm", "run", "start:prod"]

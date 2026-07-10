@@ -3,6 +3,7 @@ dist
 coverage
 .env
 .git
+.github
 .agents
 openapi
 *.log

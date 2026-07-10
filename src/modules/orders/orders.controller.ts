@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Language } from '../../common/decorators/language.decorator';
 import { SupportedLanguage } from '../../common/i18n/i18n.service';
+import { OrderPaymentRateLimit } from '../../common/rate-limits/rate-limit.decorators';
 import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -23,6 +24,7 @@ export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
 
   @Post()
+  @OrderPaymentRateLimit()
   @ApiOperation({ summary: 'Consumer reserves a surprise bag and receives a pending payment' })
   @ApiEnvelopeCreated()
   @Roles(UserRole.CONSUMER)

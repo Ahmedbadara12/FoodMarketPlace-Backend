@@ -8,5 +8,6 @@ import { DiscoveryService } from './discovery.service';
   imports: [TypeOrmModule.forFeature([SurpriseBag])],
   controllers: [DiscoveryController],
   providers: [DiscoveryService],
+  exports: [DiscoveryService],
 })
 export class DiscoveryModule {}

@@ -17,6 +17,7 @@ import { extname } from 'path';
 import { diskStorage } from 'multer';
 import { ApiEnvelopeCreated } from '../../common/swagger/api-envelope.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { UploadRateLimit } from '../../common/rate-limits/rate-limit.decorators';
 import { AuditLogService } from '../audit/audit-log.service';
 import { auditContextFromRequest } from '../audit/audit-request-context';
 import { AuditLogAction, AuditLogResourceType } from '../audit/entities/audit-log.entity';
@@ -42,6 +43,7 @@ export class UploadsController {
   ) {}
 
   @Post('images')
+  @UploadRateLimit()
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Upload a store logo or surprise bag image' })
   @ApiConsumes('multipart/form-data')

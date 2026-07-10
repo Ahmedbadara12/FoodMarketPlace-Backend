@@ -2,6 +2,7 @@ import { Body, Controller, Delete, Get, Param, Patch, Post, Put, Req, UseGuards 
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Request } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { AdminRateLimit } from '../../common/rate-limits/rate-limit.decorators';
 import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { AuditLogService } from '../audit/audit-log.service';
 import { auditContextFromRequest } from '../audit/audit-request-context';
@@ -24,6 +25,7 @@ import { RbacService } from './rbac.service';
 @ApiTags('rbac')
 @ApiBearerAuth()
 @Controller('admin')
+@AdminRateLimit()
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(UserRole.SUPERADMIN)
 export class RbacController {

@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Request } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { PaginatedResult } from '../../common/pagination/paginated-result.interface';
+import { AdminRateLimit } from '../../common/rate-limits/rate-limit.decorators';
 import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { AuditLogService } from '../audit/audit-log.service';
 import { auditContextFromRequest } from '../audit/audit-request-context';
@@ -21,6 +22,7 @@ import { UsersService } from './users.service';
 @ApiTags('users')
 @ApiBearerAuth()
 @Controller('admin/users')
+@AdminRateLimit()
 @UseGuards(JwtAuthGuard, PermissionsGuard)
 export class UsersController {
   constructor(

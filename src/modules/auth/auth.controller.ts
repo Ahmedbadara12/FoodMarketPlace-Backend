@@ -2,6 +2,7 @@ import { Body, Controller, Get, Post, Req, Res, UseGuards } from '@nestjs/common
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Request, Response } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { AuthRateLimit, PasswordResetRateLimit } from '../../common/rate-limits/rate-limit.decorators';
 import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { AuditLogService } from '../audit/audit-log.service';
 import { auditContextFromRequest } from '../audit/audit-request-context';
@@ -33,6 +34,7 @@ export class AuthController {
   ) {}
 
   @Post('register')
+  @AuthRateLimit()
   @ApiOperation({ summary: 'Register a consumer or merchant user' })
   @ApiEnvelopeCreated()
   async register(@Body() dto: RegisterDto, @Res({ passthrough: true }) response: Response): Promise<AuthClientResponse> {
@@ -40,6 +42,7 @@ export class AuthController {
   }
 
   @Post('login')
+  @AuthRateLimit()
   @ApiOperation({ summary: 'Login and receive a JWT access token' })
   @ApiEnvelopeCreated()
   async login(
@@ -149,6 +152,7 @@ export class AuthController {
   }
 
   @Post('forgot-password')
+  @PasswordResetRateLimit()
   @ApiOperation({ summary: 'Request a password reset notification without revealing account existence' })
   @ApiEnvelopeCreated()
   forgotPassword(@Body() dto: ForgotPasswordDto): Promise<{ success: true }> {
@@ -156,6 +160,7 @@ export class AuthController {
   }
 
   @Post('reset-password')
+  @PasswordResetRateLimit()
   @ApiOperation({ summary: 'Reset password using a secure single-use reset token' })
   @ApiEnvelopeCreated()
   resetPassword(@Body() dto: ResetPasswordDto): Promise<{ success: true }> {
@@ -185,7 +190,7 @@ export class AuthController {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax' as const,
-      path: '/auth',
+      path: '/api/v1/auth',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     };
   }

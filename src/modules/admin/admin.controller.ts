@@ -5,6 +5,7 @@ import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Language } from '../../common/decorators/language.decorator';
 import { SupportedLanguage } from '../../common/i18n/i18n.service';
 import { PaginatedResult } from '../../common/pagination/paginated-result.interface';
+import { AdminRateLimit } from '../../common/rate-limits/rate-limit.decorators';
 import { ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { AuditLogService } from '../audit/audit-log.service';
@@ -24,6 +25,7 @@ import { AdminDashboardSummary } from './interfaces/admin-dashboard-summary.inte
 @ApiTags('admin')
 @ApiBearerAuth()
 @Controller('admin')
+@AdminRateLimit()
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles(UserRole.ADMIN)
 export class AdminController {

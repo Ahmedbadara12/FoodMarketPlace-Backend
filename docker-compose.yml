@@ -50,15 +50,14 @@ services:
     environment:
       REDIS_URL: redis://redis:6379
     healthcheck:
-      test: ["CMD-SHELL", "wget --spider -q http://localhost:3000/health/ready"]
+      test: ["CMD-SHELL", "wget --spider -q http://localhost:3000/api/v1/health/ready"]
       interval: 10s
       timeout: 5s
       retries: 12
       start_period: 30s
     command: >
-      sh -c "npm run migration:run &&
-             npm run seed:egypt &&
-             npm run start"
+      sh -c "npm run migration:run:prod &&
+             npm run start:prod"
 
 volumes:
   postgres_data:

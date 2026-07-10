@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { ThrottlerModule } from '@nestjs/throttler';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { type TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { ScheduleModule } from '@nestjs/schedule';
@@ -16,6 +17,7 @@ import { CartsModule } from './modules/carts/carts.module';
 import { CategoriesModule } from './modules/categories/categories.module';
 import { DiscoveryModule } from './modules/discovery/discovery.module';
 import { FoodItemsModule } from './modules/food-items/food-items.module';
+import { FrontendBffModule } from './modules/frontend-bff/frontend-bff.module';
 import { HealthModule } from './modules/health/health.module';
 import { MerchantStoresModule } from './modules/merchant-stores/merchant-stores.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
@@ -56,6 +58,7 @@ import { UsersModule } from './modules/users/users.module';
     CartsModule,
     CategoriesModule,
     FoodItemsModule,
+    FrontendBffModule,
     NotificationsModule,
     MerchantStoresModule,
     SurpriseBagsModule,
@@ -67,6 +70,12 @@ import { UsersModule } from './modules/users/users.module';
     DiscoveryModule,
     AiModule,
     UploadsModule,
+  ],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
   ],
 })
 export class AppModule {}

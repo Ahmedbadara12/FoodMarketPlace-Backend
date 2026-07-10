@@ -4,6 +4,7 @@ import { Request } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Language } from '../../common/decorators/language.decorator';
 import { SupportedLanguage } from '../../common/i18n/i18n.service';
+import { OrderPaymentRateLimit } from '../../common/rate-limits/rate-limit.decorators';
 import { ApiEnvelopeCreated, ApiEnvelopeOk } from '../../common/swagger/api-envelope.decorator';
 import { AuditLogService } from '../audit/audit-log.service';
 import { auditContextFromRequest } from '../audit/audit-request-context';
@@ -32,6 +33,7 @@ export class PaymentsController {
   ) {}
 
   @Post()
+  @OrderPaymentRateLimit()
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Consumer creates a provider payment for a pending order' })
   @ApiEnvelopeCreated()
@@ -56,6 +58,7 @@ export class PaymentsController {
   }
 
   @Post(':paymentId/paymob/session')
+  @OrderPaymentRateLimit()
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create a Paymob checkout session for a pending payment' })
   @ApiEnvelopeCreated()
@@ -77,6 +80,7 @@ export class PaymentsController {
   }
 
   @Patch(':paymentId/confirm')
+  @OrderPaymentRateLimit()
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Admin confirms successful payment and marks the order paid' })
   @ApiEnvelopeOk()

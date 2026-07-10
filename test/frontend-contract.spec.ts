@@ -12,6 +12,7 @@ import { AuthController } from '../src/modules/auth/auth.controller';
 import { CartsController } from '../src/modules/carts/carts.controller';
 import { CategoriesController } from '../src/modules/categories/categories.controller';
 import { FoodItemsController } from '../src/modules/food-items/food-items.controller';
+import { FrontendBffController } from '../src/modules/frontend-bff/frontend-bff.controller';
 import { MerchantStoresController } from '../src/modules/merchant-stores/merchant-stores.controller';
 import { OrdersController } from '../src/modules/orders/orders.controller';
 import { PaymentsController } from '../src/modules/payments/payments.controller';
@@ -151,6 +152,7 @@ describe('frontend API contract', () => {
       [CartsController, ['cart']],
       [CategoriesController, ['categories']],
       [FoodItemsController, ['items']],
+      [FrontendBffController, ['frontend']],
       [MerchantStoresController, ['merchant stores']],
       [SurpriseBagsController, ['surprise bags']],
       [OrdersController, ['orders']],
@@ -183,29 +185,48 @@ describe('frontend API contract', () => {
 
   it('documents health endpoints for deployment and frontend availability checks', async () => {
     const app = await NestFactory.create(DocsOnlyModule, { logger: false });
+    const { applyApiVersioning } = await import('../src/config/api-versioning.config');
+    applyApiVersioning(app);
     const document = createSwaggerDocument(app);
 
-    expect(document.paths['/health']?.get?.tags).toEqual(['health']);
-    expect(document.paths['/health/ready']?.get?.tags).toEqual(['health']);
+    expect(document.paths['/api/v1/health']?.get?.tags).toEqual(['health']);
+    expect(document.paths['/api/v1/health/ready']?.get?.tags).toEqual(['health']);
+    expect(document.paths['/health']).toBeUndefined();
 
     await app.close();
   });
 
   it('documents free AI assistant and store analytics endpoints for frontend clients', async () => {
     const app = await NestFactory.create(DocsOnlyModule, { logger: false });
+    const { applyApiVersioning } = await import('../src/config/api-versioning.config');
+    applyApiVersioning(app);
     const document = createSwaggerDocument(app);
 
-    expect(document.paths['/assistant/chat']?.post?.tags).toEqual(['ai assistant']);
-    expect(document.paths['/merchant-stores/{storeId}/analytics']?.get?.tags).toEqual(['ai assistant']);
+    expect(document.paths['/api/v1/assistant/chat']?.post?.tags).toEqual(['ai assistant']);
+    expect(document.paths['/api/v1/merchant-stores/{storeId}/analytics']?.get?.tags).toEqual(['ai assistant']);
+
+    await app.close();
+  });
+
+  it('documents frontend aggregate endpoints under the versioned API prefix', async () => {
+    const app = await NestFactory.create(DocsOnlyModule, { logger: false });
+    const { applyApiVersioning } = await import('../src/config/api-versioning.config');
+    applyApiVersioning(app);
+    const document = createSwaggerDocument(app);
+
+    expect(document.paths['/api/v1/frontend/mobile-home']?.get?.tags).toEqual(['frontend']);
+    expect(document.paths['/api/v1/merchant-stores/{storeId}/dashboard-summary']?.get?.tags).toEqual(['frontend']);
 
     await app.close();
   });
 
   it('documents multipart image uploads for frontend clients', async () => {
     const app = await NestFactory.create(DocsOnlyModule, { logger: false });
+    const { applyApiVersioning } = await import('../src/config/api-versioning.config');
+    applyApiVersioning(app);
     const document = createSwaggerDocument(app);
 
-    expect(document.paths['/uploads/images']?.post?.requestBody).toMatchObject({
+    expect(document.paths['/api/v1/uploads/images']?.post?.requestBody).toMatchObject({
       content: {
         'multipart/form-data': {
           schema: {

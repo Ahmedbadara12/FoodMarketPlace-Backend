@@ -252,6 +252,21 @@ export class FoodItemsDocsController {
   deleteItem(@Param('storeId') _storeId: string, @Param('itemId') _itemId: string): void {}
 }
 
+@ApiTags('frontend')
+@Controller()
+export class FrontendBffDocsController {
+  @Get('frontend/mobile-home')
+  @ApiOperation({ summary: 'Mobile home payload for Ionic: nearby stores, featured bags, and categories' })
+  @ApiEnvelopeOk()
+  getMobileHome(@Query() _query: DiscoverBagsQueryDto): void {}
+
+  @Get('merchant-stores/:storeId/dashboard-summary')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Merchant dashboard payload for Angular/Ionic store management screens' })
+  @ApiEnvelopeOk()
+  getMerchantDashboardSummary(@Param('storeId') _storeId: string): void {}
+}
+
 @ApiTags('merchant stores')
 @ApiBearerAuth()
 @Controller('merchant-stores')

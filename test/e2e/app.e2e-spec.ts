@@ -10,6 +10,9 @@ import { OrderStatus } from '../../src/modules/orders/entities/order.entity';
 type HttpServer = Parameters<typeof request>[0];
 
 const E2E_DATABASE_NAME = process.env.E2E_DATABASE_NAME ?? 'food_rescue_marketplace_e2e';
+const E2E_TIMEOUT_MS = 30_000;
+
+jest.setTimeout(E2E_TIMEOUT_MS);
 
 describe('API e2e', () => {
   let app: INestApplication;
@@ -46,7 +49,7 @@ describe('API e2e', () => {
     applyAppConfig(app);
     await app.listen(0);
     appUrl = await app.getUrl();
-  });
+  }, E2E_TIMEOUT_MS);
 
   afterAll(async () => {
     if (app) {
@@ -58,7 +61,7 @@ describe('API e2e', () => {
 
   it('reports readiness from the test database', async () => {
     const response = await request(app.getHttpServer() as HttpServer)
-      .get('/health/ready')
+      .get('/api/v1/health/ready')
       .set('x-request-id', 'e2e-request-1')
       .expect(200);
 
@@ -75,7 +78,7 @@ describe('API e2e', () => {
     expect(response.headers['x-request-id']).toBe('e2e-request-1');
   });
 
-  it('registers, logs in, stores refresh token in a cookie, and serves /auth/me with bearer auth', async () => {
+  it('registers, logs in, stores refresh token in a cookie, and serves /api/v1/auth/me with bearer auth', async () => {
     const credentials = {
       name: 'E2E Consumer',
       email: 'e2e-consumer@example.com',
@@ -85,7 +88,7 @@ describe('API e2e', () => {
     };
 
     const registerResponse = await request(app.getHttpServer() as HttpServer)
-      .post('/auth/register')
+      .post('/api/v1/auth/register')
       .send(credentials)
       .expect(201);
 
@@ -104,14 +107,14 @@ describe('API e2e', () => {
     );
 
     const loginResponse = await request(app.getHttpServer() as HttpServer)
-      .post('/auth/login')
+      .post('/api/v1/auth/login')
       .send({ email: credentials.email, password: credentials.password })
       .expect(201);
 
     const accessToken = loginResponse.body.data.accessToken as string;
 
     await request(app.getHttpServer() as HttpServer)
-      .get('/auth/me')
+      .get('/api/v1/auth/me')
       .set('Authorization', `Bearer ${accessToken}`)
       .expect(200)
       .expect(({ body }) => {
@@ -132,7 +135,7 @@ describe('API e2e', () => {
     };
 
     const registerResponse = await request(app.getHttpServer() as HttpServer)
-      .post('/auth/register')
+      .post('/api/v1/auth/register')
       .send(credentials)
       .expect(201);
 
