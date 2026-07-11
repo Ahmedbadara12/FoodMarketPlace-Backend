@@ -24,6 +24,17 @@ export enum AuditLogAction {
   RBAC_PERMISSION_CREATED = 'rbac.permission_created',
   RBAC_PERMISSION_UPDATED = 'rbac.permission_updated',
   RBAC_PERMISSION_DELETED = 'rbac.permission_deleted',
+  SUPPORT_TICKET_CREATED = 'support.ticket_created',
+  SUPPORT_TICKET_UPDATED = 'support.ticket_updated',
+  SUPPORT_MESSAGE_CREATED = 'support.message_created',
+  PAYOUT_CREATED = 'payout.created',
+  PAYOUT_LEDGER_ENTRY_CREATED = 'payout.ledger_entry_created',
+  LOYALTY_EVENT_CREATED = 'loyalty.event_created',
+  LOYALTY_REFERRAL_CREATED = 'loyalty.referral_created',
+  NOTIFICATION_CREATED = 'notification.created',
+  NOTIFICATION_TEMPLATE_CREATED = 'notification.template_created',
+  NOTIFICATION_CAMPAIGN_CREATED = 'notification.campaign_created',
+  NOTIFICATION_SUPPRESSION_CREATED = 'notification.suppression_created',
 }
 
 export enum AuditLogResourceType {
@@ -35,6 +46,13 @@ export enum AuditLogResourceType {
   MERCHANT_APPLICATION = 'merchant_application',
   RBAC_ROLE = 'rbac_role',
   RBAC_PERMISSION = 'rbac_permission',
+  SUPPORT_TICKET = 'support_ticket',
+  PAYOUT = 'payout',
+  LOYALTY = 'loyalty',
+  NOTIFICATION = 'notification',
+  NOTIFICATION_TEMPLATE = 'notification_template',
+  NOTIFICATION_CAMPAIGN = 'notification_campaign',
+  NOTIFICATION_SUPPRESSION = 'notification_suppression',
 }
 
 @Entity({ name: 'audit_logs' })

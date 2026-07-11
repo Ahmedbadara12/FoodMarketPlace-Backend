@@ -1579,8 +1579,8 @@ export interface operations {
             query?: {
                 page?: number;
                 limit?: number;
-                action?: "auth.login" | "auth.logout" | "auth.password_changed" | "auth.sessions_revoked" | "user.created" | "user.updated" | "user.deleted" | "user.roles_updated" | "store.updated" | "store.verified" | "store.deleted" | "payment.confirmed" | "image.uploaded" | "merchant_application.created" | "merchant_application.approved" | "merchant_application.rejected" | "rbac.role_created" | "rbac.role_updated" | "rbac.role_deleted" | "rbac.role_permissions_updated" | "rbac.permission_created" | "rbac.permission_updated" | "rbac.permission_deleted";
-                resourceType?: "auth" | "user" | "store" | "payment" | "upload" | "merchant_application" | "rbac_role" | "rbac_permission";
+                action?: "auth.login" | "auth.logout" | "auth.password_changed" | "auth.sessions_revoked" | "user.created" | "user.updated" | "user.deleted" | "user.roles_updated" | "store.updated" | "store.verified" | "store.deleted" | "payment.confirmed" | "image.uploaded" | "merchant_application.created" | "merchant_application.approved" | "merchant_application.rejected" | "rbac.role_created" | "rbac.role_updated" | "rbac.role_deleted" | "rbac.role_permissions_updated" | "rbac.permission_created" | "rbac.permission_updated" | "rbac.permission_deleted" | "support.ticket_created" | "support.ticket_updated" | "support.message_created" | "payout.created" | "payout.ledger_entry_created" | "loyalty.event_created" | "loyalty.referral_created" | "notification.created" | "notification.template_created" | "notification.campaign_created" | "notification.suppression_created";
+                resourceType?: "auth" | "user" | "store" | "payment" | "upload" | "merchant_application" | "rbac_role" | "rbac_permission" | "support_ticket" | "payout" | "loyalty" | "notification" | "notification_template" | "notification_campaign" | "notification_suppression";
                 resourceId?: string;
                 actorUserId?: string;
                 /** @description Response language override. If omitted, x-language or Accept-Language is used. */

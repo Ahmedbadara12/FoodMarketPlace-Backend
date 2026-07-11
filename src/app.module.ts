@@ -19,14 +19,19 @@ import { DiscoveryModule } from './modules/discovery/discovery.module';
 import { FoodItemsModule } from './modules/food-items/food-items.module';
 import { FrontendBffModule } from './modules/frontend-bff/frontend-bff.module';
 import { HealthModule } from './modules/health/health.module';
+import { ImpactModule } from './modules/impact/impact.module';
+import { JobsModule } from './modules/jobs/jobs.module';
 import { MerchantApplicationsModule } from './modules/merchant-applications/merchant-applications.module';
 import { MerchantStoresModule } from './modules/merchant-stores/merchant-stores.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { OrdersModule } from './modules/orders/orders.module';
 import { PaymentsModule } from './modules/payments/payments.module';
+import { PayoutsModule } from './modules/payouts/payouts.module';
 import { RbacModule } from './modules/rbac/rbac.module';
 import { ReviewsModule } from './modules/reviews/reviews.module';
+import { LoyaltyModule } from './modules/loyalty/loyalty.module';
 import { SurpriseBagsModule } from './modules/surprise-bags/surprise-bags.module';
+import { SupportModule } from './modules/support/support.module';
 import { UploadsModule } from './modules/uploads/uploads.module';
 import { UsersModule } from './modules/users/users.module';
 
@@ -54,6 +59,8 @@ import { UsersModule } from './modules/users/users.module';
     AuditModule,
     I18nModule,
     HealthModule,
+    ImpactModule,
+    JobsModule,
     UsersModule,
     AuthModule,
     CartsModule,
@@ -66,11 +73,14 @@ import { UsersModule } from './modules/users/users.module';
     SurpriseBagsModule,
     OrdersModule,
     PaymentsModule,
+    PayoutsModule,
     RbacModule,
     ReviewsModule,
+    LoyaltyModule,
     AdminModule,
     DiscoveryModule,
     AiModule,
+    SupportModule,
     UploadsModule,
   ],
   providers: [

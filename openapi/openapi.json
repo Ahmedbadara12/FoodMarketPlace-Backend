@@ -409,7 +409,18 @@
                 "rbac.role_permissions_updated",
                 "rbac.permission_created",
                 "rbac.permission_updated",
-                "rbac.permission_deleted"
+                "rbac.permission_deleted",
+                "support.ticket_created",
+                "support.ticket_updated",
+                "support.message_created",
+                "payout.created",
+                "payout.ledger_entry_created",
+                "loyalty.event_created",
+                "loyalty.referral_created",
+                "notification.created",
+                "notification.template_created",
+                "notification.campaign_created",
+                "notification.suppression_created"
               ]
             }
           },
@@ -427,7 +438,14 @@
                 "upload",
                 "merchant_application",
                 "rbac_role",
-                "rbac_permission"
+                "rbac_permission",
+                "support_ticket",
+                "payout",
+                "loyalty",
+                "notification",
+                "notification_template",
+                "notification_campaign",
+                "notification_suppression"
               ]
             }
           },

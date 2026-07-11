@@ -13,6 +13,7 @@ export interface ValidatedEnvironment {
   JWT_EXPIRES_IN: string;
   REDIS_URL?: string;
   CORS_ORIGINS?: string;
+  JOBS_ENABLED?: boolean;
   PAYMOB_ENABLED: boolean;
   PAYMOB_ACCEPT_BASE_URL: string;
   PAYMOB_API_KEY?: string;
@@ -57,6 +58,7 @@ export function validateEnvironment(config: Record<string, unknown>): ValidatedE
     JWT_EXPIRES_IN: stringValue(config.JWT_EXPIRES_IN, DEFAULTS.JWT_EXPIRES_IN),
     REDIS_URL: optionalUrl(config.REDIS_URL, 'REDIS_URL', ['redis:', 'rediss:']),
     CORS_ORIGINS: optionalString(config.CORS_ORIGINS),
+    JOBS_ENABLED: booleanValue(config.JOBS_ENABLED, true),
     PAYMOB_ENABLED: paymobEnabled,
     PAYMOB_ACCEPT_BASE_URL: stringValue(config.PAYMOB_ACCEPT_BASE_URL, DEFAULTS.PAYMOB_ACCEPT_BASE_URL),
     PAYMOB_API_KEY: optionalString(config.PAYMOB_API_KEY),
