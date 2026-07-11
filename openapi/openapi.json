@@ -9185,16 +9185,6 @@
             "type": "string",
             "example": "StrongPass123!"
           },
-          "role": {
-            "type": "string",
-            "enum": [
-              "consumer",
-              "merchant",
-              "admin",
-              "superadmin"
-            ],
-            "example": "merchant"
-          },
           "phoneNumber": {
             "type": "string",
             "example": "+201000000000"
@@ -9203,8 +9193,7 @@
         "required": [
           "name",
           "email",
-          "password",
-          "role"
+          "password"
         ]
       },
       "LoginDto": {

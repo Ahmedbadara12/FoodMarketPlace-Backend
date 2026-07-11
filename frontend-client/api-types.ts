@@ -1024,11 +1024,6 @@ export interface components {
             email: string;
             /** @example StrongPass123! */
             password: string;
-            /**
-             * @example merchant
-             * @enum {string}
-             */
-            role: "consumer" | "merchant" | "admin" | "superadmin";
             /** @example +201000000000 */
             phoneNumber?: string;
         };

@@ -83,7 +83,6 @@ describe('API e2e', () => {
       name: 'E2E Consumer',
       email: 'e2e-consumer@example.com',
       password: 'StrongPass123!',
-      role: 'consumer',
       phoneNumber: '+201000000111',
     };
 
@@ -98,7 +97,7 @@ describe('API e2e', () => {
         accessToken: expect.any(String),
         user: {
           email: credentials.email,
-          role: credentials.role,
+          role: 'consumer',
         },
       },
     });
@@ -120,7 +119,7 @@ describe('API e2e', () => {
       .expect(({ body }) => {
         expect(body.data).toMatchObject({
           email: credentials.email,
-          role: credentials.role,
+          role: 'consumer',
         });
       });
   });
@@ -130,7 +129,6 @@ describe('API e2e', () => {
       name: 'Socket Consumer',
       email: 'socket-consumer@example.com',
       password: 'StrongPass123!',
-      role: 'consumer',
       phoneNumber: '+201000000222',
     };
 

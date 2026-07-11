@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, UnauthorizedException } from '@nestjs/common';
+import { ConflictException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { AuthService } from '../src/modules/auth/auth.service';
@@ -72,15 +72,15 @@ describe('AuthService', () => {
   });
 
   it('registers a user with a hashed password and returns a token', async () => {
+    const consumerUser: User = { ...user, name: 'Mona Consumer', role: UserRole.CONSUMER };
     const dto: RegisterDto = {
-      name: 'Mona Merchant',
+      name: 'Mona Consumer',
       email: 'MONA@EXAMPLE.COM',
       password: 'StrongPass123!',
-      role: UserRole.MERCHANT,
       phoneNumber: '+201000000000',
     };
     usersService.findByEmail.mockResolvedValue(null);
-    usersService.create.mockResolvedValue(user);
+    usersService.create.mockResolvedValue(consumerUser);
     jwtService.signAsync.mockResolvedValueOnce('access-token').mockResolvedValueOnce('refresh-token');
     jest
       .mocked(bcrypt.hash)
@@ -91,16 +91,16 @@ describe('AuthService', () => {
 
     expect(bcrypt.hash).toHaveBeenCalledWith('StrongPass123!', 12);
     expect(usersService.create).toHaveBeenCalledWith({
-      name: 'Mona Merchant',
+      name: 'Mona Consumer',
       email: 'mona@example.com',
       password: 'hashed-password',
-      role: UserRole.MERCHANT,
+      role: UserRole.CONSUMER,
       phoneNumber: '+201000000000',
     });
     expect(jwtService.signAsync).toHaveBeenCalledWith({
       sub: 'user-1',
       email: 'mona@example.com',
-      role: UserRole.MERCHANT,
+      role: UserRole.CONSUMER,
     });
     expect(usersService.setRefreshTokenHash).toHaveBeenCalledWith('user-1', 'hashed-refresh-token');
     expect(result).toEqual({
@@ -108,9 +108,9 @@ describe('AuthService', () => {
       refreshToken: 'refresh-token',
       user: {
         id: 'user-1',
-        name: 'Mona Merchant',
+        name: 'Mona Consumer',
         email: 'mona@example.com',
-        role: UserRole.MERCHANT,
+        role: UserRole.CONSUMER,
         phoneNumber: '+201000000000',
         permissions: [],
         storeStaffRoles: [],
@@ -126,32 +126,8 @@ describe('AuthService', () => {
         name: 'Mona Merchant',
         email: 'mona@example.com',
         password: 'StrongPass123!',
-        role: UserRole.MERCHANT,
       }),
     ).rejects.toBeInstanceOf(ConflictException);
-  });
-
-  it('rejects public registration for privileged roles', async () => {
-    usersService.findByEmail.mockResolvedValue(null);
-
-    await expect(
-      authService.register({
-        name: 'Root Admin',
-        email: 'root@example.com',
-        password: 'StrongPass123!',
-        role: UserRole.SUPERADMIN,
-      }),
-    ).rejects.toBeInstanceOf(BadRequestException);
-
-    await expect(
-      authService.register({
-        name: 'Admin',
-        email: 'admin2@example.com',
-        password: 'StrongPass123!',
-        role: UserRole.ADMIN,
-      }),
-    ).rejects.toBeInstanceOf(BadRequestException);
-    expect(usersService.create).not.toHaveBeenCalled();
   });
 
   it('logs in with valid credentials and rejects invalid passwords', async () => {

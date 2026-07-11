@@ -37,10 +37,6 @@ export class AuthService {
   ) {}
 
   async register(dto: RegisterDto): Promise<AuthResponse> {
-    if ([UserRole.ADMIN, UserRole.SUPERADMIN].includes(dto.role)) {
-      throw new BadRequestException('Privileged roles cannot register publicly');
-    }
-
     const normalizedEmail = dto.email.toLowerCase();
     const existingUser = await this.usersService.findByEmail(normalizedEmail);
 
@@ -53,7 +49,7 @@ export class AuthService {
       name: dto.name,
       email: normalizedEmail,
       password: hashedPassword,
-      role: dto.role,
+      role: UserRole.CONSUMER,
       phoneNumber: dto.phoneNumber ?? null,
     });
 
