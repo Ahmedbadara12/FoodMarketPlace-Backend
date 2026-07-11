@@ -11,6 +11,7 @@ import { Repository } from 'typeorm';
 import { I18nService, SupportedLanguage } from '../../common/i18n/i18n.service';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
 import { NotificationsService } from '../notifications/notifications.service';
+import { LogisticsService } from '../logistics/logistics.service';
 import { Order, OrderStatus } from '../orders/entities/order.entity';
 import { transitionOrderStatus } from '../orders/order-state-machine';
 import { ConfirmPaymentDto } from './dto/confirm-payment.dto';
@@ -32,6 +33,8 @@ export class PaymentsService {
     private readonly paymobService?: PaymobService,
     @Optional()
     private readonly notificationsService?: NotificationsService,
+    @Optional()
+    private readonly logisticsService?: LogisticsService,
   ) {}
 
   async createPayment(
@@ -111,6 +114,7 @@ export class PaymentsService {
     payment.order.expiresAt = null;
 
     await this.ordersRepository.save(payment.order);
+    await this.schedulePickupReminder(payment.order.id);
     this.emitOrderStatusChanged(payment.order, previousStatus, 'Order paid and ready for pickup');
 
     return this.paymentsRepository.save(payment);
@@ -184,6 +188,7 @@ export class PaymentsService {
       );
       payment.order.expiresAt = null;
       await this.ordersRepository.save(payment.order);
+      await this.schedulePickupReminder(payment.order.id);
       this.emitOrderStatusChanged(payment.order, previousStatus, 'Order paid and ready for pickup');
     } else if (obj.pending === false || obj.pending === 'false') {
       payment.status = PaymentStatus.FAILED;
@@ -220,5 +225,14 @@ export class PaymentsService {
       message,
       timestamp: new Date().toISOString(),
     });
+  }
+
+  private async schedulePickupReminder(orderId: string): Promise<void> {
+    if (!this.logisticsService) {
+      return;
+    }
+
+    const runAt = new Date(Date.now() + 20 * 60 * 1000);
+    await this.logisticsService.schedulePickupReminder(orderId, runAt);
   }
 }

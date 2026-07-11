@@ -16,6 +16,8 @@ export enum Permission {
   COMMUNICATIONS_MANAGE = 'communications:manage',
   JOBS_READ = 'jobs:read',
   JOBS_MANAGE = 'jobs:manage',
+  MONITORING_READ = 'monitoring:read',
+  MONITORING_MANAGE = 'monitoring:manage',
   REVIEWS_CREATE = 'reviews:create',
   AUDIT_READ = 'audit:read',
 }

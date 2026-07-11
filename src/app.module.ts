@@ -21,8 +21,10 @@ import { FrontendBffModule } from './modules/frontend-bff/frontend-bff.module';
 import { HealthModule } from './modules/health/health.module';
 import { ImpactModule } from './modules/impact/impact.module';
 import { JobsModule } from './modules/jobs/jobs.module';
+import { LogisticsModule } from './modules/logistics/logistics.module';
 import { MerchantApplicationsModule } from './modules/merchant-applications/merchant-applications.module';
 import { MerchantStoresModule } from './modules/merchant-stores/merchant-stores.module';
+import { MonitoringModule } from './modules/monitoring/monitoring.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { OrdersModule } from './modules/orders/orders.module';
 import { PaymentsModule } from './modules/payments/payments.module';
@@ -61,6 +63,7 @@ import { UsersModule } from './modules/users/users.module';
     HealthModule,
     ImpactModule,
     JobsModule,
+    LogisticsModule,
     UsersModule,
     AuthModule,
     CartsModule,
@@ -70,6 +73,7 @@ import { UsersModule } from './modules/users/users.module';
     NotificationsModule,
     MerchantApplicationsModule,
     MerchantStoresModule,
+    MonitoringModule,
     SurpriseBagsModule,
     OrdersModule,
     PaymentsModule,

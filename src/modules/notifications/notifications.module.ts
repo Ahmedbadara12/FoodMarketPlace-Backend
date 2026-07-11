@@ -31,6 +31,6 @@ import { NotificationsService } from './notifications.service';
   ],
   controllers: [NotificationsController],
   providers: [NotificationsService, NotificationGateway],
-  exports: [NotificationsService],
+  exports: [NotificationsService, NotificationGateway],
 })
 export class NotificationsModule {}
