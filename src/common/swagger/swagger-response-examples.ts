@@ -207,6 +207,238 @@ const payment = {
   updatedAt: '2026-07-10T15:00:00.000Z',
 };
 
+const supportMessage = {
+  id: '3fbe3d3a-2222-4c0f-9ab0-001122334455',
+  authorUserId: user.id,
+  body: 'We are checking this with the merchant now.',
+  isInternal: false,
+  createdAt: timestamp,
+};
+
+const supportTicket = {
+  id: 'f1c6b9f7-1234-4a00-9e22-87ba54c0f100',
+  requesterUserId: user.id,
+  assignedAdminUserId: '8b0d4c5d-b878-4867-83f8-5801c91c0010',
+  storeId: store.id,
+  orderId: order.id,
+  subject: 'QR not scanning',
+  issueType: 'qr_problem',
+  status: 'open',
+  priority: 'high',
+  channel: 'consumer',
+  description: 'The merchant scanner did not accept the QR code.',
+  messages: [supportMessage],
+  createdAt: timestamp,
+  updatedAt: timestamp,
+};
+
+const payout = {
+  id: 'da0c6501-1000-45b8-a100-aabbccddeeff',
+  storeId: store.id,
+  approvedByUserId: '8b0d4c5d-b878-4867-83f8-5801c91c0010',
+  amount: '750.00',
+  currency: 'EGP',
+  status: 'pending',
+  payoutFrequency: 'weekly',
+  destinationType: 'bank_account',
+  destinationMasked: '****4321',
+  note: 'Weekly payout batch',
+  paidAt: null,
+  createdAt: timestamp,
+  updatedAt: timestamp,
+};
+
+const ledgerEntry = {
+  id: '6d4a5002-aaaa-4bbb-8ccc-1234567890ab',
+  storeId: store.id,
+  orderId: order.id,
+  payoutId: null,
+  type: 'refund',
+  amount: '-50.00',
+  currency: 'EGP',
+  description: 'Support refund deduction',
+  metadata: null,
+  createdAt: timestamp,
+};
+
+const loyaltyAccount = {
+  id: '8c7bf003-0011-4d5c-b0f0-998877665544',
+  userId: user.id,
+  pointsBalance: 180,
+  tier: 'starter',
+  referralCode: 'EL7-0EF7F8B5',
+};
+
+const loyaltyEvent = {
+  id: 'bf6d1004-2222-4111-9333-998877665500',
+  accountId: loyaltyAccount.id,
+  orderId: order.id,
+  actorUserId: user.id,
+  type: 'earned',
+  points: 25,
+  description: 'Bonus for completed pickup',
+  metadata: null,
+  createdAt: timestamp,
+};
+
+const referral = {
+  id: 'aaaab005-3333-4222-8444-112233445566',
+  referrerUserId: user.id,
+  referredUserId: null,
+  status: 'pending',
+  rewardPoints: 0,
+  referralCode: loyaltyAccount.referralCode,
+  metadata: null,
+  createdAt: timestamp,
+  updatedAt: timestamp,
+};
+
+const notificationPreference = {
+  orderUpdatesPush: true,
+  pickupRemindersPush: true,
+  supportRepliesPush: true,
+  rewardActivityPush: true,
+  referralUpdatesPush: true,
+  promotionsPush: false,
+  orderUpdatesSms: false,
+  supportRepliesSms: false,
+  promotionsSms: false,
+  orderUpdatesEmail: true,
+  supportRepliesEmail: true,
+  promotionsEmail: false,
+  quietHoursStart: '23:00',
+  quietHoursEnd: '07:00',
+};
+
+const notificationRecord = {
+  id: '9900aa06-4444-4333-9555-554433221100',
+  userId: user.id,
+  channel: 'in_app',
+  category: 'pickup',
+  deliveryStatus: 'delivered',
+  title: 'Pickup reminder',
+  body: 'Your order from Zamalek Bakery is waiting for pickup.',
+  deepLink: `/orders/${order.id}`,
+  isRead: false,
+  readAt: null,
+  templateKey: 'orders.pickup_reminder',
+  campaignId: null,
+  metadata: { orderId: order.id },
+  failureReason: null,
+  createdAt: timestamp,
+  updatedAt: timestamp,
+};
+
+const notificationTemplate = {
+  id: '1200bb07-5555-4444-8666-123443211234',
+  key: 'orders.pickup_reminder',
+  name: 'Pickup reminder',
+  category: 'pickup',
+  channel: 'in_app',
+  titleEn: 'Pickup reminder',
+  titleAr: 'تذكير بالاستلام',
+  bodyEn: 'Your order is ready for pickup.',
+  bodyAr: 'طلبك جاهز للاستلام.',
+  variables: ['orderId', 'storeName'],
+  isActive: true,
+  createdAt: timestamp,
+  updatedAt: timestamp,
+};
+
+const notificationCampaign = {
+  id: '2200cc08-6666-4555-9777-998844221177',
+  name: 'Ramadan loyalty push',
+  channel: 'push',
+  category: 'promotion',
+  status: 'scheduled',
+  titleEn: 'Ramadan rescue bonus',
+  titleAr: 'مكافأة إنقاذ رمضان',
+  bodyEn: 'Earn extra points on your next rescue order.',
+  bodyAr: 'اكسب نقاط إضافية في طلبك القادم.',
+  audienceRules: { tier: 'starter', city: 'Cairo' },
+  scheduledFor: '2026-07-15T18:00:00.000Z',
+  sentAt: null,
+  createdByUserId: '8b0d4c5d-b878-4867-83f8-5801c91c0010',
+  createdAt: timestamp,
+  updatedAt: timestamp,
+};
+
+const suppression = {
+  id: '3300dd09-7777-4666-a888-123450987654',
+  userId: user.id,
+  channel: 'sms',
+  reason: 'User unsubscribed',
+  isActive: true,
+  createdAt: timestamp,
+};
+
+const job = {
+  id: '4400ee10-8888-4777-b999-778899001122',
+  type: 'orders.pickup_reminder',
+  status: 'pending',
+  payload: { orderId: order.id },
+  attempts: 0,
+  maxAttempts: 3,
+  runAt: '2026-07-10T15:20:00.000Z',
+  lockedAt: null,
+  completedAt: null,
+  lastError: null,
+  dedupeKey: `pickup-reminder:${order.id}`,
+  createdAt: timestamp,
+  updatedAt: timestamp,
+};
+
+const impactPoint = {
+  storeId: store.id,
+  storeName: store.storeName,
+  city: 'Cairo',
+  neighborhood: 'Zamalek',
+  latitude: store.latitude,
+  longitude: store.longitude,
+  rescuedOrders: 12,
+  rescuedBags: 20,
+  estimatedMealsSaved: 32,
+  estimatedKgWasteAvoided: 24,
+  savingsEgp: '840.00',
+};
+
+const incident = {
+  id: '5500ff11-9999-4888-c111-a1b2c3d4e5f6',
+  title: 'Paymob webhook delay',
+  summary: 'Webhook confirmations are delayed for checkout sessions.',
+  severity: 'high',
+  status: 'active',
+  impactedModules: ['payments', 'monitoring'],
+  resolutionNote: null,
+  resolvedAt: null,
+  createdAt: timestamp,
+  updatedAt: timestamp,
+};
+
+const alertRule = {
+  id: '66001112-aaaa-4999-d222-e5d4c3b2a190',
+  key: 'queue.failed.high',
+  name: 'Failed jobs high',
+  metric: 'jobs.failed',
+  operator: '>',
+  threshold: '25.00',
+  escalationTarget: 'ops-oncall',
+  isActive: true,
+  createdAt: timestamp,
+  updatedAt: timestamp,
+};
+
+const trackingEvent = {
+  id: '77002213-bbbb-4aaa-e333-abcdef123456',
+  orderId: order.id,
+  status: 'ready_for_pickup',
+  actorUserId: merchantUser.id,
+  message: 'Your order is ready for pickup.',
+  estimatedReadyAt: '2026-07-10T16:00:00.000Z',
+  metadata: null,
+  createdAt: timestamp,
+};
+
 const cart = {
   id: 'cd96e340-80f1-4f65-a57f-c5f4c05ad010',
   consumerId: user.id,
@@ -558,6 +790,231 @@ const responseExamples: Record<string, Record<string, unknown>> = {
     isVerified: true,
   }),
   'DELETE /admin/stores/{storeId}': envelope('/admin/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777', null),
+  'POST /support/tickets': envelope('/support/tickets', supportTicket),
+  'GET /support/tickets/mine': envelope('/support/tickets/mine', {
+    items: [supportTicket],
+    pagination: { page: 1, limit: 20, totalItems: 1, totalPages: 1, hasNextPage: false, hasPreviousPage: false },
+  }),
+  'GET /support/tickets/{ticketId}': envelope('/support/tickets/f1c6b9f7-1234-4a00-9e22-87ba54c0f100', supportTicket),
+  'POST /support/tickets/{ticketId}/messages': envelope('/support/tickets/f1c6b9f7-1234-4a00-9e22-87ba54c0f100/messages', supportMessage),
+  'GET /admin/support/tickets': envelope('/admin/support/tickets', {
+    items: [supportTicket],
+    pagination: { page: 1, limit: 20, totalItems: 1, totalPages: 1, hasNextPage: false, hasPreviousPage: false },
+  }),
+  'PATCH /admin/support/tickets/{ticketId}': envelope('/admin/support/tickets/f1c6b9f7-1234-4a00-9e22-87ba54c0f100', {
+    ...supportTicket,
+    status: 'pending',
+  }),
+  'GET /merchant/payouts/overview': envelope('/merchant/payouts/overview', {
+    stores: [store],
+    currentBalance: '1100.00',
+    pendingPayouts: '750.00',
+    lastPayoutAmount: '620.00',
+    lastPayoutAt: '2026-07-01T12:00:00.000Z',
+  }),
+  'GET /merchant/payouts/history': envelope('/merchant/payouts/history', {
+    items: [payout],
+    pagination: { page: 1, limit: 20, totalItems: 1, totalPages: 1, hasNextPage: false, hasPreviousPage: false },
+  }),
+  'GET /merchant/payouts/ledger': envelope('/merchant/payouts/ledger', [ledgerEntry]),
+  'POST /merchant/payouts/settings': envelope('/merchant/payouts/settings', payout),
+  'GET /admin/payouts': envelope('/admin/payouts', {
+    items: [payout],
+    pagination: { page: 1, limit: 20, totalItems: 1, totalPages: 1, hasNextPage: false, hasPreviousPage: false },
+  }),
+  'POST /admin/payouts': envelope('/admin/payouts', payout),
+  'POST /admin/payouts/ledger-entries': envelope('/admin/payouts/ledger-entries', ledgerEntry),
+  'GET /admin/payouts/stores/{storeId}': envelope('/admin/payouts/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777', {
+    store,
+    payouts: [payout],
+    ledgerEntries: [ledgerEntry],
+    lifetimeEarnings: '8450.00',
+  }),
+  'GET /loyalty/home': envelope('/loyalty/home', {
+    account: loyaltyAccount,
+    recentEvents: [loyaltyEvent],
+    referrals: [referral],
+    nextTier: 'saver',
+  }),
+  'GET /loyalty/history': envelope('/loyalty/history', [loyaltyEvent]),
+  'POST /loyalty/redeem': envelope('/loyalty/redeem', { ...loyaltyEvent, type: 'redeemed', points: -50 }),
+  'POST /loyalty/referrals': envelope('/loyalty/referrals', referral),
+  'GET /loyalty/referrals': envelope('/loyalty/referrals', [referral]),
+  'GET /admin/loyalty/dashboard': envelope('/admin/loyalty/dashboard', {
+    totalMembers: 1200,
+    totalPointsOutstanding: 45200,
+    totalEvents: 8450,
+    activeReferrals: 34,
+    completedReferrals: 180,
+  }),
+  'GET /admin/loyalty/ledger': envelope('/admin/loyalty/ledger', [loyaltyEvent]),
+  'POST /admin/loyalty/events': envelope('/admin/loyalty/events', loyaltyEvent),
+  'GET /notifications/preferences': envelope('/notifications/preferences', notificationPreference),
+  'PATCH /notifications/preferences': envelope('/notifications/preferences', { ...notificationPreference, promotionsPush: true }),
+  'GET /notifications/inbox': envelope('/notifications/inbox', {
+    items: [notificationRecord],
+    pagination: { page: 1, limit: 20, totalItems: 1, totalPages: 1, hasNextPage: false, hasPreviousPage: false },
+  }),
+  'PATCH /notifications/inbox/{notificationId}/read': envelope('/notifications/inbox/9900aa06-4444-4333-9555-554433221100/read', {
+    ...notificationRecord,
+    isRead: true,
+    readAt: timestamp,
+  }),
+  'GET /admin/communications/dashboard': envelope('/admin/communications/dashboard', {
+    totalNotifications: 240,
+    deliveredCount: 220,
+    failedCount: 8,
+    suppressedCount: 12,
+    deliveryRate: 91.67,
+    channelMix: { in_app: 180, push: 40, email: 20 },
+    categoryMix: { pickup: 120, support: 40, promotion: 80 },
+  }),
+  'GET /admin/communications/notifications': envelope('/admin/communications/notifications', {
+    items: [notificationRecord],
+    pagination: { page: 1, limit: 20, totalItems: 1, totalPages: 1, hasNextPage: false, hasPreviousPage: false },
+  }),
+  'POST /admin/communications/notifications': envelope('/admin/communications/notifications', notificationRecord),
+  'GET /admin/communications/templates': envelope('/admin/communications/templates', [notificationTemplate]),
+  'POST /admin/communications/templates': envelope('/admin/communications/templates', notificationTemplate),
+  'GET /admin/communications/campaigns': envelope('/admin/communications/campaigns', [notificationCampaign]),
+  'POST /admin/communications/campaigns': envelope('/admin/communications/campaigns', notificationCampaign),
+  'GET /admin/communications/users/{userId}/timeline': envelope('/admin/communications/users/0ef7f8b5-87ad-48df-a09f-0710f2df0eaa/timeline', [notificationRecord]),
+  'GET /admin/communications/suppressions': envelope('/admin/communications/suppressions', [suppression]),
+  'POST /admin/communications/suppressions': envelope('/admin/communications/suppressions', suppression),
+  'GET /admin/jobs': envelope('/admin/jobs', {
+    items: [job],
+    pagination: { page: 1, limit: 20, totalItems: 1, totalPages: 1, hasNextPage: false, hasPreviousPage: false },
+  }),
+  'GET /admin/jobs/stats': envelope('/admin/jobs/stats', {
+    enabled: true,
+    totalJobs: 16,
+    counts: { pending: 3, completed: 10, failed: 2, running: 1 },
+    registeredHandlers: ['orders.pickup_reminder', 'system.log'],
+  }),
+  'POST /admin/jobs': envelope('/admin/jobs', job),
+  'POST /admin/jobs/{jobId}/retry': envelope('/admin/jobs/4400ee10-8888-4777-b999-778899001122/retry', { ...job, status: 'pending' }),
+  'GET /impact/map': envelope('/impact/map', {
+    summary: {
+      totalRescuedOrders: 84,
+      totalRescuedBags: 130,
+      estimatedMealsSaved: 208,
+      estimatedKgWasteAvoided: 156,
+      totalSavingsEgp: '5420.00',
+      totalGrossRescueValueEgp: '11850.00',
+    },
+    points: [impactPoint],
+  }),
+  'GET /impact/neighborhood': envelope('/impact/neighborhood', {
+    city: 'Cairo',
+    neighborhood: 'Zamalek',
+    summary: {
+      totalRescuedOrders: 32,
+      totalRescuedBags: 50,
+      estimatedMealsSaved: 80,
+      estimatedKgWasteAvoided: 60,
+      totalSavingsEgp: '2200.00',
+      totalGrossRescueValueEgp: '4800.00',
+    },
+    topMerchants: [{ storeId: store.id, storeName: store.storeName, rescuedOrders: 12, savingsEgp: '840.00' }],
+    trends: [{ month: '2026-07', rescuedOrders: 32, rescuedBags: 50 }],
+  }),
+  'GET /impact/methodology': envelope('/impact/methodology', {
+    version: '1.0',
+    mealsPerBagAssumption: 1.6,
+    kgWastePerBagAssumption: 1.2,
+    countedStatuses: ['paid', 'claimed'],
+    notes: ['Impact is estimated from completed rescue orders and quantities.'],
+    confidence: 'medium',
+  }),
+  'GET /consumer/impact/profile': envelope('/consumer/impact/profile', {
+    userId: user.id,
+    rescuedOrders: 14,
+    rescuedBags: 18,
+    estimatedMealsSaved: 28.8,
+    estimatedKgWasteAvoided: 21.6,
+    totalSavingsEgp: '950.00',
+    loyaltyTier: 'starter',
+    pointsBalance: 180,
+    monthlyStats: [{ month: '2026-07', rescuedOrders: 14, rescuedBags: 18 }],
+  }),
+  'GET /merchant/impact/summary': envelope('/merchant/impact/summary', [{
+    storeId: store.id,
+    storeName: store.storeName,
+    city: 'Cairo',
+    neighborhood: 'Zamalek',
+    totalRescuedOrders: 12,
+    totalRescuedBags: 20,
+    estimatedMealsSaved: 32,
+    estimatedKgWasteAvoided: 24,
+    totalSavingsEgp: '840.00',
+    totalGrossRescueValueEgp: '1800.00',
+    monthlyStats: [{ month: '2026-07', rescuedOrders: 12, rescuedBags: 20 }],
+  }]),
+  'GET /admin/impact/dashboard': envelope('/admin/impact/dashboard', {
+    summary: {
+      totalRescuedOrders: 84,
+      totalRescuedBags: 130,
+      estimatedMealsSaved: 208,
+      estimatedKgWasteAvoided: 156,
+      totalSavingsEgp: '5420.00',
+      totalGrossRescueValueEgp: '11850.00',
+    },
+    topNeighborhoods: [{ key: 'Cairo:Zamalek', rescuedOrders: 32, rescuedBags: 50, savingsEgp: '2200.00' }],
+    topMerchants: [impactPoint],
+    byCity: [{ key: 'Cairo', rescuedOrders: 52, rescuedBags: 80, savingsEgp: '3400.00' }],
+    methodology: { version: '1.0', confidence: 'medium' },
+  }),
+  'GET /admin/monitoring/overview': envelope('/admin/monitoring/overview', {
+    api: { status: 'ok', uptimeSeconds: 3600 },
+    database: { status: 'ok', latencyMs: 12 },
+    redis: { status: 'ok', latencyMs: 4 },
+    jobs: { pending: 3, failed: 2, oldestPendingAgeSeconds: 45 },
+    notifications: { failureRate: 3.33, failedCount: 8 },
+    payments: { failedPayments: 5, refundAnomalies: 0 },
+    support: { openTickets: 7, slaRiskTickets: 1 },
+    incidents: { activeCount: 1, latest: [incident] },
+  }),
+  'GET /admin/monitoring/jobs': envelope('/admin/monitoring/jobs', {
+    enabled: true,
+    totalJobs: 16,
+    counts: { pending: 3, completed: 10, failed: 2, running: 1 },
+    registeredHandlers: ['orders.pickup_reminder', 'system.log'],
+    pendingCount: 3,
+    runningCount: 1,
+    failedCount: 2,
+    completedCount: 10,
+    oldestPendingAgeSeconds: 45,
+  }),
+  'GET /admin/monitoring/notifications': envelope('/admin/monitoring/notifications', {
+    totalCount: 240, deliveredCount: 220, failedCount: 8, suppressedCount: 12, failureRate: 3.33, suppressionRate: 5, byChannel: { in_app: 180, push: 40, email: 20 },
+  }),
+  'GET /admin/monitoring/payments': envelope('/admin/monitoring/payments', {
+    totalPayments: 96, failedPayments: 5, failedRate: 5.21, refundedPayments: 4, refundAnomalies: 0, providerMix: { manual: 18, paymob: 78 },
+  }),
+  'GET /admin/monitoring/support': envelope('/admin/monitoring/support', {
+    totalTickets: 18, openTickets: 7, slaRiskTickets: 1, statusMix: { open: 5, pending: 2, resolved: 8, closed: 3 }, priorityMix: { high: 4, medium: 10, low: 4 },
+  }),
+  'GET /admin/monitoring/infrastructure': envelope('/admin/monitoring/infrastructure', {
+    database: { status: 'ok', latencyMs: 12 },
+    redis: { status: 'ok', latencyMs: 4 },
+    scheduler: { jobsEnabled: true, registeredHandlers: ['orders.pickup_reminder', 'system.log'] },
+  }),
+  'GET /admin/monitoring/incidents': envelope('/admin/monitoring/incidents', [incident]),
+  'POST /admin/monitoring/incidents': envelope('/admin/monitoring/incidents', incident),
+  'GET /admin/monitoring/alert-rules': envelope('/admin/monitoring/alert-rules', [alertRule]),
+  'POST /admin/monitoring/alert-rules': envelope('/admin/monitoring/alert-rules', alertRule),
+  'GET /consumer/orders/{orderId}/tracking': envelope('/consumer/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/tracking', {
+    orderId: order.id, consumerId: user.id, storeId: store.id, status: 'paid', logisticsStatus: 'ready_for_pickup', estimatedReadyAt: '2026-07-10T16:00:00.000Z', latestMessage: 'Your order is ready for pickup.', timeline: [trackingEvent],
+  }),
+  'GET /merchant/stores/{storeId}/orders/{orderId}/tracking': envelope('/merchant/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/tracking', {
+    orderId: order.id, consumerId: user.id, storeId: store.id, status: 'paid', logisticsStatus: 'ready_for_pickup', estimatedReadyAt: '2026-07-10T16:00:00.000Z', latestMessage: 'Your order is ready for pickup.', timeline: [trackingEvent],
+  }),
+  'GET /merchant/stores/{storeId}/live-queue': envelope('/merchant/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/live-queue', [{
+    orderId: order.id, consumerId: user.id, storeId: store.id, status: 'paid', logisticsStatus: 'payment_confirmed', estimatedReadyAt: null, latestMessage: null, timeline: [],
+  }]),
+  'PATCH /merchant/stores/{storeId}/orders/{orderId}/tracking': envelope('/merchant/stores/f58b1bb8-fdc3-4a47-b816-0a66bb933777/orders/7ac2b151-9917-4a91-9e77-744d7a95f010/tracking', {
+    orderId: order.id, consumerId: user.id, storeId: store.id, status: 'paid', logisticsStatus: 'ready_for_pickup', estimatedReadyAt: '2026-07-10T16:00:00.000Z', latestMessage: 'Your order is ready for pickup.', timeline: [trackingEvent],
+  }),
 };
 
 export function applySwaggerResponseExamples(document: OpenAPIObject): OpenAPIObject {
@@ -588,7 +1045,10 @@ export function applySwaggerResponseExamples(document: OpenAPIObject): OpenAPIOb
           continue;
         }
 
-        const example = responseExamples[`${method.toUpperCase()} ${path}`] ?? envelope(path, {
+        const normalizedPath = path.replace(/^\/api\/v1/, '') || '/';
+        const example = responseExamples[`${method.toUpperCase()} ${path}`]
+          ?? responseExamples[`${method.toUpperCase()} ${normalizedPath}`]
+          ?? envelope(path, {
           message: 'Example response',
         });
         jsonContent.example ??= example;

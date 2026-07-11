@@ -20,16 +20,35 @@ import { UpdateFoodItemDto } from '../modules/food-items/dto/update-food-item.dt
 import { CreateMerchantApplicationDto } from '../modules/merchant-applications/dto/create-merchant-application.dto';
 import { ListMerchantApplicationsQueryDto } from '../modules/merchant-applications/dto/list-merchant-applications-query.dto';
 import { RejectMerchantApplicationDto } from '../modules/merchant-applications/dto/reject-merchant-application.dto';
+import { ImpactQueryDto } from '../modules/impact/dto/impact-query.dto';
+import { CreateJobDto } from '../modules/jobs/dto/create-job.dto';
+import { ListJobsQueryDto } from '../modules/jobs/dto/list-jobs-query.dto';
+import { UpdateOrderLogisticsDto } from '../modules/logistics/dto/update-order-logistics.dto';
+import { CreateLoyaltyEventDto } from '../modules/loyalty/dto/create-loyalty-event.dto';
+import { CreateReferralDto } from '../modules/loyalty/dto/create-referral.dto';
+import { RedeemRewardDto } from '../modules/loyalty/dto/redeem-reward.dto';
 import { AddStoreStaffDto } from '../modules/merchant-stores/dto/add-store-staff.dto';
 import { CreateMerchantStoreDto } from '../modules/merchant-stores/dto/create-merchant-store.dto';
 import { ListMerchantStoresQueryDto } from '../modules/merchant-stores/dto/list-merchant-stores-query.dto';
 import { UpdateStoreStaffRoleDto } from '../modules/merchant-stores/dto/update-store-staff-role.dto';
 import { UpdateMerchantStoreDto } from '../modules/merchant-stores/dto/update-merchant-store.dto';
+import { CreateAlertRuleDto } from '../modules/monitoring/dto/create-alert-rule.dto';
+import { CreateSystemIncidentDto } from '../modules/monitoring/dto/create-system-incident.dto';
+import { CreateNotificationCampaignDto } from '../modules/notifications/dto/create-notification-campaign.dto';
+import { CreateNotificationRecordDto } from '../modules/notifications/dto/create-notification-record.dto';
+import { CreateNotificationSuppressionDto } from '../modules/notifications/dto/create-notification-suppression.dto';
+import { CreateNotificationTemplateDto } from '../modules/notifications/dto/create-notification-template.dto';
+import { ListNotificationRecordsQueryDto } from '../modules/notifications/dto/list-notification-records-query.dto';
+import { UpdateNotificationPreferencesDto } from '../modules/notifications/dto/update-notification-preferences.dto';
 import { ClaimOrderDto } from '../modules/orders/dto/claim-order.dto';
 import { CreateOrderDto } from '../modules/orders/dto/create-order.dto';
 import { ListStoreOrdersQueryDto } from '../modules/orders/dto/list-store-orders-query.dto';
 import { ConfirmPaymentDto } from '../modules/payments/dto/confirm-payment.dto';
 import { CreatePaymentDto } from '../modules/payments/dto/create-payment.dto';
+import { CreateMerchantLedgerEntryDto } from '../modules/payouts/dto/create-merchant-ledger-entry.dto';
+import { CreateMerchantPayoutDto } from '../modules/payouts/dto/create-merchant-payout.dto';
+import { ListMerchantPayoutsQueryDto } from '../modules/payouts/dto/list-merchant-payouts-query.dto';
+import { UpdatePayoutSettingsDto } from '../modules/payouts/dto/update-payout-settings.dto';
 import { CreateRbacPermissionDto } from '../modules/rbac/dto/create-rbac-permission.dto';
 import { CreateRbacRoleDto } from '../modules/rbac/dto/create-rbac-role.dto';
 import { SetRolePermissionsDto } from '../modules/rbac/dto/set-role-permissions.dto';
@@ -38,6 +57,10 @@ import { UpdateRbacPermissionDto } from '../modules/rbac/dto/update-rbac-permiss
 import { UpdateRbacRoleDto } from '../modules/rbac/dto/update-rbac-role.dto';
 import { CreateReviewDto } from '../modules/reviews/dto/create-review.dto';
 import { CreateSurpriseBagDto } from '../modules/surprise-bags/dto/create-surprise-bag.dto';
+import { AddSupportMessageDto } from '../modules/support/dto/add-support-message.dto';
+import { CreateSupportTicketDto } from '../modules/support/dto/create-support-ticket.dto';
+import { ListSupportTicketsQueryDto } from '../modules/support/dto/list-support-tickets-query.dto';
+import { UpdateSupportTicketDto } from '../modules/support/dto/update-support-ticket.dto';
 import { CreateManagedUserDto } from '../modules/users/dto/create-managed-user.dto';
 
 @ApiTags('health')
@@ -575,4 +598,350 @@ export class UsersDocsController {
   @ApiOperation({ summary: 'Admin delete a user' })
   @ApiEnvelopeOk()
   deleteUser(@Param('userId') _userId: string): void {}
+}
+
+@ApiTags('support')
+@ApiBearerAuth()
+@Controller()
+export class SupportDocsController {
+  @Post('support/tickets')
+  @ApiOperation({ summary: 'Create a support ticket' })
+  @ApiEnvelopeCreated()
+  createTicket(@Body() _dto: CreateSupportTicketDto): void {}
+
+  @Get('support/tickets/mine')
+  @ApiOperation({ summary: 'List authenticated user support tickets' })
+  @ApiEnvelopeOk()
+  listMine(@Query() _query: ListSupportTicketsQueryDto): void {}
+
+  @Get('support/tickets/:ticketId')
+  @ApiOperation({ summary: 'Get a support ticket' })
+  @ApiEnvelopeOk()
+  getTicket(@Param('ticketId') _ticketId: string): void {}
+
+  @Post('support/tickets/:ticketId/messages')
+  @ApiOperation({ summary: 'Add a support ticket message' })
+  @ApiEnvelopeCreated()
+  addMessage(@Param('ticketId') _ticketId: string, @Body() _dto: AddSupportMessageDto): void {}
+
+  @Get('admin/support/tickets')
+  @ApiOperation({ summary: 'Admin list support tickets' })
+  @ApiEnvelopeOk()
+  listAll(@Query() _query: ListSupportTicketsQueryDto): void {}
+
+  @Patch('admin/support/tickets/:ticketId')
+  @ApiOperation({ summary: 'Admin update a support ticket' })
+  @ApiEnvelopeOk()
+  updateTicket(@Param('ticketId') _ticketId: string, @Body() _dto: UpdateSupportTicketDto): void {}
+}
+
+@ApiTags('payouts')
+@ApiBearerAuth()
+@Controller()
+export class PayoutsDocsController {
+  @Get('merchant/payouts/overview')
+  @ApiOperation({ summary: 'Merchant payout overview' })
+  @ApiEnvelopeOk()
+  getOverview(): void {}
+
+  @Get('merchant/payouts/history')
+  @ApiOperation({ summary: 'Merchant payout history' })
+  @ApiEnvelopeOk()
+  listMerchantPayouts(@Query() _query: ListMerchantPayoutsQueryDto): void {}
+
+  @Get('merchant/payouts/ledger')
+  @ApiOperation({ summary: 'Merchant ledger entries' })
+  @ApiEnvelopeOk()
+  listMerchantLedger(): void {}
+
+  @Post('merchant/payouts/settings')
+  @ApiOperation({ summary: 'Merchant update payout settings' })
+  @ApiEnvelopeOk()
+  updateSettings(@Body() _dto: UpdatePayoutSettingsDto): void {}
+
+  @Get('admin/payouts')
+  @ApiOperation({ summary: 'Admin list merchant payouts' })
+  @ApiEnvelopeOk()
+  listAdminPayouts(@Query() _query: ListMerchantPayoutsQueryDto): void {}
+
+  @Post('admin/payouts')
+  @ApiOperation({ summary: 'Admin create a merchant payout' })
+  @ApiEnvelopeCreated()
+  createPayout(@Body() _dto: CreateMerchantPayoutDto): void {}
+
+  @Post('admin/payouts/ledger-entries')
+  @ApiOperation({ summary: 'Admin create a merchant ledger entry' })
+  @ApiEnvelopeCreated()
+  createLedgerEntry(@Body() _dto: CreateMerchantLedgerEntryDto): void {}
+
+  @Get('admin/payouts/stores/:storeId')
+  @ApiOperation({ summary: 'Admin merchant financial detail' })
+  @ApiEnvelopeOk()
+  getMerchantFinancialDetail(@Param('storeId') _storeId: string): void {}
+}
+
+@ApiTags('loyalty')
+@ApiBearerAuth()
+@Controller()
+export class LoyaltyDocsController {
+  @Get('loyalty/home')
+  @ApiOperation({ summary: 'Consumer rewards home' })
+  @ApiEnvelopeOk()
+  getRewardsHome(): void {}
+
+  @Get('loyalty/history')
+  @ApiOperation({ summary: 'Consumer loyalty history' })
+  @ApiEnvelopeOk()
+  listHistory(): void {}
+
+  @Post('loyalty/redeem')
+  @ApiOperation({ summary: 'Consumer redeem reward points' })
+  @ApiEnvelopeCreated()
+  redeemReward(@Body() _dto: RedeemRewardDto): void {}
+
+  @Post('loyalty/referrals')
+  @ApiOperation({ summary: 'Consumer create referral record' })
+  @ApiEnvelopeCreated()
+  createReferral(@Body() _dto: CreateReferralDto): void {}
+
+  @Get('loyalty/referrals')
+  @ApiOperation({ summary: 'Consumer referral history' })
+  @ApiEnvelopeOk()
+  listReferrals(): void {}
+
+  @Get('admin/loyalty/dashboard')
+  @ApiOperation({ summary: 'Admin loyalty dashboard' })
+  @ApiEnvelopeOk()
+  getAdminDashboard(): void {}
+
+  @Get('admin/loyalty/ledger')
+  @ApiOperation({ summary: 'Admin loyalty event ledger' })
+  @ApiEnvelopeOk()
+  listAdminLedger(): void {}
+
+  @Post('admin/loyalty/events')
+  @ApiOperation({ summary: 'Admin create a loyalty event or adjustment' })
+  @ApiEnvelopeCreated()
+  createEvent(@Body() _dto: CreateLoyaltyEventDto): void {}
+}
+
+@ApiTags('notifications')
+@ApiBearerAuth()
+@Controller()
+export class NotificationsDocsController {
+  @Get('notifications/preferences')
+  @ApiOperation({ summary: 'Get current user notification preferences' })
+  @ApiEnvelopeOk()
+  getMyPreferences(): void {}
+
+  @Patch('notifications/preferences')
+  @ApiOperation({ summary: 'Update current user notification preferences' })
+  @ApiEnvelopeOk()
+  updateMyPreferences(@Body() _dto: UpdateNotificationPreferencesDto): void {}
+
+  @Get('notifications/inbox')
+  @ApiOperation({ summary: 'Get current user notification inbox' })
+  @ApiEnvelopeOk()
+  listMyNotifications(@Query() _query: ListNotificationRecordsQueryDto): void {}
+
+  @Patch('notifications/inbox/:notificationId/read')
+  @ApiOperation({ summary: 'Mark current user notification as read' })
+  @ApiEnvelopeOk()
+  markAsRead(@Param('notificationId') _notificationId: string): void {}
+
+  @Get('admin/communications/dashboard')
+  @ApiOperation({ summary: 'Admin communications dashboard' })
+  @ApiEnvelopeOk()
+  getDashboard(): void {}
+
+  @Get('admin/communications/notifications')
+  @ApiOperation({ summary: 'Admin list notification records' })
+  @ApiEnvelopeOk()
+  listNotifications(@Query() _query: ListNotificationRecordsQueryDto): void {}
+
+  @Post('admin/communications/notifications')
+  @ApiOperation({ summary: 'Admin create a notification record' })
+  @ApiEnvelopeCreated()
+  createNotification(@Body() _dto: CreateNotificationRecordDto): void {}
+
+  @Get('admin/communications/templates')
+  @ApiOperation({ summary: 'Admin list notification templates' })
+  @ApiEnvelopeOk()
+  listTemplates(): void {}
+
+  @Post('admin/communications/templates')
+  @ApiOperation({ summary: 'Admin create a notification template' })
+  @ApiEnvelopeCreated()
+  createTemplate(@Body() _dto: CreateNotificationTemplateDto): void {}
+
+  @Get('admin/communications/campaigns')
+  @ApiOperation({ summary: 'Admin list notification campaigns' })
+  @ApiEnvelopeOk()
+  listCampaigns(): void {}
+
+  @Post('admin/communications/campaigns')
+  @ApiOperation({ summary: 'Admin create a notification campaign' })
+  @ApiEnvelopeCreated()
+  createCampaign(@Body() _dto: CreateNotificationCampaignDto): void {}
+
+  @Get('admin/communications/users/:userId/timeline')
+  @ApiOperation({ summary: 'Admin get user communication timeline' })
+  @ApiEnvelopeOk()
+  getUserTimeline(@Param('userId') _userId: string): void {}
+
+  @Get('admin/communications/suppressions')
+  @ApiOperation({ summary: 'Admin list communication suppressions' })
+  @ApiEnvelopeOk()
+  listSuppressions(): void {}
+
+  @Post('admin/communications/suppressions')
+  @ApiOperation({ summary: 'Admin create communication suppression' })
+  @ApiEnvelopeCreated()
+  createSuppression(@Body() _dto: CreateNotificationSuppressionDto): void {}
+}
+
+@ApiTags('jobs')
+@ApiBearerAuth()
+@Controller('admin/jobs')
+export class JobsDocsController {
+  @Get()
+  @ApiOperation({ summary: 'Admin list queued jobs' })
+  @ApiEnvelopeOk()
+  listJobs(@Query() _query: ListJobsQueryDto): void {}
+
+  @Get('stats')
+  @ApiOperation({ summary: 'Admin job queue stats' })
+  @ApiEnvelopeOk()
+  getStats(): void {}
+
+  @Post()
+  @ApiOperation({ summary: 'Admin enqueue a job manually' })
+  @ApiEnvelopeCreated()
+  enqueue(@Body() _dto: CreateJobDto): void {}
+
+  @Post(':jobId/retry')
+  @ApiOperation({ summary: 'Admin retry a failed job' })
+  @ApiEnvelopeOk()
+  retry(@Param('jobId') _jobId: string): void {}
+}
+
+@ApiTags('impact')
+@Controller()
+export class ImpactDocsController {
+  @Get('impact/map')
+  @ApiOperation({ summary: 'Public community impact map data' })
+  @ApiEnvelopeOk()
+  getImpactMap(@Query() _query: ImpactQueryDto): void {}
+
+  @Get('impact/neighborhood')
+  @ApiOperation({ summary: 'Public neighborhood impact summary' })
+  @ApiEnvelopeOk()
+  getNeighborhoodImpact(@Query() _query: ImpactQueryDto): void {}
+
+  @Get('impact/methodology')
+  @ApiOperation({ summary: 'Impact methodology and assumptions' })
+  @ApiEnvelopeOk()
+  getMethodology(): void {}
+
+  @Get('consumer/impact/profile')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Consumer personal impact profile' })
+  @ApiEnvelopeOk()
+  getPersonalImpact(): void {}
+
+  @Get('merchant/impact/summary')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Merchant impact summary across owned stores' })
+  @ApiEnvelopeOk()
+  getMerchantImpact(): void {}
+
+  @Get('admin/impact/dashboard')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Admin community impact analytics dashboard' })
+  @ApiEnvelopeOk()
+  getAdminImpactDashboard(@Query() _query: ImpactQueryDto): void {}
+}
+
+@ApiTags('monitoring')
+@ApiBearerAuth()
+@Controller('admin/monitoring')
+export class MonitoringDocsController {
+  @Get('overview')
+  @ApiOperation({ summary: 'Admin system health overview' })
+  @ApiEnvelopeOk()
+  getOverview(): void {}
+
+  @Get('jobs')
+  @ApiOperation({ summary: 'Admin job queue monitor' })
+  @ApiEnvelopeOk()
+  getJobs(): void {}
+
+  @Get('notifications')
+  @ApiOperation({ summary: 'Admin notification delivery monitor' })
+  @ApiEnvelopeOk()
+  getNotifications(): void {}
+
+  @Get('payments')
+  @ApiOperation({ summary: 'Admin payments and checkout health' })
+  @ApiEnvelopeOk()
+  getPayments(): void {}
+
+  @Get('support')
+  @ApiOperation({ summary: 'Admin support and ops reliability' })
+  @ApiEnvelopeOk()
+  getSupport(): void {}
+
+  @Get('infrastructure')
+  @ApiOperation({ summary: 'Admin infrastructure detail' })
+  @ApiEnvelopeOk()
+  getInfrastructure(): void {}
+
+  @Get('incidents')
+  @ApiOperation({ summary: 'Admin incident timeline' })
+  @ApiEnvelopeOk()
+  listIncidents(): void {}
+
+  @Post('incidents')
+  @ApiOperation({ summary: 'Admin create or log a system incident' })
+  @ApiEnvelopeCreated()
+  createIncident(@Body() _dto: CreateSystemIncidentDto): void {}
+
+  @Get('alert-rules')
+  @ApiOperation({ summary: 'Admin list alert rules and thresholds' })
+  @ApiEnvelopeOk()
+  listAlertRules(): void {}
+
+  @Post('alert-rules')
+  @ApiOperation({ summary: 'Admin create alert rule or threshold' })
+  @ApiEnvelopeCreated()
+  createAlertRule(@Body() _dto: CreateAlertRuleDto): void {}
+}
+
+@ApiTags('logistics')
+@ApiBearerAuth()
+@Controller()
+export class LogisticsDocsController {
+  @Get('consumer/orders/:orderId/tracking')
+  @ApiOperation({ summary: 'Consumer order real-time tracking' })
+  @ApiEnvelopeOk()
+  getConsumerTracking(@Param('orderId') _orderId: string): void {}
+
+  @Get('merchant/stores/:storeId/orders/:orderId/tracking')
+  @ApiOperation({ summary: 'Merchant order tracking detail' })
+  @ApiEnvelopeOk()
+  getStoreTracking(@Param('storeId') _storeId: string, @Param('orderId') _orderId: string): void {}
+
+  @Get('merchant/stores/:storeId/live-queue')
+  @ApiOperation({ summary: 'Merchant live queue with logistics state' })
+  @ApiEnvelopeOk()
+  getLiveQueue(@Param('storeId') _storeId: string): void {}
+
+  @Patch('merchant/stores/:storeId/orders/:orderId/tracking')
+  @ApiOperation({ summary: 'Merchant update order logistics and pickup readiness' })
+  @ApiEnvelopeOk()
+  updateTracking(
+    @Param('storeId') _storeId: string,
+    @Param('orderId') _orderId: string,
+    @Body() _dto: UpdateOrderLogisticsDto,
+  ): void {}
 }
