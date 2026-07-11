@@ -105,6 +105,26 @@ const store = {
   createdAt: '2026-07-10T09:00:00.000Z',
 };
 
+const merchantApplication = {
+  id: '65f0833e-d8c1-4475-9d9f-1fbdbb9b0010',
+  userId: user.id,
+  storeName: 'Downtown Bakery',
+  logoUrl: 'https://cdn.example.com/stores/downtown-bakery.png',
+  latitude: 30.0444,
+  longitude: 31.2357,
+  address: 'Tahrir Square, Cairo',
+  pickupStart: '18:00',
+  pickupEnd: '21:00',
+  message: 'We have fresh bread surplus every evening.',
+  status: 'pending',
+  reviewedById: null,
+  reviewedAt: null,
+  adminNote: null,
+  storeId: null,
+  createdAt: timestamp,
+  updatedAt: timestamp,
+};
+
 const storeStaff = {
   id: 'd1dbd7e4-f9c9-412a-b901-b6474ce30010',
   storeId: store.id,
@@ -347,6 +367,34 @@ const responseExamples: Record<string, Record<string, unknown>> = {
     orders: [order],
     payments: [payment],
     cart: { ...cart, items: [] },
+  }),
+  'POST /merchant-applications': envelope('/merchant-applications', merchantApplication),
+  'GET /merchant-applications/mine': envelope('/merchant-applications/mine', [merchantApplication]),
+  'GET /admin/merchant-applications': envelope('/admin/merchant-applications', {
+    items: [merchantApplication],
+    pagination: {
+      page: 1,
+      limit: 20,
+      totalItems: 1,
+      totalPages: 1,
+      hasNextPage: false,
+      hasPreviousPage: false,
+    },
+  }),
+  'PATCH /admin/merchant-applications/{applicationId}/approve': envelope('/admin/merchant-applications/65f0833e-d8c1-4475-9d9f-1fbdbb9b0010/approve', {
+    ...merchantApplication,
+    status: 'approved',
+    reviewedById: '8b0d4c5d-b878-4867-83f8-5801c91c0010',
+    reviewedAt: timestamp,
+    storeId: store.id,
+    store: { ...store, isVerified: false },
+  }),
+  'PATCH /admin/merchant-applications/{applicationId}/reject': envelope('/admin/merchant-applications/65f0833e-d8c1-4475-9d9f-1fbdbb9b0010/reject', {
+    ...merchantApplication,
+    status: 'rejected',
+    reviewedById: '8b0d4c5d-b878-4867-83f8-5801c91c0010',
+    reviewedAt: timestamp,
+    adminNote: 'Please provide a clearer pickup address.',
   }),
   'POST /merchant-stores': envelope('/merchant-stores', { ...store, isVerified: false }),
   'GET /merchant-stores/mine': envelope('/merchant-stores/mine', [store]),

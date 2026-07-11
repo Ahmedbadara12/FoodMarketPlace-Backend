@@ -400,6 +400,9 @@
                 "store.deleted",
                 "payment.confirmed",
                 "image.uploaded",
+                "merchant_application.created",
+                "merchant_application.approved",
+                "merchant_application.rejected",
                 "rbac.role_created",
                 "rbac.role_updated",
                 "rbac.role_deleted",
@@ -422,6 +425,7 @@
                 "store",
                 "payment",
                 "upload",
+                "merchant_application",
                 "rbac_role",
                 "rbac_permission"
               ]
@@ -3829,6 +3833,622 @@
         "summary": "Merchant dashboard payload for Angular/Ionic store management screens",
         "tags": [
           "frontend"
+        ]
+      }
+    },
+    "/api/v1/merchant-applications": {
+      "post": {
+        "operationId": "MerchantApplicationsDocsController_createApplication_v1",
+        "parameters": [
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMerchantApplicationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "example": "Example response"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "requestId",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "example": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "message": "Example response"
+                  },
+                  "meta": {
+                    "path": "/api/v1/merchant-applications",
+                    "language": "en",
+                    "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Consumer requests merchant access with store details",
+        "tags": [
+          "merchant applications"
+        ]
+      }
+    },
+    "/api/v1/merchant-applications/mine": {
+      "get": {
+        "operationId": "MerchantApplicationsDocsController_listMine_v1",
+        "parameters": [
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "example": "Example response"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "requestId",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "example": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "message": "Example response"
+                  },
+                  "meta": {
+                    "path": "/api/v1/merchant-applications/mine",
+                    "language": "en",
+                    "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List authenticated user merchant applications",
+        "tags": [
+          "merchant applications"
+        ]
+      }
+    },
+    "/api/v1/admin/merchant-applications": {
+      "get": {
+        "operationId": "MerchantApplicationsDocsController_listApplications_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "pending",
+              "type": "string",
+              "enum": [
+                "pending",
+                "approved",
+                "rejected"
+              ]
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "example": "Example response"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "requestId",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "example": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "message": "Example response"
+                  },
+                  "meta": {
+                    "path": "/api/v1/admin/merchant-applications",
+                    "language": "en",
+                    "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Admin list merchant access applications",
+        "tags": [
+          "merchant applications"
+        ]
+      }
+    },
+    "/api/v1/admin/merchant-applications/{applicationId}/approve": {
+      "patch": {
+        "operationId": "MerchantApplicationsDocsController_approveApplication_v1",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RejectMerchantApplicationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "example": "Example response"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "requestId",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "example": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "message": "Example response"
+                  },
+                  "meta": {
+                    "path": "/api/v1/admin/merchant-applications/{applicationId}/approve",
+                    "language": "en",
+                    "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Admin approves a merchant application and creates an unverified store",
+        "tags": [
+          "merchant applications"
+        ]
+      }
+    },
+    "/api/v1/admin/merchant-applications/{applicationId}/reject": {
+      "patch": {
+        "operationId": "MerchantApplicationsDocsController_rejectApplication_v1",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "description": "Response language override. If omitted, x-language or Accept-Language is used.",
+            "schema": {
+              "enum": [
+                "en",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RejectMerchantApplicationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "message": {
+                          "type": "string",
+                          "example": "Example response"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "language",
+                        "requestId",
+                        "timestamp"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "example": "/auth/login"
+                        },
+                        "language": {
+                          "type": "string",
+                          "enum": [
+                            "en",
+                            "ar"
+                          ],
+                          "example": "en"
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "example": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M"
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "message": "Example response"
+                  },
+                  "meta": {
+                    "path": "/api/v1/admin/merchant-applications/{applicationId}/reject",
+                    "language": "en",
+                    "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
+                    "timestamp": "2026-07-10T15:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Admin rejects a merchant application",
+        "tags": [
+          "merchant applications"
         ]
       }
     },
@@ -9374,6 +9994,66 @@
           "isActive": {
             "type": "boolean",
             "example": true
+          }
+        }
+      },
+      "CreateMerchantApplicationDto": {
+        "type": "object",
+        "properties": {
+          "storeName": {
+            "type": "string",
+            "example": "Downtown Bakery"
+          },
+          "logoUrl": {
+            "type": "string",
+            "example": "https://cdn.example.com/stores/downtown-bakery.png"
+          },
+          "latitude": {
+            "type": "number",
+            "example": 30.0444,
+            "minimum": 22,
+            "maximum": 31.8
+          },
+          "longitude": {
+            "type": "number",
+            "example": 31.2357,
+            "minimum": 24.7,
+            "maximum": 37
+          },
+          "address": {
+            "type": "string",
+            "example": "Tahrir Square, Cairo"
+          },
+          "pickupStart": {
+            "type": "string",
+            "example": "18:00",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "pickupEnd": {
+            "type": "string",
+            "example": "21:00",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "message": {
+            "type": "string",
+            "example": "We have fresh bread surplus every evening."
+          }
+        },
+        "required": [
+          "storeName",
+          "latitude",
+          "longitude",
+          "address",
+          "pickupStart",
+          "pickupEnd"
+        ]
+      },
+      "RejectMerchantApplicationDto": {
+        "type": "object",
+        "properties": {
+          "adminNote": {
+            "type": "string",
+            "example": "Please upload a clear storefront logo and accurate pickup address."
           }
         }
       },

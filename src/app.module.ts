@@ -19,6 +19,7 @@ import { DiscoveryModule } from './modules/discovery/discovery.module';
 import { FoodItemsModule } from './modules/food-items/food-items.module';
 import { FrontendBffModule } from './modules/frontend-bff/frontend-bff.module';
 import { HealthModule } from './modules/health/health.module';
+import { MerchantApplicationsModule } from './modules/merchant-applications/merchant-applications.module';
 import { MerchantStoresModule } from './modules/merchant-stores/merchant-stores.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { OrdersModule } from './modules/orders/orders.module';
@@ -60,6 +61,7 @@ import { UsersModule } from './modules/users/users.module';
     FoodItemsModule,
     FrontendBffModule,
     NotificationsModule,
+    MerchantApplicationsModule,
     MerchantStoresModule,
     SurpriseBagsModule,
     OrdersModule,

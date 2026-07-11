@@ -453,6 +453,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/merchant-applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Consumer requests merchant access with store details */
+        post: operations["MerchantApplicationsDocsController_createApplication_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/merchant-applications/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List authenticated user merchant applications */
+        get: operations["MerchantApplicationsDocsController_listMine_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/merchant-applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin list merchant access applications */
+        get: operations["MerchantApplicationsDocsController_listApplications_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/merchant-applications/{applicationId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Admin approves a merchant application and creates an unverified store */
+        patch: operations["MerchantApplicationsDocsController_approveApplication_v1"];
+        trace?: never;
+    };
+    "/api/v1/admin/merchant-applications/{applicationId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Admin rejects a merchant application */
+        patch: operations["MerchantApplicationsDocsController_rejectApplication_v1"];
+        trace?: never;
+    };
     "/api/v1/merchant-stores": {
         parameters: {
             query?: never;
@@ -1093,6 +1178,28 @@ export interface components {
             /** @example true */
             isActive?: boolean;
         };
+        CreateMerchantApplicationDto: {
+            /** @example Downtown Bakery */
+            storeName: string;
+            /** @example https://cdn.example.com/stores/downtown-bakery.png */
+            logoUrl?: string;
+            /** @example 30.0444 */
+            latitude: number;
+            /** @example 31.2357 */
+            longitude: number;
+            /** @example Tahrir Square, Cairo */
+            address: string;
+            /** @example 18:00 */
+            pickupStart: string;
+            /** @example 21:00 */
+            pickupEnd: string;
+            /** @example We have fresh bread surplus every evening. */
+            message?: string;
+        };
+        RejectMerchantApplicationDto: {
+            /** @example Please upload a clear storefront logo and accurate pickup address. */
+            adminNote?: string;
+        };
         CreateMerchantStoreDto: {
             /** @example Zamalek Bakery */
             storeName: string;
@@ -1472,8 +1579,8 @@ export interface operations {
             query?: {
                 page?: number;
                 limit?: number;
-                action?: "auth.login" | "auth.logout" | "auth.password_changed" | "auth.sessions_revoked" | "user.created" | "user.updated" | "user.deleted" | "user.roles_updated" | "store.updated" | "store.verified" | "store.deleted" | "payment.confirmed" | "image.uploaded" | "rbac.role_created" | "rbac.role_updated" | "rbac.role_deleted" | "rbac.role_permissions_updated" | "rbac.permission_created" | "rbac.permission_updated" | "rbac.permission_deleted";
-                resourceType?: "auth" | "user" | "store" | "payment" | "upload" | "rbac_role" | "rbac_permission";
+                action?: "auth.login" | "auth.logout" | "auth.password_changed" | "auth.sessions_revoked" | "user.created" | "user.updated" | "user.deleted" | "user.roles_updated" | "store.updated" | "store.verified" | "store.deleted" | "payment.confirmed" | "image.uploaded" | "merchant_application.created" | "merchant_application.approved" | "merchant_application.rejected" | "rbac.role_created" | "rbac.role_updated" | "rbac.role_deleted" | "rbac.role_permissions_updated" | "rbac.permission_created" | "rbac.permission_updated" | "rbac.permission_deleted";
+                resourceType?: "auth" | "user" | "store" | "payment" | "upload" | "merchant_application" | "rbac_role" | "rbac_permission";
                 resourceId?: string;
                 actorUserId?: string;
                 /** @description Response language override. If omitted, x-language or Accept-Language is used. */
@@ -3151,6 +3258,305 @@ export interface operations {
                      *       },
                      *       "meta": {
                      *         "path": "/api/v1/merchant-stores/{storeId}/dashboard-summary",
+                     *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example Example response */
+                            message: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    MerchantApplicationsDocsController_createApplication_v1: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMerchantApplicationDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "message": "Example response"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/api/v1/merchant-applications",
+                     *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example Example response */
+                            message: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    MerchantApplicationsDocsController_listMine_v1: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "message": "Example response"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/api/v1/merchant-applications/mine",
+                     *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example Example response */
+                            message: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    MerchantApplicationsDocsController_listApplications_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                status?: "pending" | "approved" | "rejected";
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "message": "Example response"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/api/v1/admin/merchant-applications",
+                     *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example Example response */
+                            message: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    MerchantApplicationsDocsController_approveApplication_v1: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                applicationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectMerchantApplicationDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "message": "Example response"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/api/v1/admin/merchant-applications/{applicationId}/approve",
+                     *         "language": "en",
+                     *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
+                     *         "timestamp": "2026-07-10T15:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        /** @example true */
+                        success: boolean;
+                        data: {
+                            /** @example Example response */
+                            message: string;
+                        };
+                        meta: {
+                            /** @example /auth/login */
+                            path: string;
+                            /**
+                             * @example en
+                             * @enum {string}
+                             */
+                            language: "en" | "ar";
+                            /** @example req_01J0Z4YQ9W8D7V6H5C4B3A2N1M */
+                            requestId: string;
+                            /** Format: date-time */
+                            timestamp: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    MerchantApplicationsDocsController_rejectApplication_v1: {
+        parameters: {
+            query?: {
+                /** @description Response language override. If omitted, x-language or Accept-Language is used. */
+                lang?: "en" | "ar";
+            };
+            header?: never;
+            path: {
+                applicationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectMerchantApplicationDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "data": {
+                     *         "message": "Example response"
+                     *       },
+                     *       "meta": {
+                     *         "path": "/api/v1/admin/merchant-applications/{applicationId}/reject",
                      *         "language": "en",
                      *         "requestId": "req_01J0Z4YQ9W8D7V6H5C4B3A2N1M",
                      *         "timestamp": "2026-07-10T15:00:00.000Z"

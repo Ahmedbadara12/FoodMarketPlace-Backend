@@ -9,6 +9,8 @@ import { CategoriesModule } from '../src/modules/categories/categories.module';
 import { Category } from '../src/modules/categories/entities/category.entity';
 import { FoodItem } from '../src/modules/food-items/entities/food-item.entity';
 import { FoodItemsModule } from '../src/modules/food-items/food-items.module';
+import { MerchantApplication } from '../src/modules/merchant-applications/entities/merchant-application.entity';
+import { MerchantApplicationsModule } from '../src/modules/merchant-applications/merchant-applications.module';
 import { StoreStaff } from '../src/modules/merchant-stores/entities/store-staff.entity';
 import { MerchantStoresModule } from '../src/modules/merchant-stores/merchant-stores.module';
 import { OrdersModule } from '../src/modules/orders/orders.module';
@@ -30,6 +32,7 @@ describe('backend foundation', () => {
     expect(imports).toContain(CartsModule);
     expect(imports).toContain(CategoriesModule);
     expect(imports).toContain(FoodItemsModule);
+    expect(imports).toContain(MerchantApplicationsModule);
     expect(imports).toContain(MerchantStoresModule);
     expect(imports).toContain(SurpriseBagsModule);
     expect(imports).toContain(OrdersModule);
@@ -44,12 +47,13 @@ describe('backend foundation', () => {
     expect(appDataSourceOptions.type).toBe('postgres');
     expect(appDataSourceOptions.entities).toContain(Category);
     expect(appDataSourceOptions.entities).toContain(FoodItem);
+    expect(appDataSourceOptions.entities).toContain(MerchantApplication);
     expect(appDataSourceOptions.entities).toContain(StoreStaff);
     expect(appDataSourceOptions.entities).toContain(RbacRole);
     expect(appDataSourceOptions.entities).toContain(RbacPermission);
     expect(appDataSourceOptions.entities).toContain(RolePermission);
     expect(appDataSourceOptions.entities).toContain(UserRoleAssignment);
-    expect(appDataSourceOptions.entities).toHaveLength(16);
+    expect(appDataSourceOptions.entities).toHaveLength(17);
 
     const indexNames = getMetadataArgsStorage().indices.map((index) => index.name);
     expect(indexNames).toContain('idx_merchant_stores_latitude_longitude');
@@ -60,6 +64,8 @@ describe('backend foundation', () => {
     expect(indexNames).toContain('idx_food_items_store_id');
     expect(indexNames).toContain('idx_food_items_category_id');
     expect(indexNames).toContain('idx_food_items_store_active');
+    expect(indexNames).toContain('idx_merchant_applications_user_status');
+    expect(indexNames).toContain('idx_merchant_applications_status_created_at');
     expect(indexNames).toContain('idx_store_staff_store_user_unique');
     expect(indexNames).toContain('idx_store_staff_user_active');
     expect(indexNames).toContain('idx_orders_status_created_at');

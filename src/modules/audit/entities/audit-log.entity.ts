@@ -14,6 +14,9 @@ export enum AuditLogAction {
   STORE_DELETED = 'store.deleted',
   PAYMENT_CONFIRMED = 'payment.confirmed',
   IMAGE_UPLOADED = 'image.uploaded',
+  MERCHANT_APPLICATION_CREATED = 'merchant_application.created',
+  MERCHANT_APPLICATION_APPROVED = 'merchant_application.approved',
+  MERCHANT_APPLICATION_REJECTED = 'merchant_application.rejected',
   RBAC_ROLE_CREATED = 'rbac.role_created',
   RBAC_ROLE_UPDATED = 'rbac.role_updated',
   RBAC_ROLE_DELETED = 'rbac.role_deleted',
@@ -29,6 +32,7 @@ export enum AuditLogResourceType {
   STORE = 'store',
   PAYMENT = 'payment',
   UPLOAD = 'upload',
+  MERCHANT_APPLICATION = 'merchant_application',
   RBAC_ROLE = 'rbac_role',
   RBAC_PERMISSION = 'rbac_permission',
 }

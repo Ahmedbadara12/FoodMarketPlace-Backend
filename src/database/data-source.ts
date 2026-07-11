@@ -6,6 +6,7 @@ import { Cart } from '../modules/carts/entities/cart.entity';
 import { Category } from '../modules/categories/entities/category.entity';
 import { AuditLog } from '../modules/audit/entities/audit-log.entity';
 import { FoodItem } from '../modules/food-items/entities/food-item.entity';
+import { MerchantApplication } from '../modules/merchant-applications/entities/merchant-application.entity';
 import { MerchantStore } from '../modules/merchant-stores/entities/merchant-store.entity';
 import { StoreStaff } from '../modules/merchant-stores/entities/store-staff.entity';
 import { Order } from '../modules/orders/entities/order.entity';
@@ -33,6 +34,7 @@ export const appDataSourceOptions: PostgresConnectionOptions = {
       : false,
   entities: [
     User,
+    MerchantApplication,
     MerchantStore,
     StoreStaff,
     Category,

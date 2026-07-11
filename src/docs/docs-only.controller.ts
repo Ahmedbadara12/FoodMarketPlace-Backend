@@ -17,6 +17,9 @@ import { UpdateUserDto } from '../modules/users/dto/update-user.dto';
 import { DiscoverBagsQueryDto } from '../modules/discovery/dto/discover-bags-query.dto';
 import { CreateFoodItemDto } from '../modules/food-items/dto/create-food-item.dto';
 import { UpdateFoodItemDto } from '../modules/food-items/dto/update-food-item.dto';
+import { CreateMerchantApplicationDto } from '../modules/merchant-applications/dto/create-merchant-application.dto';
+import { ListMerchantApplicationsQueryDto } from '../modules/merchant-applications/dto/list-merchant-applications-query.dto';
+import { RejectMerchantApplicationDto } from '../modules/merchant-applications/dto/reject-merchant-application.dto';
 import { AddStoreStaffDto } from '../modules/merchant-stores/dto/add-store-staff.dto';
 import { CreateMerchantStoreDto } from '../modules/merchant-stores/dto/create-merchant-store.dto';
 import { ListMerchantStoresQueryDto } from '../modules/merchant-stores/dto/list-merchant-stores-query.dto';
@@ -265,6 +268,36 @@ export class FrontendBffDocsController {
   @ApiOperation({ summary: 'Merchant dashboard payload for Angular/Ionic store management screens' })
   @ApiEnvelopeOk()
   getMerchantDashboardSummary(@Param('storeId') _storeId: string): void {}
+}
+
+@ApiTags('merchant applications')
+@ApiBearerAuth()
+@Controller()
+export class MerchantApplicationsDocsController {
+  @Post('merchant-applications')
+  @ApiOperation({ summary: 'Consumer requests merchant access with store details' })
+  @ApiEnvelopeCreated()
+  createApplication(@Body() _dto: CreateMerchantApplicationDto): void {}
+
+  @Get('merchant-applications/mine')
+  @ApiOperation({ summary: 'List authenticated user merchant applications' })
+  @ApiEnvelopeOk()
+  listMine(): void {}
+
+  @Get('admin/merchant-applications')
+  @ApiOperation({ summary: 'Admin list merchant access applications' })
+  @ApiEnvelopeOk()
+  listApplications(@Query() _query: ListMerchantApplicationsQueryDto): void {}
+
+  @Patch('admin/merchant-applications/:applicationId/approve')
+  @ApiOperation({ summary: 'Admin approves a merchant application and creates an unverified store' })
+  @ApiEnvelopeOk()
+  approveApplication(@Param('applicationId') _applicationId: string, @Body() _dto: RejectMerchantApplicationDto): void {}
+
+  @Patch('admin/merchant-applications/:applicationId/reject')
+  @ApiOperation({ summary: 'Admin rejects a merchant application' })
+  @ApiEnvelopeOk()
+  rejectApplication(@Param('applicationId') _applicationId: string, @Body() _dto: RejectMerchantApplicationDto): void {}
 }
 
 @ApiTags('merchant stores')
